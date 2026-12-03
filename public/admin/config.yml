@@ -402,27 +402,6 @@ collections:
             widget: list
             field: { label: 領域, name: role, widget: string }
 
-      - label: 四年課程
-            name: years
-            widget: list
-            fields:
-              - { label: 年級（中文）, name: year, widget: string }
-              - { label: 年級（英文）, name: en, widget: string }
-              - { label: 主題, name: theme, widget: string }
-              - label: 課程列表
-                name: courses
-                widget: list
-                field: { label: 課程名稱, name: course, widget: string }
-          - { label: 特色項目英文副標題, name: features_subtitle, widget: string }
-          - { label: 特色項目標題, name: features_title, widget: string }
-          - label: 特色項目
-            name: features
-            widget: list
-            fields:
-              - { label: 圖示 Emoji, name: icon, widget: string }
-              - { label: 標題, name: title, widget: string }
-              - { label: 說明, name: desc, widget: text }
-
       - label: 🏢 設備環境
         name: facilities
         file: src/content/settings/facilities.json
