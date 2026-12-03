@@ -1,66 +1,22 @@
 ---
+// 課程規劃：招生探索頁（內容來自課程規劃交接包，樣式限定在 .cur-page 內）
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHero from '../components/PageHero.astro';
-import data from '../content/settings/curriculum.json';
+import base from '../curriculum/base.css?raw';
+import css from '../curriculum/explore.css?raw';
+import body from '../curriculum/explore.body.html?raw';
+import js from '../curriculum/explore.js?raw';
 ---
 
 <BaseLayout
-  title={`${data.hero_title} | 影視傳播系`}
-  description="黎明技術學院影視傳播系四年完整課程規劃，從影視概論、攝影、剪輯到畢業製作，循序漸進培育全方位影視創作能力，並提供業界實習與競賽參與機會。"
-  keywords="影視傳播系課程,電影系課程規劃,影視製作課程,攝影課程,剪輯課程,劇本課程,影視系四年課表"
+  title="課程規劃 | 影視傳播系"
+  description="黎明技術學院影視傳播系從大一開始實作，四年持續創作。探索編劇、導演攝製、剪輯後製、聲音、表演、美術造型、媒體經營、電影紀實八大專業方向。"
+  keywords="影視傳播系課程,課程規劃,課程地圖,影視製作課程,攝影課程,剪輯課程,劇本課程,影視系四年課表"
+  smooth={false}
 >
-
-  <PageHero subtitle={data.hero_subtitle} title={data.hero_title} image={data.hero_image} />
-
-  <section class="py-16 px-6">
-    <div class="max-w-7xl mx-auto reveal">
-      <p class="text-film-light/60 max-w-3xl leading-relaxed text-lg">{data.intro}</p>
-    </div>
-  </section>
-
-  <section data-section="四年課程" class="py-12 px-6">
-    <div class="max-w-7xl mx-auto space-y-6">
-      {(data.years ?? []).map((year, i) => (
-        <div class="reveal border border-white/10 hover:border-film-gold/50 transition-colors duration-300"
-             style={`transition-delay: ${i * 100}ms`}>
-          <div class="grid grid-cols-1 md:grid-cols-4">
-            <div class="bg-film-gray p-8 flex flex-col justify-center border-b md:border-b-0 md:border-r border-white/10">
-              <p class="text-film-gold text-xs tracking-widest uppercase mb-1">{year.en}</p>
-              <h3 class="font-display text-3xl text-white font-bold mb-2">{year.year}</h3>
-              <span class="inline-block text-xs border border-film-gold/40 text-film-gold px-3 py-1 w-fit">{year.theme}</span>
-            </div>
-            <div class="md:col-span-3 p-8">
-              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                {(year.courses ?? []).map(course => (
-                  <div class="text-film-light/70 text-sm py-2 px-3 bg-white/5 hover:bg-film-gold/10 hover:text-film-gold transition-colors text-center">
-                    {course}
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      ))}
-    </div>
-  </section>
-
-  <section data-section="特色學習" class="py-24 px-6 bg-film-gray">
-    <div class="max-w-7xl mx-auto">
-      <div class="text-center mb-16 reveal">
-        <p class="text-film-gold text-xs tracking-[0.4em] uppercase mb-4">{data.features_subtitle}</p>
-        <h2 class="font-display text-4xl text-white">{data.features_title}</h2>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        {(data.features ?? []).map((item, i) => (
-          <div class="reveal p-10 border border-white/10 hover:border-film-gold group transition-colors"
-               style={`transition-delay: ${i * 150}ms`}>
-            <div class="text-5xl mb-6">{item.icon}</div>
-            <h3 class="font-display text-xl text-white mb-4 group-hover:text-film-gold transition-colors">{item.title}</h3>
-            <p class="text-film-light/60 text-sm leading-relaxed">{item.desc}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
+  <Fragment set:html={`<style>${base}\n${css}</style>`} />
+  <div class="cur-page cur-explore">
+    <Fragment set:html={body} />
+    <p class="cur-note">資料基礎：112–115 級標準課程表。</p>
+  </div>
+  <Fragment set:html={`<script>${js}</script>`} />
 </BaseLayout>

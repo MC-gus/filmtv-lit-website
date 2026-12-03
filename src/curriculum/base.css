@@ -1,0 +1,35 @@
+/* 課程規劃兩頁共用：放進系網版型時的調整（只作用在 .cur-page 內） */
+
+/* 系網導覽列固定在頂端，內容往下讓出空間 */
+.cur-page { padding-top: 88px; min-height: 100vh; }
+@media (max-width: 1023px) { .cur-page { padding-top: 76px; } }
+
+/* 原型是照瀏覽器預設樣式設計的；系網的 Tailwind 會清掉這些預設值，在這裡恢復 */
+.cur-page :where(h1, h2, h3, h4, h5, h6) { font-size: revert; font-weight: revert; margin: revert; }
+.cur-page :where(p, ul, ol, dl, figure, blockquote) { margin: revert; }
+.cur-page :where(ul, ol) { padding: revert; list-style: revert; }
+.cur-page :where(*, ::before, ::after) { border-style: revert; border-width: revert; border-color: revert; }
+.cur-page :where(button, input, select, textarea) { background-color: revert; padding: revert; line-height: revert; }
+.cur-page :where(table) { border-collapse: revert; text-indent: revert; }
+.cur-page :where(img, svg, video, canvas) { display: revert; vertical-align: revert; }
+.cur-page :where(dialog) { padding: revert; margin: auto; }
+
+/* 頂部的頁面互連按鈕（原本跟仿製頁首寫在一起） */
+.cur-page .course-quick { max-width: 1504px; margin: 0 auto; padding: 13px 24px 0; display: flex; justify-content: flex-end; }
+.cur-page .course-quick a { color: #e7c17b; border: 1px solid #77613b; padding: 7px 14px; text-decoration: none; font-size: 14px; line-height: 1.5; }
+.cur-page .course-quick a:hover { background: #e7c17b; color: #15120d; }
+@media (max-width: 1050px) { .cur-page .course-quick { padding: 10px 16px 0; } }
+
+/* 原型頁尾的資料說明，保留成頁面內的小字 */
+.cur-page .cur-note { max-width: 1240px; margin: 0 auto; padding: 24px 24px 48px; color: #8f8a80; font-size: 13px; line-height: 1.7; text-align: center; }
+
+/* 窄螢幕修正：搜尋框獨佔一行、兩個篩選各佔一半；標題縮小避免最後一字落單
+   （用 .cur-page.cur-map 提高優先權，蓋過原型自己的手機規則） */
+@media (max-width: 480px) {
+  .cur-page.cur-map .tools input { flex: 1 1 100%; width: 100%; max-width: none; }
+  .cur-page.cur-map .tools select { flex: 1 1 calc(50% - 4px); max-width: none; }
+}
+@media (max-width: 380px) {
+  .cur-page.cur-map .map-head h1 { font-size: 21px; }
+  .cur-page.cur-map .mode button > span:last-child { font-size: 14px; }
+}

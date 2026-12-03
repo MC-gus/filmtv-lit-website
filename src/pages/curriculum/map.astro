@@ -1,0 +1,22 @@
+---
+// 課程規劃：正式課程地圖（內容與四屆資料來自課程規劃交接包，樣式限定在 .cur-page 內）
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import base from '../../curriculum/base.css?raw';
+import css from '../../curriculum/map.css?raw';
+import body from '../../curriculum/map.body.html?raw';
+import js from '../../curriculum/map.js?raw';
+---
+
+<BaseLayout
+  title="課程地圖 | 課程規劃 | 影視傳播系"
+  description="黎明技術學院影視傳播系各入學年度課程地圖：四年八學期的必選修課程、學分、通識課程與畢業門檻。"
+  keywords="影視傳播系課程地圖,黎明技術學院課程,必修,選修,畢業學分,畢業門檻"
+  smooth={false}
+>
+  <Fragment set:html={`<style>${base}\n${css}</style>`} />
+  <div class="cur-page cur-map">
+    <Fragment set:html={body} />
+    <p class="cur-note">能力分類為設計建議，須由系方確認；課程與修習規定以校方正式文件為準。</p>
+  </div>
+  <Fragment set:html={`<script>${js}</script>`} />
+</BaseLayout>

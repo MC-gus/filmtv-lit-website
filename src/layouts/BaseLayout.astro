@@ -12,6 +12,7 @@ interface Props {
   ogType?: string;
   keywords?: string;
   canonical?: string;
+  smooth?: boolean; // false＝這頁不用平滑捲動（例如有自己捲動區塊的課程地圖）
 }
 
 const {
@@ -21,6 +22,7 @@ const {
   ogType = 'website',
   keywords = '影視傳播系,影視系,電影系,黎明技術學院,影視製作,攝影,剪輯,劇本創作,新北市大學,影視科系推薦',
   canonical,
+  smooth = true,
 } = Astro.props;
 
 // 網址統一在 astro.config.mjs 的 site 設定（換網域只要改那裡）
@@ -89,7 +91,7 @@ const ogImageUrl = ogImage ? new URL(ogImage, siteUrl).href : '';
     <!-- 結構化資料 JSON-LD -->
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
-  <body class="bg-film-black text-film-light font-sans">
+  <body class="bg-film-black text-film-light font-sans" data-no-smooth={smooth ? undefined : ""}>
     <Navbar />
     <main id="main-content">
       <slot />
@@ -116,7 +118,7 @@ const ogImageUrl = ogImage ? new URL(ogImage, siteUrl).href : '';
         gsap.ticker.lagSmoothing(0);
       }
 
-      initLenis();
+      if (!document.body.hasAttribute('data-no-smooth')) initLenis();
 
       gsap.utils.toArray<HTMLElement>('.reveal').forEach((el) => {
         gsap.to(el, { opacity: 1, y: 0, duration: 1, ease: 'power3.out',

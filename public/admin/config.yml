@@ -402,15 +402,7 @@ collections:
             widget: list
             field: { label: 領域, name: role, widget: string }
 
-      - label: 📚 課程規劃
-        name: curriculum
-        file: src/content/settings/curriculum.json
-        fields:
-          - { label: 頁面頂部背景圖, name: hero_image, widget: image, required: false, hint: "橫幅背景照片，建議 1920×800px；不上傳則維持深色漸層" }
-          - { label: 頁面英文副標題, name: hero_subtitle, widget: string }
-          - { label: 頁面標題, name: hero_title, widget: string }
-          - { label: 課程介紹說明, name: intro, widget: text }
-          - label: 四年課程
+      - label: 四年課程
             name: years
             widget: list
             fields:
