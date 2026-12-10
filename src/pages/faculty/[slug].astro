@@ -1,7 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import CatChips from '../../components/faculty/CatChips.astro';
 import { getCollection } from 'astro:content';
 import { photoAttrs, cropStyle } from '../../lib/photo';
+import { catState, sectionPlan, coverOf, imageSrc } from '../../lib/faculty';
 
 export async function getStaticPaths() {
   const all = await getCollection('faculty').catch(() => []);
@@ -11,59 +13,104 @@ export async function getStaticPaths() {
 const t = Astro.props.teacher.data;
 const COLLAPSE_AT = 10; // 長清單預設顯示筆數，其餘按「顯示全部」展開
 
-// 欄目可在後台個別關閉；項目可個別隱藏；沒有資料的欄目不顯示
-const off: string[] = t.hidden_sections ?? [];
-const shown = <T extends { hidden?: boolean }>(key: string, list?: T[]) => (off.includes(key) ? [] : (list ?? []).filter((x) => !x.hidden));
+// 欄目順序、名稱、顯示與否由後台「欄目管理」決定；項目可個別隱藏；沒有資料的欄目不顯示
+const plan = sectionPlan(t);
+const visible = <T extends { hidden?: boolean }>(key: string, list?: T[]) =>
+  plan.isOff(key) ? [] : (list ?? []).filter((x: any) => x && !x.hidden);
+const text = (x: any) => (typeof x === 'string' ? x : x?.text ?? '');
 
-const works = shown('credits', t.works);
-const selected = off.includes('selected')
+const works = visible('credits', t.works);
+const selected = plan.isOff('selected')
   ? []
   : (t.works ?? []).filter((w: any) => w.featured && !w.hidden).sort((a: any, b: any) => (a.featured_order ?? 99) - (b.featured_order ?? 99));
-const experience = shown('experience', t.experience);
-const awards = shown('awards', t.awards);
-const projects = shown('projects', t.projects);
-const papers = shown('papers', t.papers);
-const teaching = shown('teaching', t.teaching);
-const feedback = shown('feedback', t.feedback);
-const licenses: string[] = off.includes('licenses') ? [] : t.licenses ?? [];
-const services: string[] = off.includes('services') ? [] : t.services ?? [];
-const custom = (t.custom_sections ?? []).filter((s: any) => !s.hidden && s.items?.length);
-const paragraphs = off.includes('about') ? [] : (t.bio ?? '').split(/\n\s*\n/).filter((p: string) => p.trim());
+const experience = visible('experience', t.experience);
+const awards = visible('awards', t.awards);
+const projects = visible('projects', t.projects);
+const papers = visible('papers', t.papers);
+const teaching = visible('teaching', t.teaching);
+const feedback = visible('feedback', t.feedback);
+// 證照、專業服務：舊資料是文字，新資料是 { text, category }
+const licenses = visible('licenses', t.licenses).filter((x) => text(x).trim());
+const services = visible('services', t.services).filter((x) => text(x).trim());
 
-const paperGroups = [...new Set(papers.map((p: any) => p.category || '研究論文'))].map((c) => ({
-  name: c as string,
-  items: papers.filter((p: any) => (p.category || '研究論文') === c),
-}));
-const categories = [...new Set(works.map((w: any) => w.category).filter(Boolean))] as string[];
+// 個人簡介固定在首屏照片右側（不再出現在下方欄目）
+const paragraphs = (t.hidden_sections ?? []).includes('about') ? [] : (t.bio ?? '').split(/\n\s*\n/).filter((p: string) => p.trim());
 
-const ytId = t.video?.url?.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/)?.[1];
-const hasVideo = !!ytId && !off.includes('video');
+// 各欄目分類
+const cats = {
+  credits: catState('credits', t.credits_categories),
+  papers: catState('papers', t.papers_categories),
+  experience: catState('experience', t.experience_categories),
+  awards: catState('awards', t.awards_categories),
+  projects: catState('projects', t.projects_categories),
+  teaching: catState('teaching', t.teaching_categories),
+  licenses: catState('licenses', t.licenses_categories),
+  services: catState('services', t.services_categories),
+};
+const creditChips = cats.credits.chips(works, (w: any) => w.category);
+
+// 研究論文沿用原本的分組標題；停用或未分類的放在最後「研究論文」組
+const paperGroups = (() => {
+  const c = cats.papers;
+  const groups = new Map<string, { name: string; order: number; items: any[] }>();
+  papers.forEach((p: any) => {
+    const r = c.resolve(p.category);
+    const key = r && !r.hidden ? r.id : '';
+    if (!groups.has(key)) groups.set(key, { name: r && !r.hidden ? r.name : '研究論文', order: !key ? 9999 : c.custom ? c.order(r!) : groups.size, items: [] });
+    groups.get(key)!.items.push(p);
+  });
+  return [...groups.values()].sort((a, b) => a.order - b.order);
+})();
+
+// 自訂欄目：文字段落、條列清單、詳細清單（可分類）
+const customs = plan.custom
+  .filter((s: any) => !s.hidden)
+  .map((s: any) => {
+    const entries = (s.entries ?? []).filter((e: any) => e && !e.hidden && (e.title || e.detail));
+    const cs = catState('custom', s.categories);
+    return {
+      key: `custom:${s._id}`,
+      anchor: `custom-${String(s._id).replace(/[^\w-]/g, '')}`,
+      body: (s.body ?? '').split(/\n\s*\n/).filter((p: string) => p.trim()),
+      items: (s.items ?? []).filter((x: any) => typeof x === 'string' && x.trim()),
+      entries,
+      cs,
+      chips: cs.chips(entries, (e: any) => e.category),
+    };
+  })
+  .filter((s: any) => s.body.length || s.items.length || s.entries.length);
+const customByKey = new Map(customs.map((c: any) => [c.key, c]));
+
+const hasContent: Record<string, boolean> = {
+  selected: selected.length > 0,
+  credits: works.length > 0,
+  experience: experience.length > 0,
+  awards: awards.length > 0,
+  projects: projects.length > 0,
+  papers: papers.length > 0,
+  teaching: teaching.length > 0,
+  licenses: licenses.length > 0,
+  services: services.length > 0,
+  feedback: feedback.length > 0,
+};
+const anchorOf = (id: string) => (id === 'feedback' ? 'student-feedback' : customByKey.get(id)?.anchor ?? id);
+const mainSections = plan.sections.filter((s) => s.id !== 'feedback' && !s.hidden && (hasContent[s.id] || customByKey.has(s.id)));
+const feedbackSec = plan.sections.find((s) => s.id === 'feedback')!;
+const showFeedback = !feedbackSec.hidden && feedback.length > 0;
 
 // 名稱本身已有書名號（《》〈〉「」）或標為描述文字時，不再自動加書名號
 const workName = (w: any) => (w.descriptive || /[《〈「]/.test(w.title ?? '') ? w.title : `《${w.title}》`);
 const period = (e: any) => [e.start, e.current ? '至今' : e.end].filter(Boolean).join(' – ');
 const education: string[] = t.education ?? [];
 
-const jump = [
-  paragraphs.length && ['about', '簡介'],
-  selected.length && ['selected', '代表作品'],
-  works.length && ['credits', '作品列表'],
-  experience.length && ['experience', '經歷'],
-  awards.length && ['awards', '獲獎'],
-  projects.length && ['projects', '產學計畫'],
-  papers.length && ['papers', '研究論文'],
-  teaching.length && ['teaching', '教學指導'],
-  licenses.length && ['licenses', '證照'],
-  services.length && ['services', '專業服務'],
-  ...custom.map((s: any, i: number) => [`custom-${i}`, s.title]),
-  feedback.length && ['student-feedback', '學生回饋'],
-].filter(Boolean) as [string, string][];
+const jump = [...mainSections.map((s) => [anchorOf(s.id), s.nav]), ...(showFeedback ? [['student-feedback', feedbackSec.nav]] : [])] as [string, string][];
 
 const description = t.bio?.slice(0, 120) || `${t.name}，${t.title}。專業領域：${t.specialty ?? ''}。黎明技術學院影視傳播系師資介紹。`;
+const coverSizes = '(min-width: 1024px) 220px, 50vw';
 ---
 
 <BaseLayout title={`${t.name} | 師資陣容 | 影視傳播系`} description={description} ogImage={t.photo} ogType="profile">
-  <!-- 基本資料區塊（有影片時放側欄，沒影片時放照片旁） -->
+  <!-- 首屏：左側照片、右側個人簡介與基本資料 -->
   <section class="t-hero pt-32 pb-8 px-6 bg-gradient-to-br from-film-gray to-film-black">
     <div class="max-w-6xl mx-auto">
       <a href="/faculty" class="inline-flex items-center gap-2 text-film-light/60 hover:text-film-gold text-sm min-h-[44px]">← 回師資陣容</a>
@@ -71,7 +118,7 @@ const description = t.bio?.slice(0, 120) || `${t.name}，${t.title}。專業領�
       {t.name_en && <p class="text-film-light/50 text-sm mb-2">{t.name_en}</p>}
       <p class="text-film-gold text-sm md:text-base">{t.title}</p>
 
-      <div class:list={['grid gap-1 mt-7', 'md:grid-cols-[280px_minmax(0,1fr)]']}>
+      <div class="grid gap-1 mt-7 md:grid-cols-[280px_minmax(0,1fr)] md:items-start">
         {t.photo ? (
           <div class="w-full aspect-[4/5] md:aspect-auto md:h-[350px] overflow-hidden bg-film-gray">
             <img {...photoAttrs(t.photo, '(min-width: 768px) 280px, 100vw')} alt={`${t.name}老師照片`} class="w-full h-full object-cover" style={cropStyle(t.photo_crop)} />
@@ -82,34 +129,24 @@ const description = t.bio?.slice(0, 120) || `${t.name}，${t.title}。專業領�
           </div>
         )}
 
-        {hasVideo ? (
-          <div class="flex flex-col bg-film-black md:h-[350px] min-w-0">
-            <div class="relative flex-1 aspect-video md:aspect-auto bg-black">
-              <iframe
-                src={`https://www.youtube-nocookie.com/embed/${ytId}`}
-                title={`《${t.video.title}》${t.video.kind ?? ''}`}
-                loading="lazy"
-                class="absolute inset-0 w-full h-full"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowfullscreen
-                referrerpolicy="strict-origin-when-cross-origin"
-              ></iframe>
-            </div>
-            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2 bg-film-gray text-sm">
-              {t.video.title && <strong class="text-white">《{t.video.title}》</strong>}
-              {t.video.kind && <span class="text-film-light/50">{t.video.kind}</span>}
-              <a href={t.video.url} target="_blank" rel="noopener noreferrer" class="md:ml-auto text-film-gold hover:underline min-h-[40px] inline-flex items-center">在 YouTube 觀看 ↗</a>
-            </div>
-          </div>
-        ) : (
-          <div class="bg-film-black/60 p-6 md:px-8 md:h-[350px] overflow-y-auto" data-facts>
-            <dl class="t-facts">
+        <div class="t-intro bg-film-black/60 p-6 md:px-8 md:py-7 md:min-h-[350px] flex flex-col justify-center min-w-0" data-facts>
+          {paragraphs.length > 0 && (
+            <section id="about" aria-label="個人簡介">
+              <h2 class="t-title">個人簡介</h2>
+              <div class="t-bio" data-bio id="t-bio">
+                {paragraphs.map((p: string) => <p class="text-film-light/80 leading-loose mb-4 last:mb-0 whitespace-pre-line">{p.trim()}</p>)}
+              </div>
+              <button type="button" data-bio-toggle aria-controls="t-bio" aria-expanded="false" class="t-chip mt-4 hidden">閱讀完整簡介</button>
+            </section>
+          )}
+          {(t.specialty || education.length > 0 || t.links?.length > 0) && (
+            <dl class:list={['t-facts', { 't-facts-below': paragraphs.length > 0 }]}>
               {t.specialty && <div><dt>專業領域</dt><dd>{t.specialty}</dd></div>}
               {education.length > 0 && <div><dt>學歷</dt><dd>{education.map((e) => <span class="block">{e}</span>)}</dd></div>}
               {t.links?.map((l: any) => <div><dt>{l.label}</dt><dd><a href={l.url} target="_blank" rel="noopener noreferrer" class="text-film-gold hover:underline break-all">{l.url}</a></dd></div>)}
             </dl>
-          </div>
-        )}
+          )}
+        </div>
       </div>
 
       {jump.length > 1 && (
@@ -120,188 +157,213 @@ const description = t.bio?.slice(0, 120) || `${t.name}，${t.title}。專業領�
     </div>
   </section>
 
-  <div class:list={['t-layout max-w-6xl mx-auto px-6 pt-12 pb-24', { 't-has-side': hasVideo || feedback.length > 0 }]}>
+  <div class:list={['t-layout max-w-6xl mx-auto px-6 pt-12 pb-24', { 't-has-side': showFeedback }]}>
     <div class="t-main min-w-0">
-      {paragraphs.length > 0 && (
-        <section id="about" class="t-sec">
-          <h2 class="t-title">個人簡介</h2>
-          {paragraphs.map((p: string) => <p class="text-film-light/80 leading-loose mb-4 whitespace-pre-line">{p.trim()}</p>)}
-        </section>
-      )}
+      {mainSections.map((sec) => {
+        const id = sec.id;
 
-      {selected.length > 0 && (
-        <section id="selected" class="t-sec">
-          <h2 class="t-title">代表作品</h2>
-          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-            {selected.map((w: any) => (
-              <article class="bg-film-gray overflow-hidden">
-                {w.image ? (
-                  <img src={w.image} alt={w.title} loading="lazy" class="w-full aspect-[3/4] object-cover" />
-                ) : (
-                  <div class="aspect-[3/4] flex items-end p-3 bg-gradient-to-br from-film-gold/25 to-film-black"><b class="text-white leading-snug">{workName(w)}</b></div>
-                )}
-                <div class="p-3">
-                  {w.image && <p class="text-white font-semibold text-sm mb-1">{workName(w)}</p>}
-                  {w.type && <p class="text-film-light/50 text-xs mb-1">{w.type}</p>}
-                  {w.role && <p class="text-film-light/80 text-xs leading-relaxed">{w.role}</p>}
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {works.length > 0 && (
-        <section id="credits" class="t-sec">
-          <h2 class="t-title">作品列表</h2>
-          {categories.length > 1 && (
-            <div class="flex flex-wrap gap-2 mb-4" data-filters="credit-list" aria-label="作品分類">
-              <button type="button" data-filter="all" aria-pressed="true" class="t-chip t-chip-on">全部</button>
-              {categories.map((c) => <button type="button" data-filter={c} aria-pressed="false" class="t-chip">{c}</button>)}
+        if (id === 'selected') return (
+          <section id="selected" class="t-sec">
+            <h2 class="t-title">{sec.title}</h2>
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+              {selected.map((w: any) => {
+                const cv = coverOf(w.image);
+                return (
+                  <article class="bg-film-gray overflow-hidden">
+                    {cv ? (
+                      <div class="tc-cover aspect-[3/4] bg-gradient-to-br from-film-gold/25 to-film-black" data-cover>
+                        {cv.custom ? (
+                          <>
+                            {cv.mode === 'blur' && <img {...photoAttrs(cv.src, coverSizes)} alt="" aria-hidden="true" loading="lazy" decoding="async" class="tc-bg" style={`--blur:${cv.blur};--dim:${cv.dim}`} />}
+                            <img {...photoAttrs(cv.src, coverSizes)} alt={w.title} loading="lazy" decoding="async" class="tc-fg" style={`--x:${cv.x}%;--y:${cv.y}%;--z:${cv.zoom}`} />
+                          </>
+                        ) : (
+                          <img {...photoAttrs(cv.src, coverSizes)} alt={w.title} loading="lazy" decoding="async" class="w-full h-full object-cover" />
+                        )}
+                      </div>
+                    ) : (
+                      <div class="aspect-[3/4] flex items-end p-3 bg-gradient-to-br from-film-gold/25 to-film-black"><b class="text-white leading-snug">{workName(w)}</b></div>
+                    )}
+                    <div class="p-3">
+                      {cv && <p class="text-white font-semibold text-sm mb-1">{workName(w)}</p>}
+                      {w.type && <p class="text-film-light/50 text-xs mb-1">{w.type}</p>}
+                      {w.role && <p class="text-film-light/80 text-xs leading-relaxed">{w.role}</p>}
+                    </div>
+                  </article>
+                );
+              })}
             </div>
-          )}
-          <div id="credit-list" data-collapse>
-            {works.map((w: any) => (
-              <article data-row data-cat={w.category ?? ''} class="flex gap-4 py-4 border-t border-white/10">
-                {w.image && <img src={w.image} alt="" loading="lazy" class="w-16 h-20 object-cover shrink-0" />}
-                <div class="flex-1 min-w-0">
-                  <h3 class="text-white font-semibold mb-1 break-words">{workName(w)}</h3>
-                  {w.role && <p class="text-film-light/70 text-sm leading-relaxed">{w.role}</p>}
-                  {(w.platform || w.note) && <p class="text-film-light/50 text-sm leading-relaxed">{[w.platform, w.note].filter(Boolean).join('｜')}</p>}
-                  {w.awards?.length > 0 && (
-                    <ul class="mt-2 space-y-0.5">{w.awards.map((a: string) => <li class="text-film-gold/80 text-xs leading-relaxed break-words">{a}</li>)}</ul>
-                  )}
-                  {w.video && <a href={w.video} target="_blank" rel="noopener noreferrer" class="inline-block mt-2 text-film-gold text-xs hover:underline">觀看影片 ↗</a>}
-                </div>
-                <div class="text-right text-film-light/50 text-xs shrink-0 max-w-[35%] leading-relaxed">
-                  {w.year && <p class="font-mono">{w.year}</p>}
-                  {w.type && <p>{w.type}</p>}
-                </div>
-              </article>
-            ))}
-          </div>
-          {works.length > COLLAPSE_AT && <button type="button" data-more class="t-chip mt-4">顯示全部</button>}
-        </section>
-      )}
+          </section>
+        );
 
-      {experience.length > 0 && (
-        <section id="experience" class="t-sec">
-          <h2 class="t-title">教學與專業經歷</h2>
-          {experience.map((e: any) => (
-            <div class="py-4 border-t border-white/10">
-              <p class="text-white font-semibold">{[e.org, e.role].filter(Boolean).join('｜')}</p>
-              {period(e) && <p class="text-film-gold text-sm font-mono mt-1">{period(e)}</p>}
-              {e.detail && <p class="text-film-light/60 text-sm leading-relaxed mt-1">{e.detail}</p>}
+        if (id === 'credits') return (
+          <section id="credits" class="t-sec">
+            <h2 class="t-title">{sec.title}</h2>
+            <CatChips target="credit-list" chips={creditChips} label="作品分類" />
+            <div id="credit-list" data-collapse>
+              {works.map((w: any) => (
+                <article data-row data-cat={cats.credits.catOf(w.category)} class="flex gap-4 py-4 border-t border-white/10">
+                  {imageSrc(w.image) && <img src={imageSrc(w.image)} alt="" loading="lazy" class="w-16 h-20 object-cover shrink-0" data-thumb />}
+                  <div class="flex-1 min-w-0">
+                    <h3 class="text-white font-semibold mb-1 break-words">{workName(w)}</h3>
+                    {w.role && <p class="text-film-light/70 text-sm leading-relaxed">{w.role}</p>}
+                    {(w.platform || w.note) && <p class="text-film-light/50 text-sm leading-relaxed">{[w.platform, w.note].filter(Boolean).join('｜')}</p>}
+                    {w.awards?.length > 0 && (
+                      <ul class="mt-2 space-y-0.5">{w.awards.map((a: string) => <li class="text-film-gold/80 text-xs leading-relaxed break-words">{a}</li>)}</ul>
+                    )}
+                    {w.video && <a href={w.video} target="_blank" rel="noopener noreferrer" class="inline-block mt-2 text-film-gold text-xs hover:underline">觀看影片 ↗</a>}
+                  </div>
+                  <div class="text-right text-film-light/50 text-xs shrink-0 max-w-[35%] leading-relaxed">
+                    {w.year && <p class="font-mono">{w.year}</p>}
+                    {w.type && <p>{w.type}</p>}
+                  </div>
+                </article>
+              ))}
             </div>
-          ))}
-        </section>
-      )}
+            {works.length > COLLAPSE_AT && <button type="button" data-more class="t-chip mt-4">顯示全部</button>}
+          </section>
+        );
 
-      {awards.length > 0 && (
-        <section id="awards" class="t-sec">
-          <h2 class="t-title">獲獎紀錄</h2>
-          {awards.map((a: any) => (
-            <p class="py-3 border-t border-white/10 text-film-light/80 text-sm leading-relaxed">
-              {a.year && <span class="font-mono text-film-gold mr-3">{a.year}</span>}{a.title}
-            </p>
-          ))}
-        </section>
-      )}
+        if (id === 'experience') return (
+          <section id="experience" class="t-sec">
+            <h2 class="t-title">{sec.title}</h2>
+            <CatChips target="experience-list" chips={cats.experience.chips(experience, (e: any) => e.category)} />
+            <div id="experience-list" data-filterable>
+              {experience.map((e: any) => (
+                <div data-row data-cat={cats.experience.catOf(e.category)} class="py-4 border-t border-white/10">
+                  <p class="text-white font-semibold">{[e.org, e.role].filter(Boolean).join('｜')}</p>
+                  {period(e) && <p class="text-film-gold text-sm font-mono mt-1">{period(e)}</p>}
+                  {e.detail && <p class="text-film-light/60 text-sm leading-relaxed mt-1">{e.detail}</p>}
+                </div>
+              ))}
+            </div>
+          </section>
+        );
 
-      {projects.length > 0 && (
-        <section id="projects" class="t-sec">
-          <h2 class="t-title">產學計畫</h2>
-          <div data-collapse>
-            {projects.map((p: any) => (
-              <div data-row class="py-3 border-t border-white/10">
-                <p class="text-white text-sm leading-relaxed break-words">{p.title}</p>
-                <p class="text-film-light/50 text-xs mt-1 leading-relaxed">
-                  {[p.year, p.funder, p.role].filter(Boolean).join('｜')}
+        if (id === 'awards') return (
+          <section id="awards" class="t-sec">
+            <h2 class="t-title">{sec.title}</h2>
+            <CatChips target="awards-list" chips={cats.awards.chips(awards, (a: any) => a.category)} />
+            <div id="awards-list" data-filterable>
+              {awards.map((a: any) => (
+                <p data-row data-cat={cats.awards.catOf(a.category)} class="py-3 border-t border-white/10 text-film-light/80 text-sm leading-relaxed">
+                  {a.year && <span class="font-mono text-film-gold mr-3">{a.year}</span>}{a.title}
                 </p>
-              </div>
-            ))}
-          </div>
-          {projects.length > COLLAPSE_AT && <button type="button" data-more class="t-chip mt-4">顯示全部</button>}
-        </section>
-      )}
-
-      {papers.length > 0 && (
-        <section id="papers" class="t-sec">
-          <h2 class="t-title">研究論文</h2>
-          {paperGroups.map((g) => (
-            <div class="mb-8">
-              <h3 class="text-film-gold text-sm font-semibold mb-2">{g.name}</h3>
-              <div data-collapse>
-                {g.items.map((p: any) => <p data-row class="py-3 border-t border-white/10 text-film-light/70 text-sm leading-relaxed break-words">{p.citation}</p>)}
-              </div>
-              {g.items.length > COLLAPSE_AT && <button type="button" data-more class="t-chip mt-4">顯示全部</button>}
+              ))}
             </div>
-          ))}
-        </section>
-      )}
+          </section>
+        );
 
-      {teaching.length > 0 && (
-        <section id="teaching" class="t-sec">
-          <h2 class="t-title">教學指導</h2>
-          {teaching.map((g: any) => (
-            <div class="py-3 border-t border-white/10">
-              <p class="text-white text-sm">{(g.works ?? []).map((w: string) => `《${w}》`).join('、')}</p>
-              <p class="text-film-light/50 text-xs mt-1">{[g.year, g.type, g.role].filter(Boolean).join('｜')}</p>
+        if (id === 'projects') return (
+          <section id="projects" class="t-sec">
+            <h2 class="t-title">{sec.title}</h2>
+            <CatChips target="projects-list" chips={cats.projects.chips(projects, (p: any) => p.category)} />
+            <div id="projects-list" data-collapse>
+              {projects.map((p: any) => (
+                <div data-row data-cat={cats.projects.catOf(p.category)} class="py-3 border-t border-white/10">
+                  <p class="text-white text-sm leading-relaxed break-words">{p.title}</p>
+                  <p class="text-film-light/50 text-xs mt-1 leading-relaxed">
+                    {[p.year, p.funder, p.role].filter(Boolean).join('｜')}
+                  </p>
+                </div>
+              ))}
             </div>
-          ))}
-        </section>
-      )}
+            {projects.length > COLLAPSE_AT && <button type="button" data-more class="t-chip mt-4">顯示全部</button>}
+          </section>
+        );
 
-      {licenses.length > 0 && (
-        <section id="licenses" class="t-sec">
-          <h2 class="t-title">專業證照</h2>
-          {licenses.map((l) => <p class="py-3 border-t border-white/10 text-film-light/80 text-sm leading-relaxed break-words">{l}</p>)}
-        </section>
-      )}
-
-      {services.length > 0 && (
-        <section id="services" class="t-sec">
-          <h2 class="t-title">專業服務</h2>
-          {services.map((s) => <p class="py-3 border-t border-white/10 text-film-light/80 text-sm leading-relaxed">{s}</p>)}
-        </section>
-      )}
-
-      {custom.map((s: any, i: number) => (
-        <section id={`custom-${i}`} class="t-sec">
-          <h2 class="t-title">{s.title}</h2>
-          {s.items.map((x: string) => <p class="py-3 border-t border-white/10 text-film-light/80 text-sm leading-relaxed">{x}</p>)}
-        </section>
-      ))}
-    </div>
-
-    {(hasVideo || feedback.length > 0) && (
-      <aside class="t-side">
-        {hasVideo && (
-          <div class="t-side-facts">
-            <h2 class="text-white text-lg font-semibold border-b border-white/10 pb-3">教師資料</h2>
-            <dl class="t-facts">
-              <div><dt>職稱</dt><dd>{t.title}</dd></div>
-              {t.specialty && <div><dt>專業領域</dt><dd>{t.specialty}</dd></div>}
-              {education.length > 0 && <div><dt>學歷</dt><dd>{education.map((e) => <span class="block">{e}</span>)}</dd></div>}
-              {t.links?.map((l: any) => <div><dt>{l.label}</dt><dd><a href={l.url} target="_blank" rel="noopener noreferrer" class="text-film-gold hover:underline break-all">{l.url}</a></dd></div>)}
-            </dl>
-          </div>
-        )}
-        {feedback.length > 0 && (
-          <section id="student-feedback" class="t-side-feedback">
-            <h2 class="t-title !text-xl">學生回饋</h2>
-            {feedback.some((f: any) => f.demo) && <p class="text-film-light/50 text-xs mb-3">以下為示範內容</p>}
-            {feedback.map((f: any) => (
-              <article class="bg-film-gray border border-white/10 p-5 mb-3">
-                <span class="block font-display text-4xl leading-none text-film-gold" aria-hidden="true">“</span>
-                <p class="text-film-light/90 text-sm leading-loose my-3">{f.text}</p>
-                <p class="border-t border-white/10 pt-3 text-white text-sm font-semibold">
-                  {f.name || '匿名'}{f.demo && <span class="text-film-light/50 font-normal text-xs">｜示範</span>}
-                </p>
-              </article>
+        if (id === 'papers') return (
+          <section id="papers" class="t-sec">
+            <h2 class="t-title">{sec.title}</h2>
+            {paperGroups.map((g) => (
+              <div class="mb-8">
+                <h3 class="text-film-gold text-sm font-semibold mb-2">{g.name}</h3>
+                <div data-collapse>
+                  {g.items.map((p: any) => <p data-row class="py-3 border-t border-white/10 text-film-light/70 text-sm leading-relaxed break-words">{p.citation}</p>)}
+                </div>
+                {g.items.length > COLLAPSE_AT && <button type="button" data-more class="t-chip mt-4">顯示全部</button>}
+              </div>
             ))}
           </section>
-        )}
+        );
+
+        if (id === 'teaching') return (
+          <section id="teaching" class="t-sec">
+            <h2 class="t-title">{sec.title}</h2>
+            <CatChips target="teaching-list" chips={cats.teaching.chips(teaching, (g: any) => g.category)} />
+            <div id="teaching-list" data-filterable>
+              {teaching.map((g: any) => (
+                <div data-row data-cat={cats.teaching.catOf(g.category)} class="py-3 border-t border-white/10">
+                  <p class="text-white text-sm">{(g.works ?? []).map((w: string) => `《${w}》`).join('、')}</p>
+                  <p class="text-film-light/50 text-xs mt-1">{[g.year, g.type, g.role].filter(Boolean).join('｜')}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+        );
+
+        if (id === 'licenses') return (
+          <section id="licenses" class="t-sec">
+            <h2 class="t-title">{sec.title}</h2>
+            <CatChips target="licenses-list" chips={cats.licenses.chips(licenses, (l: any) => l?.category)} />
+            <div id="licenses-list" data-filterable>
+              {licenses.map((l: any) => <p data-row data-cat={cats.licenses.catOf(l?.category)} class="py-3 border-t border-white/10 text-film-light/80 text-sm leading-relaxed break-words">{text(l)}</p>)}
+            </div>
+          </section>
+        );
+
+        if (id === 'services') return (
+          <section id="services" class="t-sec">
+            <h2 class="t-title">{sec.title}</h2>
+            <CatChips target="services-list" chips={cats.services.chips(services, (s: any) => s?.category)} />
+            <div id="services-list" data-filterable>
+              {services.map((s: any) => <p data-row data-cat={cats.services.catOf(s?.category)} class="py-3 border-t border-white/10 text-film-light/80 text-sm leading-relaxed">{text(s)}</p>)}
+            </div>
+          </section>
+        );
+
+        const c: any = customByKey.get(id);
+        if (c) return (
+          <section id={c.anchor} class="t-sec">
+            <h2 class="t-title">{sec.title}</h2>
+            {c.body.map((p: string) => <p class="text-film-light/80 leading-loose mb-4 whitespace-pre-line">{p.trim()}</p>)}
+            {c.items.map((x: string) => <p class="py-3 border-t border-white/10 text-film-light/80 text-sm leading-relaxed">{x}</p>)}
+            {c.entries.length > 0 && (
+              <>
+                <CatChips target={`${c.anchor}-list`} chips={c.chips} />
+                <div id={`${c.anchor}-list`} data-filterable>
+                  {c.entries.map((e: any) => (
+                    <div data-row data-cat={c.cs.catOf(e.category)} class="py-3 border-t border-white/10">
+                      {e.title && <p class="text-white text-sm leading-relaxed break-words">{e.year && <span class="font-mono text-film-gold mr-3">{e.year}</span>}{e.title}</p>}
+                      {!e.title && e.year && <p class="font-mono text-film-gold text-sm">{e.year}</p>}
+                      {e.detail && <p class="text-film-light/60 text-sm leading-relaxed mt-1 whitespace-pre-line break-words">{e.detail}</p>}
+                      {e.url && <a href={e.url} target="_blank" rel="noopener noreferrer" class="inline-block mt-2 text-film-gold text-xs hover:underline break-all">{e.link_label || '相關連結'} ↗</a>}
+                    </div>
+                  ))}
+                </div>
+              </>
+            )}
+          </section>
+        );
+        return null;
+      })}
+    </div>
+
+    {showFeedback && (
+      <aside class="t-side">
+        <section id="student-feedback" class="t-side-feedback">
+          <h2 class="t-title !text-xl">{feedbackSec.title}</h2>
+          {feedback.some((f: any) => f.demo) && <p class="text-film-light/50 text-xs mb-3">以下為示範內容</p>}
+          {feedback.map((f: any) => (
+            <article class="bg-film-gray border border-white/10 p-5 mb-3">
+              <span class="block font-display text-4xl leading-none text-film-gold" aria-hidden="true">“</span>
+              <p class="text-film-light/90 text-sm leading-loose my-3">{f.text}</p>
+              <p class="border-t border-white/10 pt-3 text-white text-sm font-semibold">
+                {f.name || '匿名'}{f.demo && <span class="text-film-light/50 font-normal text-xs">｜示範</span>}
+              </p>
+            </article>
+          ))}
+        </section>
       </aside>
     )}
   </div>
@@ -309,23 +371,32 @@ const description = t.bio?.slice(0, 120) || `${t.name}，${t.title}。專業領�
 
 <style is:global>
   .t-sec { margin-bottom: 3.5rem; scroll-margin-top: 6rem; }
-  #student-feedback { scroll-margin-top: 6rem; }
+  #student-feedback, #about { scroll-margin-top: 6rem; }
   .t-title { display: flex; align-items: center; gap: .75rem; font-size: 1.5rem; font-weight: 700; color: #fff; margin-bottom: 1.25rem; }
   .t-title::before { content: ''; width: 4px; height: 1.6rem; border-radius: 3px; background: #c9a84c; flex: none; }
   .t-facts > div { padding: .8rem 0; border-bottom: 1px solid rgb(255 255 255 / .08); font-size: .9rem; line-height: 1.7; }
   .t-facts dt { color: #fff; font-weight: 600; margin-bottom: .15rem; }
   .t-facts dd { color: rgb(240 237 232 / .65); }
+  .t-facts-below { margin-top: 1.5rem; border-top: 1px solid rgb(255 255 255 / .08); }
+  .t-facts-below > div:last-child { border-bottom: 0; padding-bottom: 0; }
+  /* 個人簡介過長時先收合，按鈕展開 */
+  .t-bio.is-clamped { max-height: 13rem; overflow: hidden; -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
   .t-chip { display: inline-flex; align-items: center; min-height: 40px; padding: .35rem .9rem; font-size: .85rem; border: 1px solid rgb(255 255 255 / .2); color: rgb(240 237 232 / .8); transition: all .2s; }
   .t-chip:hover { border-color: #c9a84c; color: #c9a84c; }
   .t-chip-on { background: #c9a84c; border-color: #c9a84c; color: #0a0a0a; }
   .t-chip-on:hover { color: #0a0a0a; }
   .t-chip:focus-visible, [data-jump]:focus-visible { outline: 2px solid #c9a84c; outline-offset: 2px; }
+  /* 代表作品封面：前景清晰圖可自由移動縮放，背景為同圖放大模糊（與後台封面編輯器相同的計算方式） */
+  .tc-cover { position: relative; overflow: hidden; container-type: inline-size; }
+  .tc-cover img { max-width: none; }
+  .tc-bg { position: absolute; inset: -12%; width: 124%; height: 124%; object-fit: cover; filter: blur(calc(var(--blur) * 100cqw / 220)) brightness(var(--dim)); }
+  .tc-fg { position: absolute; left: var(--x); top: var(--y); width: 100%; height: 100%; object-fit: contain; transform: translate(-50%, -50%) scale(var(--z)); }
+  .tc-cover.is-broken img { display: none; }
   .t-layout.t-has-side { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 3.5rem; }
-  /* 手機：基本資料排在長作品與經歷之前，學生回饋在最後 */
+  /* 手機：學生回饋在最後 */
   @media (max-width: 800px) {
     .t-layout.t-has-side { display: flex; flex-direction: column; gap: 0; }
     .t-side { display: contents; }
-    .t-side-facts { order: 0; margin-bottom: 2.5rem; }
     .t-main { order: 1; }
     .t-side-feedback { order: 2; }
   }
@@ -333,8 +404,9 @@ const description = t.bio?.slice(0, 120) || `${t.name}，${t.title}。專業領�
 
 <script>
   const LIMIT = 10;
-  document.querySelectorAll<HTMLElement>('[data-collapse]').forEach((box) => {
+  document.querySelectorAll<HTMLElement>('[data-collapse], [data-filterable]').forEach((box) => {
     const rows = [...box.querySelectorAll<HTMLElement>(':scope > [data-row]')];
+    const limit = box.hasAttribute('data-collapse') ? LIMIT : Infinity;
     const next = box.nextElementSibling as HTMLElement | null;
     const more = next?.matches('[data-more]') ? next : null;
     const bar = box.id ? document.querySelector<HTMLElement>(`[data-filters="${box.id}"]`) : null;
@@ -344,9 +416,9 @@ const description = t.bio?.slice(0, 120) || `${t.name}，${t.title}。專業領�
     const apply = () => {
       const match = rows.filter((r) => cat === 'all' || r.dataset.cat === cat);
       rows.forEach((r) => r.classList.add('hidden'));
-      match.forEach((r, i) => r.classList.toggle('hidden', !open && i >= LIMIT));
+      match.forEach((r, i) => r.classList.toggle('hidden', !open && i >= limit));
       if (more) {
-        more.classList.toggle('hidden', match.length <= LIMIT);
+        more.classList.toggle('hidden', match.length <= limit);
         more.textContent = open ? '收合' : '顯示全部';
       }
     };
@@ -364,10 +436,43 @@ const description = t.bio?.slice(0, 120) || `${t.name}，${t.title}。專業領�
     apply();
   });
 
+  // 個人簡介：超過高度才收合並顯示「閱讀完整簡介」
+  const bio = document.querySelector<HTMLElement>('[data-bio]');
+  const bioBtn = document.querySelector<HTMLButtonElement>('[data-bio-toggle]');
+  if (bio && bioBtn) {
+    bio.classList.add('is-clamped');
+    if (bio.scrollHeight - bio.clientHeight > 24) {
+      bioBtn.classList.remove('hidden');
+      bioBtn.addEventListener('click', () => {
+        const opening = bio.classList.contains('is-clamped');
+        bio.classList.toggle('is-clamped', !opening);
+        bioBtn.textContent = opening ? '收合簡介' : '閱讀完整簡介';
+        bioBtn.setAttribute('aria-expanded', String(opening));
+        if (!opening) bio.closest('section')?.scrollIntoView({ block: 'nearest' });
+      });
+    } else {
+      bio.classList.remove('is-clamped');
+    }
+  }
+
+  // 代表作品封面：圖片讀不到時退回預設底圖，不顯示破圖
+  document.querySelectorAll<HTMLElement>('[data-cover]').forEach((box) => {
+    const fail = () => box.classList.add('is-broken');
+    box.querySelectorAll('img').forEach((img) => {
+      if (img.complete && img.naturalWidth === 0) fail();
+      else img.addEventListener('error', fail, { once: true });
+    });
+  });
+  document.querySelectorAll<HTMLImageElement>('img[data-thumb]').forEach((img) => {
+    const hide = () => img.remove();
+    if (img.complete && img.naturalWidth === 0) hide();
+    else img.addEventListener('error', hide, { once: true });
+  });
+
   // 頁內導覽：配合平滑捲動
   document.querySelectorAll<HTMLAnchorElement>('[data-jump]').forEach((a) => {
     a.addEventListener('click', (e) => {
-      const target = document.querySelector<HTMLElement>(a.getAttribute('href')!);
+      const target = document.getElementById(a.getAttribute('href')!.slice(1));
       const lenis = (window as any).__lenis;
       if (target && lenis) { e.preventDefault(); lenis.scrollTo(target, { offset: -90 }); }
     });

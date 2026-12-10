@@ -1,0 +1,11 @@
+---
+// 教師頁分類篩選按鈕列：沿用作品列表原本的按鈕樣式（.t-chip），由後台分類資料產生
+interface Props { target: string; chips: { id: string; name: string }[]; label?: string }
+const { target, chips, label = '分類' } = Astro.props;
+---
+{chips.length > 1 && (
+  <div class="flex flex-wrap gap-2 mb-4" data-filters={target} aria-label={label}>
+    <button type="button" data-filter="all" aria-pressed="true" class="t-chip t-chip-on">全部</button>
+    {chips.map((c) => <button type="button" data-filter={c.id} aria-pressed="false" class="t-chip">{c.name}</button>)}
+  </div>
+)}
