@@ -1,10 +1,38 @@
 ---
-// 課程規劃：正式課程地圖（內容與四屆資料來自課程規劃交接包，樣式限定在 .cur-page 內）
+// 課程規劃：正式課程地圖。各屆課綱由後台「正式課程地圖（各屆課綱）」編輯，一屆一個檔案（src/data/curriculum-map/）
+// 只有勾選「在前台公開顯示」的屆別會放進頁面
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import base from '../../curriculum/base.css?raw';
 import css from '../../curriculum/map.css?raw';
 import body from '../../curriculum/map.body.html?raw';
-import js from '../../curriculum/map.js?raw';
+import jsRaw from '../../curriculum/map.js?raw';
+
+const files = import.meta.glob('../../data/curriculum-map/*.json', { eager: true, import: 'default' });
+const int = (v: unknown, d = 0) => { const n = Number(v); return Number.isFinite(n) ? Math.round(n) : d; };
+const cohorts: Record<string, unknown> = {};
+for (const raw of Object.values(files) as any[]) {
+  const year = String(raw?.year ?? '').trim();
+  if (!/^\d{2,3}$/.test(year) || raw.published !== true) continue;
+  const seen = new Set<string>();
+  cohorts[year] = {
+    published: true,
+    abilities: (raw.abilities ?? []).map((a: unknown) => String(a ?? '')),
+    required: [0, 1, 2, 3, 4].map((i) => int(raw.required?.[i])),
+    requirements: (raw.requirements ?? []).map((r: unknown) => String(r ?? '')).filter(Boolean),
+    courses: (raw.courses ?? []).filter((c: any) => c && String(c.name ?? '').trim()).map((c: any, i: number) => {
+      let id = String(c.id ?? '').trim() || `c${i}`;
+      while (seen.has(id)) id += '_';
+      seen.add(id);
+      return {
+        code: String(c.code ?? ''), year: Math.min(4, Math.max(1, int(c.year, 1))), sem: int(c.sem, 1) === 2 ? 2 : 1,
+        cat: Math.min(4, Math.max(0, int(c.cat))), credits: int(c.credits), hours: int(c.hours), name: String(c.name).trim(),
+        english: String(c.english ?? ''), star: !!c.star, id,
+        abilities: [...new Set((Array.isArray(c.abilities) ? c.abilities : []).map((a: unknown) => int(a, -1)).filter((a: number) => a >= 0 && a < 9))],
+      };
+    }),
+  };
+}
+const js = jsRaw.replace('__CURRICULUM_DATA__', JSON.stringify(cohorts).replace(/</g, '\\u003c'));
 ---
 
 <BaseLayout

@@ -1,0 +1,58 @@
+---
+// 招生探索頁共用相簿：0 張→保底圖示（slot）；1 張→直接顯示；多張→左右切換、位置指示、觸控滑動
+// 圖片讀不到會自動跳過；全部失敗就恢復保底圖示。互動在 src/scripts/curriculum-explore.ts
+import { photoAttrs } from '../../lib/photo';
+import type { Photo } from '../../lib/gallery';
+
+interface Props {
+  photos: Photo[];
+  ratio: string; // 電腦版展示比例，例如 "16 / 9"（須與後台相簿編輯器的預覽比例一致）
+  mratio?: string; // 手機版（≤540px）展示比例
+  label: string;
+  sizes?: string;
+  eager?: boolean; // 首屏第一張優先載入
+  zoomable?: boolean; // 可點擊放大
+  autoplay?: boolean;
+  counter?: boolean; // 顯示「1 / 5」頁數
+  class?: string;
+}
+const { photos, ratio, mratio = ratio, label, sizes = '(min-width: 1024px) 600px, 100vw', eager = false, zoomable = false, autoplay = false, counter = false, class: cls } = Astro.props;
+const many = photos.length > 1;
+// 放大檢視用最大的壓縮版（不直接載入可能好幾 MB 的原圖）
+const full = (src: string) => { const a = photoAttrs(src, sizes) as { srcset?: string }; return a.srcset ? a.srcset.split(', ').pop()!.split(' ')[0] : src; };
+---
+<div
+  class:list={['cg', cls, { 'cg-has': photos.length > 0, 'cg-zoom': zoomable && photos.length > 0 }]}
+  style={`--r:${ratio};--mr:${mratio}`}
+  data-cg={photos.length ? '' : undefined}
+  data-autoplay={autoplay && many ? '' : undefined}
+  role={many ? 'group' : undefined}
+  aria-roledescription={many ? '相簿' : undefined}
+  aria-label={many ? label : undefined}
+>
+  <div class="cg-fallback" aria-hidden={photos.length ? 'true' : undefined}><slot /></div>
+  {photos.map((p, i) => (
+    <img
+      {...photoAttrs(p.src, sizes)}
+      alt={p.alt || label}
+      class:list={['cg-img', { on: i === 0 }]}
+      style={p.style}
+      loading={eager && i === 0 ? 'eager' : 'lazy'}
+      fetchpriority={eager && i === 0 ? 'high' : undefined}
+      decoding="async"
+      data-caption={p.caption || undefined}
+      data-full={full(p.src)}
+      draggable="false"
+    />
+  ))}
+  {zoomable && photos.length > 0 && <button type="button" class="cg-open" data-cg-open aria-label={`放大觀看：${label}`}></button>}
+  {many && (
+    <>
+      <button type="button" class="cg-nav cg-prev" data-cg-prev aria-label="上一張">‹</button>
+      <button type="button" class="cg-nav cg-next" data-cg-next aria-label="下一張">›</button>
+      <div class="cg-dots" aria-hidden="true">{photos.map((_, i) => <span class:list={{ on: i === 0 }}></span>)}</div>
+      <span class:list={['cg-count', { 'sr-only': !counter }]} aria-live="polite"><b>1</b> / {photos.length}</span>
+      {autoplay && <button type="button" class="cg-pause" data-cg-pause aria-label="暫停輪播" aria-pressed="false">Ⅱ</button>}
+    </>
+  )}
+</div>

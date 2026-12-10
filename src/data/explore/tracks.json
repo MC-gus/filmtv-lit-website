@@ -1,0 +1,320 @@
+{
+  "tracks": [
+    {
+      "id": "script",
+      "name": "編劇與創意敘事",
+      "en": "STORY / SCRIPT",
+      "summary": "讓腦中的想法變成可以被拍攝的故事。",
+      "intro": "從故事構思、人物及敘事分析出發，練習將創意轉化成劇本與影像企劃。",
+      "careers": "編劇、企劃、內容創作",
+      "icon": "script",
+      "color": "#73512e",
+      "photos": [],
+      "autoplay": false,
+      "courses": [
+        {
+          "id": "script-1",
+          "name": "創意敘事語言",
+          "desc": "",
+          "photos": []
+        },
+        {
+          "id": "script-2",
+          "name": "劇本寫作",
+          "desc": "",
+          "photos": []
+        },
+        {
+          "id": "script-3",
+          "name": "進階劇本寫作",
+          "desc": "",
+          "photos": []
+        },
+        {
+          "id": "script-4",
+          "name": "劇本分析",
+          "desc": "",
+          "photos": []
+        }
+      ]
+    },
+    {
+      "id": "camera",
+      "name": "導演與影像攝製",
+      "en": "DIRECTING / CAMERA",
+      "summary": "掌握鏡頭、光線與現場創作。",
+      "intro": "探索導演、攝影、場景燈光與團隊製作，將文字與概念轉化成畫面。",
+      "careers": "導演、攝影、燈光、影像製作",
+      "icon": "camera",
+      "color": "#66582f",
+      "photos": [],
+      "autoplay": false,
+      "courses": [
+        {
+          "id": "camera-1",
+          "name": "基礎影視攝影",
+          "desc": "",
+          "photos": []
+        },
+        {
+          "id": "camera-2",
+          "name": "進階影視攝影",
+          "desc": "",
+          "photos": []
+        },
+        {
+          "id": "camera-3",
+          "name": "導演實務",
+          "desc": "",
+          "photos": []
+        },
+        {
+          "id": "camera-4",
+          "name": "場景與燈光一",
+          "desc": "",
+          "photos": []
+        },
+        {
+          "id": "camera-5",
+          "name": "影像製作實務一",
+          "desc": "",
+          "photos": []
+        }
+      ]
+    },
+    {
+      "id": "edit",
+      "name": "剪輯與影像後製",
+      "en": "EDIT / POST",
+      "summary": "讓素材在時間軸上形成完整作品。",
+      "intro": "練習剪輯、數位影像處理及後期製作技術，理解節奏、視覺與敘事的關係。",
+      "careers": "剪輯、影像後製、數位內容製作",
+      "icon": "edit",
+      "color": "#474356",
+      "photos": [],
+      "autoplay": false,
+      "courses": [
+        {
+          "id": "edit-1",
+          "name": "數位影像剪輯一",
+          "desc": "",
+          "photos": []
+        },
+        {
+          "id": "edit-2",
+          "name": "數位影像剪輯二",
+          "desc": "",
+          "photos": []
+        },
+        {
+          "id": "edit-3",
+          "name": "基礎數位影像處理",
+          "desc": "",
+          "photos": []
+        },
+        {
+          "id": "edit-4",
+          "name": "數位後期製作一",
+          "desc": "",
+          "photos": []
+        },
+        {
+          "id": "edit-5",
+          "name": "後期技術專題一",
+          "desc": "",
+          "photos": []
+        }
+      ]
+    },
+    {
+      "id": "sound",
+      "name": "聲音與聽覺設計",
+      "en": "SOUND / AUDIO",
+      "summary": "讓畫面不只被看見，也被聽見。",
+      "intro": "探索聲音後製與配音，學習以聽覺元素豐富影像表現。",
+      "careers": "聲音後製、配音、影音製作",
+      "icon": "sound",
+      "color": "#36504a",
+      "photos": [],
+      "autoplay": false,
+      "courses": [
+        {
+          "id": "sound-1",
+          "name": "基礎聲音後期製作",
+          "desc": "",
+          "photos": []
+        },
+        {
+          "id": "sound-2",
+          "name": "進階聲音後期製作",
+          "desc": "",
+          "photos": []
+        },
+        {
+          "id": "sound-3",
+          "name": "配音專題研究",
+          "desc": "",
+          "photos": []
+        }
+      ]
+    },
+    {
+      "id": "acting",
+      "name": "表演與鏡頭表達",
+      "en": "ACTING / PERFORMANCE",
+      "summary": "在鏡頭前傳遞角色與情緒。",
+      "intro": "透過影視表演及口語表達，探索角色、鏡頭與觀眾之間的關係。",
+      "careers": "影視表演、主持、口語內容創作",
+      "icon": "acting",
+      "color": "#69434b",
+      "photos": [],
+      "autoplay": false,
+      "courses": [
+        {
+          "id": "acting-1",
+          "name": "基礎影視表演",
+          "desc": "",
+          "photos": []
+        },
+        {
+          "id": "acting-2",
+          "name": "影視表演實務",
+          "desc": "",
+          "photos": []
+        },
+        {
+          "id": "acting-3",
+          "name": "口語創意表達",
+          "desc": "",
+          "photos": []
+        },
+        {
+          "id": "acting-4",
+          "name": "劇本分析",
+          "desc": "",
+          "photos": []
+        }
+      ]
+    },
+    {
+      "id": "art",
+      "name": "美術與造型設計",
+      "en": "ART / MAKEUP",
+      "summary": "為影像創造可辨識的視覺世界。",
+      "intro": "從妝容、造型與場景出發，探索角色形象和影像風格的設計。",
+      "careers": "影視造型、特殊化妝、場景美術",
+      "icon": "art",
+      "color": "#644533",
+      "photos": [],
+      "autoplay": false,
+      "courses": [
+        {
+          "id": "art-1",
+          "name": "基礎影視三妝",
+          "desc": "",
+          "photos": []
+        },
+        {
+          "id": "art-2",
+          "name": "特殊化妝設計",
+          "desc": "",
+          "photos": []
+        },
+        {
+          "id": "art-3",
+          "name": "影視造型設計",
+          "desc": "",
+          "photos": []
+        },
+        {
+          "id": "art-4",
+          "name": "場景與燈光二",
+          "desc": "",
+          "photos": []
+        }
+      ]
+    },
+    {
+      "id": "media",
+      "name": "媒體與產業經營",
+      "en": "MEDIA / PRODUCTION",
+      "summary": "讓創作被看見，也理解產業如何運作。",
+      "intro": "探索製片管理、網路影音、社群媒體與文化創意產業。",
+      "careers": "製片、媒體企劃、社群內容經營",
+      "icon": "media",
+      "color": "#46563b",
+      "photos": [],
+      "autoplay": false,
+      "courses": [
+        {
+          "id": "media-1",
+          "name": "製片管理實務",
+          "desc": "",
+          "photos": []
+        },
+        {
+          "id": "media-2",
+          "name": "社群媒體管理與行銷",
+          "desc": "",
+          "photos": []
+        },
+        {
+          "id": "media-3",
+          "name": "網路影音實務",
+          "desc": "",
+          "photos": []
+        },
+        {
+          "id": "media-4",
+          "name": "文化創意產業",
+          "desc": "",
+          "photos": []
+        }
+      ]
+    },
+    {
+      "id": "film",
+      "name": "電影鑑賞與紀實",
+      "en": "FILM / DOCUMENTARY",
+      "summary": "從觀看世界開始，建立自己的影像觀點。",
+      "intro": "透過電影美學、世界電影與紀錄片製作，探索不同敘事形式及影像文化。",
+      "careers": "紀錄片創作、影像研究、電影評論",
+      "icon": "film",
+      "color": "#4f4c66",
+      "photos": [],
+      "autoplay": false,
+      "courses": [
+        {
+          "id": "film-1",
+          "name": "電影美學概論",
+          "desc": "",
+          "photos": []
+        },
+        {
+          "id": "film-2",
+          "name": "世界短片賞析",
+          "desc": "",
+          "photos": []
+        },
+        {
+          "id": "film-3",
+          "name": "世界電影研究",
+          "desc": "",
+          "photos": []
+        },
+        {
+          "id": "film-4",
+          "name": "紀錄片製作概論",
+          "desc": "",
+          "photos": []
+        },
+        {
+          "id": "film-5",
+          "name": "紀錄片製作實務",
+          "desc": "",
+          "photos": []
+        }
+      ]
+    }
+  ]
+}

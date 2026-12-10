@@ -1,0 +1,2036 @@
+{
+  "year": "112",
+  "published": true,
+  "abilities": [
+    "創意企劃與敘事",
+    "導演與影像攝製",
+    "剪輯與數位後製",
+    "聲音設計與製作",
+    "表演與口語傳達",
+    "美術與造型設計",
+    "媒體經營與製片",
+    "影視鑑賞與研究",
+    "綜合影視創作"
+  ],
+  "required": [
+    18,
+    6,
+    38,
+    56,
+    10
+  ],
+  "requirements": [
+    "通過「校外英語文能力測驗」或「校內英語文能力檢定」。",
+    "通識選修課程修滿10學分,四大領域每類至少需修2學分。",
+    "參與影視專業創作至少5件(含)以上,累積作品長度達60分鐘以上。",
+    "第四學年完成畢業製作(畢業製作細則另行公布),並公開成果發表。",
+    "四學年內影視實作時數累積達200小時。(執行細則另行公布)"
+  ],
+  "courses": [
+    {
+      "code": "00018259",
+      "year": 1,
+      "sem": 1,
+      "cat": 0,
+      "credits": 2,
+      "hours": 2,
+      "name": "電腦軟體應用",
+      "english": "computer software application",
+      "star": false,
+      "id": "0",
+      "abilities": []
+    },
+    {
+      "code": "00017754",
+      "year": 2,
+      "sem": 1,
+      "cat": 0,
+      "credits": 2,
+      "hours": 2,
+      "name": "實用英文",
+      "english": "Practical English",
+      "star": false,
+      "id": "1",
+      "abilities": []
+    },
+    {
+      "code": "00017842",
+      "year": 1,
+      "sem": 1,
+      "cat": 0,
+      "credits": 2,
+      "hours": 2,
+      "name": "中文溝通表達",
+      "english": "Chinese Communication and Expression",
+      "star": false,
+      "id": "2",
+      "abilities": []
+    },
+    {
+      "code": "00001414",
+      "year": 2,
+      "sem": 2,
+      "cat": 0,
+      "credits": 2,
+      "hours": 2,
+      "name": "英語會話",
+      "english": "English Conversation",
+      "star": false,
+      "id": "3",
+      "abilities": []
+    },
+    {
+      "code": "00001485",
+      "year": 1,
+      "sem": 1,
+      "cat": 0,
+      "credits": 2,
+      "hours": 2,
+      "name": "體育一",
+      "english": "Physical Education I",
+      "star": false,
+      "id": "4",
+      "abilities": []
+    },
+    {
+      "code": "00017753",
+      "year": 2,
+      "sem": 2,
+      "cat": 0,
+      "credits": 2,
+      "hours": 2,
+      "name": "職場英文",
+      "english": "workplace english",
+      "star": false,
+      "id": "5",
+      "abilities": []
+    },
+    {
+      "code": "00014042",
+      "year": 1,
+      "sem": 2,
+      "cat": 0,
+      "credits": 2,
+      "hours": 2,
+      "name": "邏輯運算思維",
+      "english": "Logic and Computational Thinking",
+      "star": false,
+      "id": "6",
+      "abilities": []
+    },
+    {
+      "code": "00017843",
+      "year": 1,
+      "sem": 2,
+      "cat": 0,
+      "credits": 2,
+      "hours": 2,
+      "name": "中文閱讀賞析",
+      "english": "Chinese Reading and Appreciation",
+      "star": false,
+      "id": "7",
+      "abilities": []
+    },
+    {
+      "code": "00001487",
+      "year": 1,
+      "sem": 2,
+      "cat": 0,
+      "credits": 2,
+      "hours": 2,
+      "name": "體育二",
+      "english": "Physical Education II",
+      "star": false,
+      "id": "8",
+      "abilities": []
+    },
+    {
+      "code": "00014604",
+      "year": 1,
+      "sem": 1,
+      "cat": 1,
+      "credits": 2,
+      "hours": 2,
+      "name": "職場倫理",
+      "english": "Workplace Ethics",
+      "star": false,
+      "id": "9",
+      "abilities": []
+    },
+    {
+      "code": "00014605",
+      "year": 1,
+      "sem": 1,
+      "cat": 1,
+      "credits": 2,
+      "hours": 2,
+      "name": "產業論壇",
+      "english": "Industry Forum",
+      "star": false,
+      "id": "10",
+      "abilities": [
+        6
+      ]
+    },
+    {
+      "code": "00016085",
+      "year": 1,
+      "sem": 2,
+      "cat": 1,
+      "credits": 2,
+      "hours": 2,
+      "name": "藝術行政管理",
+      "english": "Arts Administration",
+      "star": false,
+      "id": "11",
+      "abilities": [
+        6
+      ]
+    },
+    {
+      "code": "00016176",
+      "year": 1,
+      "sem": 1,
+      "cat": 2,
+      "credits": 2,
+      "hours": 2,
+      "name": "基礎影視攝影",
+      "english": "Basic Video Photography",
+      "star": true,
+      "id": "12",
+      "abilities": [
+        1
+      ]
+    },
+    {
+      "code": "00013820",
+      "year": 2,
+      "sem": 1,
+      "cat": 2,
+      "credits": 3,
+      "hours": 3,
+      "name": "影像製作實務一",
+      "english": "Film and TV Production I",
+      "star": true,
+      "id": "13",
+      "abilities": [
+        8
+      ]
+    },
+    {
+      "code": "00013822",
+      "year": 3,
+      "sem": 1,
+      "cat": 2,
+      "credits": 3,
+      "hours": 3,
+      "name": "影像製作實務三",
+      "english": "Film and TV Production III",
+      "star": false,
+      "id": "14",
+      "abilities": [
+        8
+      ]
+    },
+    {
+      "code": "00007377",
+      "year": 4,
+      "sem": 1,
+      "cat": 2,
+      "credits": 4,
+      "hours": 4,
+      "name": "畢業專題製作一",
+      "english": "Graduation ProjectI",
+      "star": true,
+      "id": "15",
+      "abilities": [
+        8
+      ]
+    },
+    {
+      "code": "00016180",
+      "year": 1,
+      "sem": 2,
+      "cat": 2,
+      "credits": 2,
+      "hours": 2,
+      "name": "新媒體與傳播",
+      "english": "New media and communication",
+      "star": false,
+      "id": "16",
+      "abilities": [
+        6
+      ]
+    },
+    {
+      "code": "00014703",
+      "year": 2,
+      "sem": 1,
+      "cat": 2,
+      "credits": 2,
+      "hours": 2,
+      "name": "影視類型研究",
+      "english": "Digital Vedio Editing I",
+      "star": false,
+      "id": "17",
+      "abilities": [
+        7
+      ]
+    },
+    {
+      "code": "00016209",
+      "year": 3,
+      "sem": 1,
+      "cat": 2,
+      "credits": 2,
+      "hours": 2,
+      "name": "影視行銷實務",
+      "english": "Film and Television Marketing Practice",
+      "star": false,
+      "id": "18",
+      "abilities": [
+        6
+      ]
+    },
+    {
+      "code": "00007378",
+      "year": 4,
+      "sem": 2,
+      "cat": 2,
+      "credits": 4,
+      "hours": 4,
+      "name": "畢業專題製作二",
+      "english": "Graduation ProjectII",
+      "star": true,
+      "id": "19",
+      "abilities": [
+        8
+      ]
+    },
+    {
+      "code": "00011197",
+      "year": 1,
+      "sem": 2,
+      "cat": 2,
+      "credits": 2,
+      "hours": 2,
+      "name": "劇本寫作",
+      "english": "Screenplay Writing",
+      "star": false,
+      "id": "20",
+      "abilities": [
+        0
+      ]
+    },
+    {
+      "code": "00016193",
+      "year": 2,
+      "sem": 1,
+      "cat": 2,
+      "credits": 2,
+      "hours": 2,
+      "name": "電影美學概論",
+      "english": "Introduction to Film Aesthetics",
+      "star": false,
+      "id": "21",
+      "abilities": [
+        7
+      ]
+    },
+    {
+      "code": "00016222",
+      "year": 3,
+      "sem": 2,
+      "cat": 2,
+      "credits": 2,
+      "hours": 2,
+      "name": "畢業製作企畫與提案",
+      "english": "Graduation production planning and presentation",
+      "star": false,
+      "id": "22",
+      "abilities": [
+        8
+      ]
+    },
+    {
+      "code": "00016181",
+      "year": 1,
+      "sem": 2,
+      "cat": 2,
+      "credits": 2,
+      "hours": 2,
+      "name": "進階影視攝影",
+      "english": "Advanced Video Photography",
+      "star": true,
+      "id": "23",
+      "abilities": [
+        1
+      ]
+    },
+    {
+      "code": "00016197",
+      "year": 2,
+      "sem": 2,
+      "cat": 2,
+      "credits": 2,
+      "hours": 2,
+      "name": "影視企劃與寫作",
+      "english": "Program Planning and Writing",
+      "star": false,
+      "id": "24",
+      "abilities": [
+        0
+      ]
+    },
+    {
+      "code": "00013823",
+      "year": 3,
+      "sem": 2,
+      "cat": 2,
+      "credits": 3,
+      "hours": 3,
+      "name": "影像製作實務四",
+      "english": "Film and TV Production IV",
+      "star": false,
+      "id": "25",
+      "abilities": [
+        8
+      ]
+    },
+    {
+      "code": "00013821",
+      "year": 2,
+      "sem": 2,
+      "cat": 2,
+      "credits": 3,
+      "hours": 3,
+      "name": "影像製作實務二",
+      "english": "Film and TV Production II",
+      "star": true,
+      "id": "26",
+      "abilities": [
+        8
+      ]
+    },
+    {
+      "code": "00013839",
+      "year": 1,
+      "sem": 1,
+      "cat": 3,
+      "credits": 2,
+      "hours": 2,
+      "name": "數位影像剪輯一",
+      "english": "Digital Video Editing I",
+      "star": true,
+      "id": "27",
+      "abilities": [
+        2
+      ]
+    },
+    {
+      "code": "00016239",
+      "year": 2,
+      "sem": 1,
+      "cat": 3,
+      "credits": 2,
+      "hours": 2,
+      "name": "基礎影視表演",
+      "english": "Basic Acting for Video",
+      "star": false,
+      "id": "28",
+      "abilities": [
+        4
+      ]
+    },
+    {
+      "code": "00016217",
+      "year": 3,
+      "sem": 1,
+      "cat": 3,
+      "credits": 2,
+      "hours": 2,
+      "name": "進階聲音後期製作",
+      "english": "Advanced Audio Post Production",
+      "star": true,
+      "id": "29",
+      "abilities": [
+        2,
+        3
+      ]
+    },
+    {
+      "code": "00015582",
+      "year": 4,
+      "sem": 1,
+      "cat": 3,
+      "credits": 2,
+      "hours": 2,
+      "name": "影展策展實務",
+      "english": "Content Curation of Film Festival",
+      "star": false,
+      "id": "30",
+      "abilities": [
+        6
+      ]
+    },
+    {
+      "code": "00016178",
+      "year": 1,
+      "sem": 1,
+      "cat": 3,
+      "credits": 2,
+      "hours": 2,
+      "name": "創意敘事語言",
+      "english": "Narrative Practice",
+      "star": false,
+      "id": "31",
+      "abilities": [
+        0
+      ]
+    },
+    {
+      "code": "00017876",
+      "year": 2,
+      "sem": 1,
+      "cat": 3,
+      "credits": 2,
+      "hours": 2,
+      "name": "攝影棚節目製作一",
+      "english": "Studio Production I",
+      "star": false,
+      "id": "32",
+      "abilities": [
+        1,
+        8
+      ]
+    },
+    {
+      "code": "00020937",
+      "year": 3,
+      "sem": 1,
+      "cat": 3,
+      "credits": 2,
+      "hours": 2,
+      "name": "品牌故事與廣告製作實務",
+      "english": "Brand Storytelling and Advertising Production Practice",
+      "star": false,
+      "id": "33",
+      "abilities": [
+        0,
+        6,
+        8
+      ]
+    },
+    {
+      "code": "00011193",
+      "year": 4,
+      "sem": 1,
+      "cat": 3,
+      "credits": 2,
+      "hours": 2,
+      "name": "前衛電影與實驗電影",
+      "english": "Avant-Garde and Experimental film",
+      "star": false,
+      "id": "34",
+      "abilities": [
+        8
+      ]
+    },
+    {
+      "code": "00013838",
+      "year": 1,
+      "sem": 1,
+      "cat": 3,
+      "credits": 2,
+      "hours": 2,
+      "name": "場景與燈光一",
+      "english": "Scene Lighting I",
+      "star": true,
+      "id": "35",
+      "abilities": [
+        1
+      ]
+    },
+    {
+      "code": "00016194",
+      "year": 2,
+      "sem": 1,
+      "cat": 3,
+      "credits": 2,
+      "hours": 2,
+      "name": "基礎影視三妝",
+      "english": "Basic Makeup Techniques for Video production",
+      "star": false,
+      "id": "36",
+      "abilities": [
+        5
+      ]
+    },
+    {
+      "code": "00016219",
+      "year": 3,
+      "sem": 1,
+      "cat": 3,
+      "credits": 2,
+      "hours": 2,
+      "name": "紀錄片製作概論",
+      "english": "Introduction to Documentary Production",
+      "star": false,
+      "id": "37",
+      "abilities": [
+        1
+      ]
+    },
+    {
+      "code": "00013849",
+      "year": 4,
+      "sem": 1,
+      "cat": 3,
+      "credits": 2,
+      "hours": 2,
+      "name": "電腦數位動畫二",
+      "english": "Digital Animation Design II",
+      "star": false,
+      "id": "38",
+      "abilities": [
+        2
+      ]
+    },
+    {
+      "code": "00013840",
+      "year": 1,
+      "sem": 1,
+      "cat": 3,
+      "credits": 2,
+      "hours": 2,
+      "name": "口語創意表達",
+      "english": "Creative Oral Communication",
+      "star": false,
+      "id": "39",
+      "abilities": [
+        4
+      ]
+    },
+    {
+      "code": "00016190",
+      "year": 2,
+      "sem": 1,
+      "cat": 3,
+      "credits": 2,
+      "hours": 2,
+      "name": "非戲劇類技術專題一",
+      "english": "Non-fiction Production Techniques I",
+      "star": true,
+      "id": "40",
+      "abilities": [
+        8
+      ]
+    },
+    {
+      "code": "00020939",
+      "year": 3,
+      "sem": 1,
+      "cat": 3,
+      "credits": 2,
+      "hours": 2,
+      "name": "身體感知與敘事美學",
+      "english": "Embodied Perception and Narrative Aesthetics",
+      "star": false,
+      "id": "41",
+      "abilities": [
+        0,
+        4,
+        7
+      ]
+    },
+    {
+      "code": "00007364",
+      "year": 4,
+      "sem": 1,
+      "cat": 3,
+      "credits": 2,
+      "hours": 2,
+      "name": "文化創意產業",
+      "english": "Cultural and Creative Industry",
+      "star": false,
+      "id": "42",
+      "abilities": [
+        6
+      ]
+    },
+    {
+      "code": "00013694",
+      "year": 1,
+      "sem": 1,
+      "cat": 3,
+      "credits": 2,
+      "hours": 2,
+      "name": "影視收錄音",
+      "english": "Film&TV Sound Recording",
+      "star": true,
+      "id": "43",
+      "abilities": [
+        3
+      ]
+    },
+    {
+      "code": "00013857",
+      "year": 2,
+      "sem": 1,
+      "cat": 3,
+      "credits": 2,
+      "hours": 2,
+      "name": "數位後期製作一",
+      "english": "Post-production I",
+      "star": true,
+      "id": "44",
+      "abilities": [
+        2
+      ]
+    },
+    {
+      "code": "00016218",
+      "year": 3,
+      "sem": 1,
+      "cat": 3,
+      "credits": 2,
+      "hours": 2,
+      "name": "社群媒體管理與行銷",
+      "english": "Social Media Management and Marketing",
+      "star": false,
+      "id": "45",
+      "abilities": [
+        6
+      ]
+    },
+    {
+      "code": "00011192",
+      "year": 4,
+      "sem": 2,
+      "cat": 3,
+      "credits": 2,
+      "hours": 2,
+      "name": "整合行銷傳播",
+      "english": "Integrated Marketing Communication",
+      "star": false,
+      "id": "46",
+      "abilities": [
+        6
+      ]
+    },
+    {
+      "code": "00016179",
+      "year": 1,
+      "sem": 1,
+      "cat": 3,
+      "credits": 2,
+      "hours": 2,
+      "name": "基礎數位影像處理",
+      "english": "Basic digital Image Processing",
+      "star": true,
+      "id": "47",
+      "abilities": [
+        2
+      ]
+    },
+    {
+      "code": "00016195",
+      "year": 2,
+      "sem": 1,
+      "cat": 3,
+      "credits": 2,
+      "hours": 2,
+      "name": "網路影音實務",
+      "english": "Online Video practice",
+      "star": false,
+      "id": "48",
+      "abilities": [
+        8
+      ]
+    },
+    {
+      "code": "00016215",
+      "year": 3,
+      "sem": 1,
+      "cat": 3,
+      "credits": 2,
+      "hours": 2,
+      "name": "非戲劇類技術專題三",
+      "english": "Non-fiction Production Techniques III",
+      "star": true,
+      "id": "49",
+      "abilities": [
+        8
+      ]
+    },
+    {
+      "code": "00016236",
+      "year": 4,
+      "sem": 2,
+      "cat": 3,
+      "credits": 2,
+      "hours": 2,
+      "name": "影視批評",
+      "english": "Film/Video Criticism",
+      "star": false,
+      "id": "50",
+      "abilities": [
+        7
+      ]
+    },
+    {
+      "code": "00013841",
+      "year": 1,
+      "sem": 2,
+      "cat": 3,
+      "credits": 2,
+      "hours": 2,
+      "name": "數位影像剪輯二",
+      "english": "Digital Video Editing II",
+      "star": true,
+      "id": "51",
+      "abilities": [
+        2
+      ]
+    },
+    {
+      "code": "00016188",
+      "year": 2,
+      "sem": 1,
+      "cat": 3,
+      "credits": 2,
+      "hours": 2,
+      "name": "基礎導播實務",
+      "english": "Basic director practice",
+      "star": true,
+      "id": "52",
+      "abilities": [
+        1
+      ]
+    },
+    {
+      "code": "00013848",
+      "year": 3,
+      "sem": 1,
+      "cat": 3,
+      "credits": 2,
+      "hours": 2,
+      "name": "電腦數位動畫一",
+      "english": "Digital Animation Design I",
+      "star": false,
+      "id": "53",
+      "abilities": [
+        2
+      ]
+    },
+    {
+      "code": "00022101",
+      "year": 4,
+      "sem": 2,
+      "cat": 3,
+      "credits": 2,
+      "hours": 2,
+      "name": "影視產業與職涯發展",
+      "english": "Film and Media Industry & Career Development",
+      "star": false,
+      "id": "54",
+      "abilities": [
+        6
+      ]
+    },
+    {
+      "code": "00014659",
+      "year": 1,
+      "sem": 2,
+      "cat": 3,
+      "credits": 2,
+      "hours": 2,
+      "name": "基礎採訪與編輯",
+      "english": "Basic interview and editing",
+      "star": false,
+      "id": "55",
+      "abilities": [
+        6
+      ]
+    },
+    {
+      "code": "00016187",
+      "year": 2,
+      "sem": 1,
+      "cat": 3,
+      "credits": 2,
+      "hours": 2,
+      "name": "基礎影棚技術實務",
+      "english": "Basic Studio Production Techniques Practice",
+      "star": true,
+      "id": "56",
+      "abilities": [
+        1
+      ]
+    },
+    {
+      "code": "00017878",
+      "year": 3,
+      "sem": 1,
+      "cat": 3,
+      "credits": 2,
+      "hours": 2,
+      "name": "攝影棚節目製作三",
+      "english": "Studio Production III",
+      "star": false,
+      "id": "57",
+      "abilities": [
+        1,
+        8
+      ]
+    },
+    {
+      "code": "00016237",
+      "year": 4,
+      "sem": 2,
+      "cat": 3,
+      "credits": 2,
+      "hours": 2,
+      "name": "媒體研究方法",
+      "english": "Media research methods",
+      "star": false,
+      "id": "58",
+      "abilities": [
+        6,
+        7
+      ]
+    },
+    {
+      "code": "00013854",
+      "year": 1,
+      "sem": 2,
+      "cat": 3,
+      "credits": 2,
+      "hours": 2,
+      "name": "場景與燈光二",
+      "english": "Scene Lighting II",
+      "star": true,
+      "id": "59",
+      "abilities": [
+        1
+      ]
+    },
+    {
+      "code": "00016196",
+      "year": 2,
+      "sem": 1,
+      "cat": 3,
+      "credits": 2,
+      "hours": 2,
+      "name": "產學合作專題",
+      "english": "The Seminar on Industry- Academia Collaboration",
+      "star": false,
+      "id": "60",
+      "abilities": [
+        8
+      ]
+    },
+    {
+      "code": "00016221",
+      "year": 3,
+      "sem": 1,
+      "cat": 3,
+      "credits": 2,
+      "hours": 2,
+      "name": "無人機空拍實務",
+      "english": "Camera Drone photography practice",
+      "star": true,
+      "id": "61",
+      "abilities": [
+        1
+      ]
+    },
+    {
+      "code": "00016235",
+      "year": 4,
+      "sem": 2,
+      "cat": 3,
+      "credits": 2,
+      "hours": 2,
+      "name": "媒體經營與管理",
+      "english": "Media Management",
+      "star": false,
+      "id": "62",
+      "abilities": [
+        6
+      ]
+    },
+    {
+      "code": "00016185",
+      "year": 1,
+      "sem": 2,
+      "cat": 3,
+      "credits": 2,
+      "hours": 2,
+      "name": "世界短片賞析",
+      "english": "Global Short Film Study",
+      "star": false,
+      "id": "63",
+      "abilities": [
+        7
+      ]
+    },
+    {
+      "code": "00016189",
+      "year": 2,
+      "sem": 1,
+      "cat": 3,
+      "credits": 2,
+      "hours": 2,
+      "name": "戲劇類技術專題一",
+      "english": "Fiction Production Techniques I",
+      "star": true,
+      "id": "64",
+      "abilities": [
+        8
+      ]
+    },
+    {
+      "code": "00016216",
+      "year": 3,
+      "sem": 1,
+      "cat": 3,
+      "credits": 2,
+      "hours": 2,
+      "name": "後期技術專題一",
+      "english": "Post Production Techniques I",
+      "star": true,
+      "id": "65",
+      "abilities": [
+        2,
+        8
+      ]
+    },
+    {
+      "code": "00016184",
+      "year": 1,
+      "sem": 2,
+      "cat": 3,
+      "credits": 2,
+      "hours": 2,
+      "name": "進階數位影像處理",
+      "english": "Advanced digital Image Processing",
+      "star": true,
+      "id": "66",
+      "abilities": [
+        2
+      ]
+    },
+    {
+      "code": "00016192",
+      "year": 2,
+      "sem": 1,
+      "cat": 3,
+      "credits": 2,
+      "hours": 2,
+      "name": "基礎聲音後期製作",
+      "english": "Basic Audio Post Production",
+      "star": true,
+      "id": "67",
+      "abilities": [
+        2,
+        3
+      ]
+    },
+    {
+      "code": "00016220",
+      "year": 3,
+      "sem": 1,
+      "cat": 3,
+      "credits": 2,
+      "hours": 2,
+      "name": "亞洲電影研究",
+      "english": "Asian Film Studies",
+      "star": false,
+      "id": "68",
+      "abilities": [
+        7
+      ]
+    },
+    {
+      "code": "00016183",
+      "year": 1,
+      "sem": 2,
+      "cat": 3,
+      "credits": 2,
+      "hours": 2,
+      "name": "音樂與音效",
+      "english": "Music and Sound Effects",
+      "star": true,
+      "id": "69",
+      "abilities": [
+        3
+      ]
+    },
+    {
+      "code": "00015864",
+      "year": 2,
+      "sem": 1,
+      "cat": 3,
+      "credits": 2,
+      "hours": 2,
+      "name": "平面攝影",
+      "english": "Photography",
+      "star": true,
+      "id": "70",
+      "abilities": [
+        1
+      ]
+    },
+    {
+      "code": "00013678",
+      "year": 3,
+      "sem": 1,
+      "cat": 3,
+      "credits": 2,
+      "hours": 2,
+      "name": "導演實務",
+      "english": "Practice of Film Directing.",
+      "star": false,
+      "id": "71",
+      "abilities": [
+        1
+      ]
+    },
+    {
+      "code": "00014658",
+      "year": 2,
+      "sem": 1,
+      "cat": 3,
+      "credits": 2,
+      "hours": 2,
+      "name": "傳播心理學",
+      "english": "Communication Psychology",
+      "star": false,
+      "id": "72",
+      "abilities": [
+        6
+      ]
+    },
+    {
+      "code": "00016767",
+      "year": 3,
+      "sem": 1,
+      "cat": 3,
+      "credits": 2,
+      "hours": 2,
+      "name": "平面攝影專題研究",
+      "english": "Seminar of Photography",
+      "star": false,
+      "id": "73",
+      "abilities": [
+        1,
+        7,
+        8
+      ]
+    },
+    {
+      "code": "00016199",
+      "year": 2,
+      "sem": 2,
+      "cat": 3,
+      "credits": 2,
+      "hours": 2,
+      "name": "進階影棚技術實務",
+      "english": "Advanced Studio Production Techniques Practice",
+      "star": true,
+      "id": "74",
+      "abilities": [
+        1
+      ]
+    },
+    {
+      "code": "00016214",
+      "year": 3,
+      "sem": 1,
+      "cat": 3,
+      "credits": 2,
+      "hours": 2,
+      "name": "戲劇類技術專題三",
+      "english": "Fiction Production Techniques III",
+      "star": true,
+      "id": "75",
+      "abilities": [
+        8
+      ]
+    },
+    {
+      "code": "00013680",
+      "year": 2,
+      "sem": 2,
+      "cat": 3,
+      "credits": 2,
+      "hours": 2,
+      "name": "配音專題研究",
+      "english": "Implementation of dubbing",
+      "star": false,
+      "id": "76",
+      "abilities": [
+        3,
+        7,
+        8
+      ]
+    },
+    {
+      "code": "00013846",
+      "year": 3,
+      "sem": 1,
+      "cat": 3,
+      "credits": 2,
+      "hours": 2,
+      "name": "特殊化妝設計",
+      "english": "Special Effects Make-up Design",
+      "star": false,
+      "id": "77",
+      "abilities": [
+        5
+      ]
+    },
+    {
+      "code": "00013852",
+      "year": 2,
+      "sem": 2,
+      "cat": 3,
+      "credits": 2,
+      "hours": 2,
+      "name": "商業攝影一",
+      "english": "Commercial Photography I",
+      "star": false,
+      "id": "78",
+      "abilities": [
+        1
+      ]
+    },
+    {
+      "code": "00020938",
+      "year": 3,
+      "sem": 1,
+      "cat": 3,
+      "credits": 2,
+      "hours": 2,
+      "name": "視覺日記創作",
+      "english": "Visual Journal Creation",
+      "star": false,
+      "id": "79",
+      "abilities": [
+        8
+      ]
+    },
+    {
+      "code": "00016206",
+      "year": 2,
+      "sem": 2,
+      "cat": 3,
+      "credits": 2,
+      "hours": 2,
+      "name": "基礎美術與道具設計",
+      "english": "Basic Art and Prop Design",
+      "star": true,
+      "id": "80",
+      "abilities": [
+        5
+      ]
+    },
+    {
+      "code": "00016213",
+      "year": 3,
+      "sem": 1,
+      "cat": 3,
+      "credits": 2,
+      "hours": 2,
+      "name": "進階導播實務",
+      "english": "Advanced director practice",
+      "star": false,
+      "id": "81",
+      "abilities": [
+        1
+      ]
+    },
+    {
+      "code": "00016205",
+      "year": 2,
+      "sem": 2,
+      "cat": 3,
+      "credits": 2,
+      "hours": 2,
+      "name": "影視造型設計",
+      "english": "Makeup and Costume Design of Video",
+      "star": false,
+      "id": "82",
+      "abilities": [
+        5
+      ]
+    },
+    {
+      "code": "00016229",
+      "year": 3,
+      "sem": 2,
+      "cat": 3,
+      "credits": 2,
+      "hours": 2,
+      "name": "後期技術專題二",
+      "english": "Post Production Techniques Π",
+      "star": true,
+      "id": "83",
+      "abilities": [
+        2,
+        8
+      ]
+    },
+    {
+      "code": "00011182",
+      "year": 2,
+      "sem": 2,
+      "cat": 3,
+      "credits": 2,
+      "hours": 2,
+      "name": "製片管理實務",
+      "english": "Producer Management and Practice",
+      "star": false,
+      "id": "84",
+      "abilities": [
+        6
+      ]
+    },
+    {
+      "code": "00017879",
+      "year": 3,
+      "sem": 2,
+      "cat": 3,
+      "credits": 2,
+      "hours": 2,
+      "name": "攝影棚節目製作四",
+      "english": "Studio Production IV",
+      "star": false,
+      "id": "85",
+      "abilities": [
+        1,
+        8
+      ]
+    },
+    {
+      "code": "00017877",
+      "year": 2,
+      "sem": 2,
+      "cat": 3,
+      "credits": 2,
+      "hours": 2,
+      "name": "攝影棚節目製作二",
+      "english": "Studio Production II",
+      "star": false,
+      "id": "86",
+      "abilities": [
+        1,
+        8
+      ]
+    },
+    {
+      "code": "00016228",
+      "year": 3,
+      "sem": 2,
+      "cat": 3,
+      "credits": 2,
+      "hours": 2,
+      "name": "非戲劇類技術專題四",
+      "english": "Non-fiction Production Techniques IV",
+      "star": true,
+      "id": "87",
+      "abilities": [
+        8
+      ]
+    },
+    {
+      "code": "00016202",
+      "year": 2,
+      "sem": 2,
+      "cat": 3,
+      "credits": 2,
+      "hours": 2,
+      "name": "非戲劇類技術專題二",
+      "english": "Non-fiction Production TechniquesII",
+      "star": true,
+      "id": "88",
+      "abilities": [
+        8
+      ]
+    },
+    {
+      "code": "00016232",
+      "year": 3,
+      "sem": 2,
+      "cat": 3,
+      "credits": 2,
+      "hours": 2,
+      "name": "紀錄片製作實務",
+      "english": "Advanced Documentary Production",
+      "star": false,
+      "id": "89",
+      "abilities": [
+        1,
+        8
+      ]
+    },
+    {
+      "code": "00016207",
+      "year": 2,
+      "sem": 2,
+      "cat": 3,
+      "credits": 2,
+      "hours": 2,
+      "name": "網紅與直播實務",
+      "english": "Internet celebrities and live broadcast practices",
+      "star": false,
+      "id": "90",
+      "abilities": [
+        8
+      ]
+    },
+    {
+      "code": "00016213",
+      "year": 3,
+      "sem": 2,
+      "cat": 3,
+      "credits": 2,
+      "hours": 2,
+      "name": "進階導播實務",
+      "english": "Advanced director practice",
+      "star": false,
+      "id": "91",
+      "abilities": [
+        1
+      ]
+    },
+    {
+      "code": "00016201",
+      "year": 2,
+      "sem": 2,
+      "cat": 3,
+      "credits": 2,
+      "hours": 2,
+      "name": "戲劇類技術專題二",
+      "english": "Fiction Production Techniques II",
+      "star": true,
+      "id": "92",
+      "abilities": [
+        8
+      ]
+    },
+    {
+      "code": "00016231",
+      "year": 3,
+      "sem": 2,
+      "cat": 3,
+      "credits": 2,
+      "hours": 2,
+      "name": "進階美術與道具設計",
+      "english": "Advanced Art and Prop Design",
+      "star": true,
+      "id": "93",
+      "abilities": [
+        5
+      ]
+    },
+    {
+      "code": "00007411",
+      "year": 2,
+      "sem": 2,
+      "cat": 3,
+      "credits": 2,
+      "hours": 2,
+      "name": "閱聽人分析",
+      "english": "Audience Behavior Analysis",
+      "star": false,
+      "id": "94",
+      "abilities": [
+        7
+      ]
+    },
+    {
+      "code": "00016227",
+      "year": 3,
+      "sem": 2,
+      "cat": 3,
+      "credits": 2,
+      "hours": 2,
+      "name": "戲劇類技術專題四",
+      "english": "Fiction Production Techniques IV",
+      "star": true,
+      "id": "95",
+      "abilities": [
+        8
+      ]
+    },
+    {
+      "code": "00013858",
+      "year": 2,
+      "sem": 2,
+      "cat": 3,
+      "credits": 2,
+      "hours": 2,
+      "name": "數位後期製作二",
+      "english": "Post-production II",
+      "star": true,
+      "id": "96",
+      "abilities": [
+        2
+      ]
+    },
+    {
+      "code": "00013677",
+      "year": 3,
+      "sem": 2,
+      "cat": 3,
+      "credits": 2,
+      "hours": 2,
+      "name": "媒體英文",
+      "english": "Media English Learning",
+      "star": false,
+      "id": "97",
+      "abilities": [
+        6
+      ]
+    },
+    {
+      "code": "00016208",
+      "year": 2,
+      "sem": 2,
+      "cat": 3,
+      "credits": 2,
+      "hours": 2,
+      "name": "影視表演實務",
+      "english": "Advanced Acting for Video",
+      "star": false,
+      "id": "98",
+      "abilities": [
+        4
+      ]
+    },
+    {
+      "code": "00013853",
+      "year": 3,
+      "sem": 2,
+      "cat": 3,
+      "credits": 2,
+      "hours": 2,
+      "name": "商業攝影二",
+      "english": "Commercial Photography II",
+      "star": false,
+      "id": "99",
+      "abilities": [
+        1
+      ]
+    },
+    {
+      "code": "00016200",
+      "year": 2,
+      "sem": 2,
+      "cat": 3,
+      "credits": 2,
+      "hours": 2,
+      "name": "基礎轉播實務",
+      "english": "Basic Practicum in multi-camera live production",
+      "star": true,
+      "id": "100",
+      "abilities": [
+        8
+      ]
+    },
+    {
+      "code": "00016234",
+      "year": 3,
+      "sem": 2,
+      "cat": 3,
+      "credits": 2,
+      "hours": 2,
+      "name": "世界電影研究",
+      "english": "World film studies",
+      "star": false,
+      "id": "101",
+      "abilities": [
+        7
+      ]
+    },
+    {
+      "code": "00016204",
+      "year": 2,
+      "sem": 2,
+      "cat": 3,
+      "credits": 2,
+      "hours": 2,
+      "name": "劇本分析",
+      "english": "Script Analysis",
+      "star": false,
+      "id": "102",
+      "abilities": [
+        0,
+        7
+      ]
+    },
+    {
+      "code": "00016233",
+      "year": 3,
+      "sem": 2,
+      "cat": 3,
+      "credits": 2,
+      "hours": 2,
+      "name": "音樂錄像製作實務",
+      "english": "Music Video Production Practice",
+      "star": true,
+      "id": "103",
+      "abilities": [
+        8
+      ]
+    },
+    {
+      "code": "00019542",
+      "year": 2,
+      "sem": 2,
+      "cat": 3,
+      "credits": 2,
+      "hours": 2,
+      "name": "基礎電影美術與道具設計",
+      "english": "Basic Movie Art and Prop Design",
+      "star": false,
+      "id": "104",
+      "abilities": [
+        5
+      ]
+    },
+    {
+      "code": "00016230",
+      "year": 3,
+      "sem": 2,
+      "cat": 3,
+      "credits": 2,
+      "hours": 2,
+      "name": "進階劇本寫作",
+      "english": "Advanced Screenplay Writing",
+      "star": false,
+      "id": "105",
+      "abilities": [
+        0
+      ]
+    },
+    {
+      "code": "00001391",
+      "year": 1,
+      "sem": 1,
+      "cat": 4,
+      "credits": 2,
+      "hours": 2,
+      "name": "自然科學類",
+      "english": "Natural Sciences Field",
+      "star": false,
+      "id": "106",
+      "abilities": []
+    },
+    {
+      "code": "00001382",
+      "year": 2,
+      "sem": 1,
+      "cat": 4,
+      "credits": 2,
+      "hours": 2,
+      "name": "生命教育類",
+      "english": "Life Studies Field",
+      "star": false,
+      "id": "107",
+      "abilities": []
+    },
+    {
+      "code": "00001406",
+      "year": 3,
+      "sem": 1,
+      "cat": 4,
+      "credits": 2,
+      "hours": 2,
+      "name": "社會科學類",
+      "english": "Sociology Studies",
+      "star": false,
+      "id": "108",
+      "abilities": []
+    },
+    {
+      "code": "00001382",
+      "year": 4,
+      "sem": 1,
+      "cat": 4,
+      "credits": 2,
+      "hours": 2,
+      "name": "生命教育類",
+      "english": "Life Studies Field",
+      "star": false,
+      "id": "109",
+      "abilities": []
+    },
+    {
+      "code": "00001406",
+      "year": 1,
+      "sem": 1,
+      "cat": 4,
+      "credits": 2,
+      "hours": 2,
+      "name": "社會科學類",
+      "english": "Sociology Studies",
+      "star": false,
+      "id": "110",
+      "abilities": []
+    },
+    {
+      "code": "00001406",
+      "year": 2,
+      "sem": 1,
+      "cat": 4,
+      "credits": 2,
+      "hours": 2,
+      "name": "社會科學類",
+      "english": "Sociology Studies",
+      "star": false,
+      "id": "111",
+      "abilities": []
+    },
+    {
+      "code": "00001382",
+      "year": 3,
+      "sem": 1,
+      "cat": 4,
+      "credits": 2,
+      "hours": 2,
+      "name": "生命教育類",
+      "english": "Life Studies Field",
+      "star": false,
+      "id": "112",
+      "abilities": []
+    },
+    {
+      "code": "00001391",
+      "year": 4,
+      "sem": 1,
+      "cat": 4,
+      "credits": 2,
+      "hours": 2,
+      "name": "自然科學類",
+      "english": "Natural Sciences Field",
+      "star": false,
+      "id": "113",
+      "abilities": []
+    },
+    {
+      "code": "00001382",
+      "year": 1,
+      "sem": 1,
+      "cat": 4,
+      "credits": 2,
+      "hours": 2,
+      "name": "生命教育類",
+      "english": "Life Studies Field",
+      "star": false,
+      "id": "114",
+      "abilities": []
+    },
+    {
+      "code": "00001369",
+      "year": 2,
+      "sem": 1,
+      "cat": 4,
+      "credits": 2,
+      "hours": 2,
+      "name": "人文藝術類",
+      "english": "Literature and Art Studies",
+      "star": false,
+      "id": "115",
+      "abilities": []
+    },
+    {
+      "code": "00001391",
+      "year": 3,
+      "sem": 1,
+      "cat": 4,
+      "credits": 2,
+      "hours": 2,
+      "name": "自然科學類",
+      "english": "Natural Sciences Field",
+      "star": false,
+      "id": "116",
+      "abilities": []
+    },
+    {
+      "code": "00001369",
+      "year": 4,
+      "sem": 1,
+      "cat": 4,
+      "credits": 2,
+      "hours": 2,
+      "name": "人文藝術類",
+      "english": "Literature and Art Studies",
+      "star": false,
+      "id": "117",
+      "abilities": []
+    },
+    {
+      "code": "00001369",
+      "year": 1,
+      "sem": 1,
+      "cat": 4,
+      "credits": 2,
+      "hours": 2,
+      "name": "人文藝術類",
+      "english": "Literature and Art Studies",
+      "star": false,
+      "id": "118",
+      "abilities": []
+    },
+    {
+      "code": "00001391",
+      "year": 2,
+      "sem": 1,
+      "cat": 4,
+      "credits": 2,
+      "hours": 2,
+      "name": "自然科學類",
+      "english": "Natural Sciences Field",
+      "star": false,
+      "id": "119",
+      "abilities": []
+    },
+    {
+      "code": "00001369",
+      "year": 3,
+      "sem": 1,
+      "cat": 4,
+      "credits": 2,
+      "hours": 2,
+      "name": "人文藝術類",
+      "english": "Literature and Art Studies",
+      "star": false,
+      "id": "120",
+      "abilities": []
+    },
+    {
+      "code": "00001406",
+      "year": 4,
+      "sem": 1,
+      "cat": 4,
+      "credits": 2,
+      "hours": 2,
+      "name": "社會科學類",
+      "english": "Sociology Studies",
+      "star": false,
+      "id": "121",
+      "abilities": []
+    },
+    {
+      "code": "00001382",
+      "year": 1,
+      "sem": 2,
+      "cat": 4,
+      "credits": 2,
+      "hours": 2,
+      "name": "生命教育類",
+      "english": "Life Studies Field",
+      "star": false,
+      "id": "122",
+      "abilities": []
+    },
+    {
+      "code": "00001382",
+      "year": 2,
+      "sem": 2,
+      "cat": 4,
+      "credits": 2,
+      "hours": 2,
+      "name": "生命教育類",
+      "english": "Life Studies Field",
+      "star": false,
+      "id": "123",
+      "abilities": []
+    },
+    {
+      "code": "00001406",
+      "year": 3,
+      "sem": 2,
+      "cat": 4,
+      "credits": 2,
+      "hours": 2,
+      "name": "社會科學類",
+      "english": "Sociology Studies",
+      "star": false,
+      "id": "124",
+      "abilities": []
+    },
+    {
+      "code": "00001369",
+      "year": 4,
+      "sem": 2,
+      "cat": 4,
+      "credits": 2,
+      "hours": 2,
+      "name": "人文藝術類",
+      "english": "Literature and Art Studies",
+      "star": false,
+      "id": "125",
+      "abilities": []
+    },
+    {
+      "code": "00001391",
+      "year": 1,
+      "sem": 2,
+      "cat": 4,
+      "credits": 2,
+      "hours": 2,
+      "name": "自然科學類",
+      "english": "Natural Sciences Field",
+      "star": false,
+      "id": "126",
+      "abilities": []
+    },
+    {
+      "code": "00001406",
+      "year": 2,
+      "sem": 2,
+      "cat": 4,
+      "credits": 2,
+      "hours": 2,
+      "name": "社會科學類",
+      "english": "Sociology Studies",
+      "star": false,
+      "id": "127",
+      "abilities": []
+    },
+    {
+      "code": "00001391",
+      "year": 3,
+      "sem": 2,
+      "cat": 4,
+      "credits": 2,
+      "hours": 2,
+      "name": "自然科學類",
+      "english": "Natural Sciences Field",
+      "star": false,
+      "id": "128",
+      "abilities": []
+    },
+    {
+      "code": "00001382",
+      "year": 4,
+      "sem": 2,
+      "cat": 4,
+      "credits": 2,
+      "hours": 2,
+      "name": "生命教育類",
+      "english": "Life Studies Field",
+      "star": false,
+      "id": "129",
+      "abilities": []
+    },
+    {
+      "code": "00001406",
+      "year": 1,
+      "sem": 2,
+      "cat": 4,
+      "credits": 2,
+      "hours": 2,
+      "name": "社會科學類",
+      "english": "Sociology Studies",
+      "star": false,
+      "id": "130",
+      "abilities": []
+    },
+    {
+      "code": "00001369",
+      "year": 2,
+      "sem": 2,
+      "cat": 4,
+      "credits": 2,
+      "hours": 2,
+      "name": "人文藝術類",
+      "english": "Literature and Art Studies",
+      "star": false,
+      "id": "131",
+      "abilities": []
+    },
+    {
+      "code": "00001382",
+      "year": 3,
+      "sem": 2,
+      "cat": 4,
+      "credits": 2,
+      "hours": 2,
+      "name": "生命教育類",
+      "english": "Life Studies Field",
+      "star": false,
+      "id": "132",
+      "abilities": []
+    },
+    {
+      "code": "00001391",
+      "year": 4,
+      "sem": 2,
+      "cat": 4,
+      "credits": 2,
+      "hours": 2,
+      "name": "自然科學類",
+      "english": "Natural Sciences Field",
+      "star": false,
+      "id": "133",
+      "abilities": []
+    },
+    {
+      "code": "00001369",
+      "year": 1,
+      "sem": 2,
+      "cat": 4,
+      "credits": 2,
+      "hours": 2,
+      "name": "人文藝術類",
+      "english": "Literature and Art Studies",
+      "star": false,
+      "id": "134",
+      "abilities": []
+    },
+    {
+      "code": "00001391",
+      "year": 2,
+      "sem": 2,
+      "cat": 4,
+      "credits": 2,
+      "hours": 2,
+      "name": "自然科學類",
+      "english": "Natural Sciences Field",
+      "star": false,
+      "id": "135",
+      "abilities": []
+    },
+    {
+      "code": "00001369",
+      "year": 3,
+      "sem": 2,
+      "cat": 4,
+      "credits": 2,
+      "hours": 2,
+      "name": "人文藝術類",
+      "english": "Literature and Art Studies",
+      "star": false,
+      "id": "136",
+      "abilities": []
+    },
+    {
+      "code": "00001406",
+      "year": 4,
+      "sem": 2,
+      "cat": 4,
+      "credits": 2,
+      "hours": 2,
+      "name": "社會科學類",
+      "english": "Sociology Studies",
+      "star": false,
+      "id": "137",
+      "abilities": []
+    }
+  ]
+}

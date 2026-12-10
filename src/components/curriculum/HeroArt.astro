@@ -1,0 +1,99 @@
+---
+// 招生探索頁主視覺預設插畫（黑金線稿）：場記板為主，搭配膠卷、攝影棚燈、監聽耳機、分鏡腳本與筆
+// 後台上傳主視覺照片時由照片取代；照片全部移除或讀不到時自動顯示這張
+---
+<svg class="hero-art" viewBox="0 0 540 460" role="img" aria-label="黑金線稿插畫：電影場記板、膠卷、攝影棚燈、監聽耳機與分鏡腳本" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="ha-grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#c5a467" stroke-opacity=".11" /></pattern>
+    <pattern id="ha-stripe" width="34" height="24" patternUnits="userSpaceOnUse" patternTransform="skewX(-38)"><rect width="17" height="24" fill="#e7c17b" /></pattern>
+    <linearGradient id="ha-beam" x1="0" y1="0" x2="1" y2=".55"><stop stop-color="#f3d79d" stop-opacity=".42" /><stop offset="1" stop-color="#f3d79d" stop-opacity="0" /></linearGradient>
+    <linearGradient id="ha-board" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2a241b" /><stop offset="1" stop-color="#141210" /></linearGradient>
+    <radialGradient id="ha-glow"><stop stop-color="#f6dca5" /><stop offset=".45" stop-color="#d7a95b" stop-opacity=".55" /><stop offset="1" stop-color="#d7a95b" stop-opacity="0" /></radialGradient>
+  </defs>
+
+  <!-- 取景框與格線 -->
+  <rect x="20" y="20" width="500" height="420" fill="url(#ha-grid)" stroke="#9e8051" stroke-opacity=".45" />
+  <path d="M20 65V20H65M475 20H520V65M20 395V440H65M475 440H520V395" fill="none" stroke="#e7c17b" stroke-width="3" />
+  <circle cx="276" cy="238" r="178" fill="none" stroke="#b99454" stroke-opacity=".35" stroke-dasharray="3 12" />
+  <text x="36" y="44" fill="#e7c17b" font-size="11" letter-spacing="3">REC • FRAME 001</text>
+  <text x="504" y="44" fill="#c2a16a" font-size="10" letter-spacing="2" text-anchor="end">THE ART OF MAKING IMAGES</text>
+
+  <!-- 攝影棚燈：光束打向場記板 -->
+  <path d="M136 120 L338 168 L300 300 L126 146 Z" fill="url(#ha-beam)" />
+  <g fill="none" stroke="#d9b36d" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M102 150V272 M102 272L68 312 M102 272L102 318 M102 272L136 312" />
+    <path d="M90 150h24" />
+    <g transform="rotate(24 106 116)">
+      <rect x="76" y="96" width="54" height="40" rx="5" fill="#1d1914" />
+      <path d="M130 96l14-10v60l-14-10 M76 96l-12-8 M76 136l-12 8" />
+      <circle cx="137" cy="116" r="11" fill="#f0d39b" fill-opacity=".25" />
+      <path d="M86 106h12 M86 116h12 M86 126h12" stroke-opacity=".6" />
+    </g>
+  </g>
+  <circle cx="144" cy="128" r="26" fill="url(#ha-glow)" />
+
+  <!-- 分鏡腳本與筆 -->
+  <g transform="rotate(-7 128 368)">
+    <rect x="52" y="322" width="156" height="96" rx="3" fill="#191612" stroke="#c9a462" stroke-width="2" />
+    <g fill="none" stroke="#b8955a" stroke-width="1.6">
+      <rect x="62" y="333" width="40" height="30" /><rect x="110" y="333" width="40" height="30" /><rect x="158" y="333" width="40" height="30" />
+      <path d="M67 357l10-12 7 7 6-8 8 13 M118 358c5-14 20-14 25 0 M126 345a4 4 0 1 0 8 0a4 4 0 1 0 -8 0 M164 357h28 M168 350l10-9 10 9" />
+      <path d="M62 374h36 M110 374h36 M158 374h36 M62 384h26 M110 384h30 M158 384h22 M62 400h120" stroke-opacity=".55" />
+    </g>
+    <text x="62" y="413" fill="#b8955a" font-size="8" letter-spacing="2">STORYBOARD 03</text>
+  </g>
+  <g transform="rotate(38 232 392)" fill="none" stroke="#e7c17b" stroke-width="2" stroke-linejoin="round">
+    <path d="M206 386h56l12 6-12 6h-56z" fill="#2a2319" />
+    <path d="M214 386v12 M262 386v12" />
+  </g>
+
+  <!-- 膠卷盤與膠片 -->
+  <g fill="none" stroke="#e1b96f" stroke-width="2.5">
+    <circle cx="408" cy="142" r="64" fill="#17140f" />
+    <circle cx="408" cy="142" r="56" stroke-opacity=".45" stroke-width="1.5" />
+    <circle cx="408" cy="142" r="12" fill="#2b2419" />
+    <circle cx="408" cy="106" r="13" /><circle cx="442" cy="131" r="13" /><circle cx="429" cy="171" r="13" />
+    <circle cx="387" cy="171" r="13" /><circle cx="374" cy="131" r="13" />
+  </g>
+  <g transform="translate(452 190) rotate(-11)">
+    <path d="M0 0h32v214H0z" fill="#1a1611" stroke="#d6ae66" stroke-width="2" />
+    <g fill="#d6ae66" fill-opacity=".75">
+      <rect x="3" y="8" width="5" height="7" /><rect x="3" y="28" width="5" height="7" /><rect x="3" y="48" width="5" height="7" /><rect x="3" y="68" width="5" height="7" /><rect x="3" y="88" width="5" height="7" /><rect x="3" y="108" width="5" height="7" /><rect x="3" y="128" width="5" height="7" /><rect x="3" y="148" width="5" height="7" /><rect x="3" y="168" width="5" height="7" /><rect x="3" y="188" width="5" height="7" />
+      <rect x="24" y="8" width="5" height="7" /><rect x="24" y="28" width="5" height="7" /><rect x="24" y="48" width="5" height="7" /><rect x="24" y="68" width="5" height="7" /><rect x="24" y="88" width="5" height="7" /><rect x="24" y="108" width="5" height="7" /><rect x="24" y="128" width="5" height="7" /><rect x="24" y="148" width="5" height="7" /><rect x="24" y="168" width="5" height="7" /><rect x="24" y="188" width="5" height="7" />
+    </g>
+    <g fill="none" stroke="#c9a462" stroke-opacity=".7"><rect x="10" y="18" width="12" height="44" /><rect x="10" y="78" width="12" height="44" /><rect x="10" y="138" width="12" height="44" /></g>
+  </g>
+  <path d="M452 176 C470 182 474 188 472 192" fill="none" stroke="#d6ae66" stroke-width="2" />
+
+  <!-- 場記板（主體） -->
+  <g stroke-linejoin="round">
+    <rect x="168" y="214" width="214" height="140" rx="4" fill="url(#ha-board)" stroke="#e7c17b" stroke-width="3" />
+    <rect x="168" y="192" width="214" height="22" fill="url(#ha-stripe)" stroke="#e7c17b" stroke-width="2.5" />
+    <g transform="rotate(-15 168 192)">
+      <rect x="168" y="168" width="214" height="22" fill="url(#ha-stripe)" stroke="#e7c17b" stroke-width="2.5" />
+    </g>
+    <circle cx="174" cy="192" r="5" fill="#141210" stroke="#e7c17b" stroke-width="2" />
+    <g fill="none" stroke="#a88a55" stroke-width="1.5">
+      <path d="M168 250h214 M168 292h214 M168 324h214 M275 250v74" />
+    </g>
+    <g fill="#e7c17b" font-family="system-ui, sans-serif">
+      <text x="180" y="240" font-size="11" letter-spacing="3" fill-opacity=".85">PROD.</text>
+      <text x="230" y="241" font-size="15" font-weight="700" letter-spacing="2">LMIT FILM &amp; TV</text>
+      <text x="180" y="266" font-size="9" letter-spacing="2" fill-opacity=".75">SCENE</text>
+      <text x="180" y="287" font-size="22" font-weight="700">01</text>
+      <text x="287" y="266" font-size="9" letter-spacing="2" fill-opacity=".75">TAKE</text>
+      <text x="287" y="287" font-size="22" font-weight="700">03</text>
+      <text x="180" y="313" font-size="10" letter-spacing="2" fill-opacity=".85">ROLL A</text>
+      <text x="287" y="313" font-size="10" letter-spacing="2" fill-opacity=".85">CAM 1</text>
+      <text x="180" y="343" font-size="9" letter-spacing="2" fill-opacity=".7">DIR. / CAM. / SOUND</text>
+    </g>
+  </g>
+
+  <!-- 監聽耳機 -->
+  <g fill="none" stroke="#d9b36d" stroke-width="3" stroke-linecap="round">
+    <path d="M330 420c0-38 22-58 46-58s46 20 46 58" />
+    <path d="M338 404c0-26 16-36 38-36s38 10 38 36" stroke-opacity=".4" stroke-width="1.5" />
+    <rect x="318" y="398" width="22" height="32" rx="9" fill="#1d1914" />
+    <rect x="412" y="398" width="22" height="32" rx="9" fill="#1d1914" />
+  </g>
+</svg>

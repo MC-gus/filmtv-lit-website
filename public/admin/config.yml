@@ -326,6 +326,180 @@ collections:
       - { label: 類型, name: type, widget: select, options: [短片, 紀錄片, 廣告, 音樂錄影帶, 畢業製作, 實驗影像] }
 
   # ────────────────────────────────────────
+  # 課程規劃（招生探索頁與正式課程地圖的資料彼此獨立）
+  # ────────────────────────────────────────
+
+  - name: explore
+    label: 🎓 招生課程探索管理
+    description: "課程規劃頁（/curriculum/）的文字與照片。這裡的課程只是招生展示用，修改或刪除都不會影響「正式課程地圖」的官方課表。"
+    files:
+      - label: 1. 主視覺
+        name: explore_hero
+        file: src/data/explore/hero.json
+        fields:
+          - { label: 英文小標題, name: eyebrow, widget: string }
+          - { label: 主標題第一行（暖白色）, name: title1, widget: string, pattern: ['^.{1,10}$', '最多 10 個字，避免大標題斷行'] }
+          - { label: 主標題第二行（金色）, name: title2, widget: string, pattern: ['^.{1,10}$', '最多 10 個字，避免大標題斷行'] }
+          - { label: 介紹文字, name: lead, widget: text, required: false }
+          - { label: 主視覺照片, name: photos, widget: gallery-editor, ratio: "540/460", fallback: 黑金場記板插畫, required: false, hint: "沒有照片（或照片全部讀不到）時自動顯示黑金場記板插畫" }
+          - { label: 多張照片時自動輪播, name: autoplay, widget: boolean, default: false, required: false, hint: "預設關閉（訪客手動切換）；開啟後每 5 秒換一張，可暫停" }
+
+      - label: 2. 四年學習歷程
+        name: explore_years
+        file: src/data/explore/years.json
+        fields:
+          - label: 四個年級（固定四張卡片，依序為大一到大四）
+            name: years
+            widget: list
+            allow_add: false
+            allow_remove: false
+            allow_reorder: false
+            collapsed: true
+            summary: "{{fields.title}}"
+            fields:
+              - { label: 中文標題, name: title, widget: string }
+              - { label: 英文副標題（取景框下方，例如 FIRST FRAME）, name: en, widget: string, required: false }
+              - { label: 介紹文字, name: body, widget: text, required: false }
+              - label: 專業標籤
+                name: tags
+                widget: list
+                required: false
+                field: { label: 標籤, name: tag, widget: string }
+              - { label: 照片, name: photos, widget: gallery-editor, ratio: "7/5", mratio: "9/20", fallback: 原有金色線稿圖示, required: false }
+              - { label: 多張照片時自動輪播, name: autoplay, widget: boolean, default: false, required: false }
+
+      - label: 3. 專業領域與代表性課程
+        name: explore_tracks
+        file: src/data/explore/tracks.json
+        fields:
+          - label: 專業領域
+            label_singular: 專業領域
+            name: tracks
+            widget: list
+            collapsed: true
+            summary: "{{fields.name}}"
+            hint: "可新增、刪除、拖曳排序。數量不限，前台自動排列。刪除領域會連同它的招生課程與照片設定一起移除（不影響正式課程地圖）。"
+            fields:
+              - { label: 識別碼, name: id, widget: auto-id, prefix: t }
+              - { label: 中文名稱, name: name, widget: string }
+              - { label: 英文名稱, name: en, widget: string, required: false }
+              - { label: 卡片簡介（一句話）, name: summary, widget: string, required: false }
+              - { label: 展開後的領域介紹, name: intro, widget: text, required: false }
+              - { label: 可能的職涯探索方向, name: careers, widget: string, required: false }
+              - label: 預設圖示（沒有照片時顯示）
+                name: icon
+                widget: select
+                default: clapper
+                options:
+                  - { label: 場記板（通用）, value: clapper }
+                  - { label: 筆與稿紙（編劇）, value: script }
+                  - { label: 攝影機（導演攝製）, value: camera }
+                  - { label: 剪輯螢幕（後製）, value: edit }
+                  - { label: 聲波（聲音）, value: sound }
+                  - { label: 面具（表演）, value: acting }
+                  - { label: 立方體（美術造型）, value: art }
+                  - { label: 長條圖（媒體產業）, value: media }
+                  - { label: 膠卷（電影紀實）, value: film }
+              - label: 卡片底色
+                name: color
+                widget: select
+                default: "#73512e"
+                options:
+                  - { label: 琥珀棕, value: "#73512e" }
+                  - { label: 橄欖金, value: "#66582f" }
+                  - { label: 暮紫灰, value: "#474356" }
+                  - { label: 墨綠, value: "#36504a" }
+                  - { label: 酒紅, value: "#69434b" }
+                  - { label: 赭石, value: "#644533" }
+                  - { label: 苔綠, value: "#46563b" }
+                  - { label: 靛紫, value: "#4f4c66" }
+              - { label: 領域卡片照片, name: photos, widget: gallery-editor, ratio: "2/1", mratio: "3/2", fallback: 該領域的金色圖示, required: false }
+              - { label: 多張照片時自動輪播, name: autoplay, widget: boolean, default: false, required: false }
+              - label: 代表性課程
+                label_singular: 課程
+                name: courses
+                widget: list
+                collapsed: true
+                required: false
+                summary: "{{fields.name}}"
+                hint: "這裡的課程名稱與介紹只用於招生頁，不會改動正式課表的課名、學分或必選修。"
+                fields:
+                  - { label: 識別碼, name: id, widget: auto-id, prefix: c }
+                  - { label: 課程名稱, name: name, widget: string }
+                  - { label: 課程介紹, name: desc, widget: text, required: false, hint: "可留空，留空時前台不顯示" }
+                  - { label: 課程照片, name: photos, widget: gallery-editor, ratio: "16/9", mratio: "4/3", fallback: 所屬領域的金色圖示, required: false }
+                  - { label: 暫時不在前台顯示, name: hidden, widget: boolean, default: false, required: false }
+              - { label: 暫時不在前台顯示, name: hidden, widget: boolean, default: false, required: false }
+
+  - name: curriculum_map
+    label: 📚 正式課程地圖（各屆課綱）
+    label_singular: 屆別課綱
+    description: "一屆入學年度一份標準課程表（/curriculum/map/）。新增一屆：打開最近一屆 → 右上角「⋯」選「複製」→ 改入學年度與課程。學生畢業後把「在前台公開顯示」關掉即可隱藏，資料仍保留。"
+    folder: src/data/curriculum-map
+    format: json
+    extension: json
+    create: true
+    delete: false
+    identifier_field: year
+    slug: "{{slug}}"
+    summary: "{{fields.year}} 級入學標準課程表"
+    sortable_fields: [year]
+    fields:
+      - { label: 入學年度（民國）, name: year, widget: string, pattern: ['^\d{2,3}$', '請輸入 2～3 位數字，例如 116'] }
+      - { label: 在前台公開顯示, name: published, widget: boolean, default: false, hint: "關閉後前台的屆別清單就不會出現這一屆（資料仍保留，隨時可以再打開）" }
+      - label: 專業養成能力分類（順序對應課程的「能力分類」）
+        name: abilities
+        widget: list
+        collapsed: false
+        allow_add: false
+        allow_remove: false
+        field: { label: 能力名稱, name: ability, widget: string }
+      - label: 各類別應修學分（依序：共同科目必修、院訂專業必修、專業必修、專業選修、通識科目選修）
+        name: required
+        widget: list
+        collapsed: false
+        allow_add: false
+        allow_remove: false
+        field: { label: 學分, name: credits, widget: number, value_type: int, min: 0 }
+      - label: 畢業門檻
+        name: requirements
+        widget: list
+        collapsed: false
+        field: { label: 門檻, name: rule, widget: text }
+      - label: 課程
+        label_singular: 課程
+        name: courses
+        widget: list
+        collapsed: true
+        summary: "{{fields.name}}　{{fields.credits}} 學分"
+        fields:
+          - { label: 識別碼, name: id, widget: auto-id, prefix: k }
+          - { label: 課程名稱, name: name, widget: string }
+          - { label: 英文名稱, name: english, widget: string, required: false }
+          - { label: 科目代碼, name: code, widget: string, required: false }
+          - label: 年級
+            name: year
+            widget: select
+            options: [{ label: 大一, value: 1 }, { label: 大二, value: 2 }, { label: 大三, value: 3 }, { label: 大四, value: 4 }]
+          - label: 學期
+            name: sem
+            widget: select
+            options: [{ label: 上學期, value: 1 }, { label: 下學期, value: 2 }]
+          - label: 課程類別
+            name: cat
+            widget: select
+            options: [{ label: 共同科目必修, value: 0 }, { label: 院訂專業必修, value: 1 }, { label: 專業必修, value: 2 }, { label: 專業選修, value: 3 }, { label: 通識科目選修, value: 4 }]
+          - { label: 學分, name: credits, widget: number, value_type: int, min: 0, max: 20 }
+          - { label: 時數, name: hours, widget: number, value_type: int, min: 0, max: 20 }
+          - { label: 原表標記「*」, name: star, widget: boolean, default: false, required: false }
+          - label: 能力分類（可複選，依上方能力分類的順序）
+            name: abilities
+            widget: select
+            multiple: true
+            required: false
+            options: [{ label: 1 創意企劃與敘事, value: 0 }, { label: 2 導演與影像攝製, value: 1 }, { label: 3 剪輯與數位後製, value: 2 }, { label: 4 聲音設計與製作, value: 3 }, { label: 5 表演與口語傳達, value: 4 }, { label: 6 美術與造型設計, value: 5 }, { label: 7 媒體經營與製片, value: 6 }, { label: 8 影視鑑賞與研究, value: 7 }, { label: 9 綜合影視創作, value: 8 }]
+
+  # ────────────────────────────────────────
   # 頁面內容編輯
   # ────────────────────────────────────────
 

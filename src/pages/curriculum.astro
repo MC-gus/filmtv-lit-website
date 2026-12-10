@@ -1,22 +1,214 @@
 ---
-// 課程規劃：招生探索頁（內容來自課程規劃交接包，樣式限定在 .cur-page 內）
+// 課程規劃：招生探索頁。文字與照片由後台「招生課程探索管理」編輯（src/data/explore/*.json）
+// 與正式課程地圖（src/data/curriculum-map/）的資料完全分開，互不影響
 import BaseLayout from '../layouts/BaseLayout.astro';
+import CurGallery from '../components/curriculum/CurGallery.astro';
+import HeroArt from '../components/curriculum/HeroArt.astro';
 import base from '../curriculum/base.css?raw';
 import css from '../curriculum/explore.css?raw';
-import body from '../curriculum/explore.body.html?raw';
-import js from '../curriculum/explore.js?raw';
+import heroData from '../data/explore/hero.json';
+import yearsData from '../data/explore/years.json';
+import tracksData from '../data/explore/tracks.json';
+import { photos } from '../lib/gallery';
+import { trackIcon, YEAR_ICONS } from '../curriculum/icons';
+
+const str = (v: unknown, d = '') => (typeof v === 'string' && v.trim() ? v.trim() : d);
+const pad = (n: number) => String(n).padStart(2, '0');
+const safeColor = (c: unknown) => (typeof c === 'string' && /^#[0-9a-f]{3,8}$/i.test(c.trim()) ? c.trim() : '#5a4a32');
+
+const hero = heroData as any;
+const heroPhotos = photos(hero.photos);
+const YEAR_NAMES = ['一', '二', '三', '四'];
+const YEAR_STAGES = ['FIRST FRAME', 'ON SET', 'IN PRODUCTION', 'FINAL CUT'];
+// 四個年級固定，內容可由後台修改
+const years = [0, 1, 2, 3].map((i) => {
+  const y = ((yearsData as any).years ?? [])[i] ?? {};
+  return {
+    title: str(y.title),
+    en: str(y.en, YEAR_STAGES[i]),
+    body: str(y.body),
+    tags: (Array.isArray(y.tags) ? y.tags : []).map((t: unknown) => str(t)).filter(Boolean),
+    photos: photos(y.photos),
+    autoplay: !!y.autoplay,
+  };
+});
+const used = new Set<string>();
+const slug = (v: unknown, fallback: string) => {
+  let s = str(v, fallback).replace(/[^\w-]/g, '') || fallback;
+  while (used.has(s)) s += '_';
+  used.add(s);
+  return s;
+};
+const tracks = ((tracksData as any).tracks ?? [])
+  .filter((t: any) => t && str(t.name) && !t.hidden)
+  .map((t: any, i: number) => {
+    const id = slug(t.id, `t${i + 1}`);
+    return {
+      id,
+      name: str(t.name),
+      en: str(t.en),
+      summary: str(t.summary),
+      intro: str(t.intro),
+      careers: str(t.careers),
+      icon: trackIcon(t.icon),
+      color: safeColor(t.color),
+      photos: photos(t.photos),
+      autoplay: !!t.autoplay,
+      courses: (Array.isArray(t.courses) ? t.courses : [])
+        .filter((c: any) => c && str(c.name) && !c.hidden)
+        .map((c: any, j: number) => ({ id: slug(c.id, `${id}-c${j + 1}`), name: str(c.name), desc: str(c.desc), photos: photos(c.photos) })),
+    };
+  });
 ---
 
 <BaseLayout
   title="課程規劃 | 影視傳播系"
-  description="黎明技術學院影視傳播系從大一開始實作，四年持續創作。探索編劇、導演攝製、剪輯後製、聲音、表演、美術造型、媒體經營、電影紀實八大專業方向。"
+  description="黎明技術學院影視傳播系：從熱愛影像，到創造影像。大一開始實作、四年持續創作，探索編劇、導演攝製、剪輯後製、聲音、表演、美術造型、媒體經營與電影紀實等多元專業領域。"
   keywords="影視傳播系課程,課程規劃,課程地圖,影視製作課程,攝影課程,剪輯課程,劇本課程,影視系四年課表"
   smooth={false}
 >
   <Fragment set:html={`<style>${base}\n${css}</style>`} />
   <div class="cur-page cur-explore">
-    <Fragment set:html={body} />
+    <div class="course-quick"><a href="/curriculum/map/">查閱正式課程地圖 ↗</a></div>
+    <div data-main id="top">
+      <div class="hero">
+        <div class="wrap">
+          <div>
+            <div class="eyebrow">{str(hero.eyebrow, 'FROM LOVING FILM TO MAKING FILM')}</div>
+            <h1><span class="hero-title-line">{str(hero.title1, '從熱愛影像，')}</span><span class="hero-title-line"><em>{str(hero.title2, '到創造影像。')}</em></span></h1>
+            {str(hero.lead) && <p class="lead">{str(hero.lead)}</p>}
+            <div class="actions"><a class="cta" href="#journey">四年如何創作 ↓</a><a class="pill" href="#tracks">探索專業領域</a></div>
+          </div>
+          <div class:list={['hero-media', { 'has-photo': heroPhotos.length > 0 }]}>
+            <CurGallery photos={heroPhotos} ratio="540 / 460" label="影傳系上課與創作照片" sizes="(min-width: 851px) 560px, 100vw" eager autoplay={!!hero.autoplay} class="fill">
+              <HeroArt />
+            </CurGallery>
+            <div class="hero-corners" aria-hidden="true"><span>REC • FRAME 001</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="metrics">
+        <div class="wrap">
+          <div class="metric"><strong><span class="m-num">01</span></strong><span>大一開始實作</span></div>
+          <div class="metric"><strong><span class="m-num">04</span></strong><span>四年持續創作</span></div>
+          <div class="metric"><strong><span class="m-cjk">多元</span></strong><span>專業領域探索</span></div>
+          <div class="metric">
+            <strong><svg class="m-inf" viewBox="0 0 120 56" aria-hidden="true"><path d="M60 28C49 13 41 7 30 7 18 7 9 16 9 28s9 21 21 21c11 0 19-6 30-21s19-21 30-21c12 0 21 9 21 21s-9 21-21 21c-11 0-19-6-30-21Z" fill="none" stroke="currentColor" stroke-width="8.5" stroke-linejoin="round" /></svg><span class="sr-only">無限</span></strong>
+            <span>跨領域創作可能</span>
+          </div>
+        </div>
+      </div>
+
+      <section class="journey" id="journey">
+        <div class="wrap">
+          <div class="heading heading-solo">
+            <div><div class="eyebrow">01 / FOUR YEARS OF MAKING</div><h2>每一年，都是創作的一年。</h2></div>
+          </div>
+          <div class="years" id="years">
+            {years.map((y, i) => (
+              <article class="year">
+                <div class="frame">
+                  <CurGallery photos={y.photos} ratio="7 / 5" mratio="9 / 20" label={`大${YEAR_NAMES[i]}：${y.title}`} sizes="(min-width: 851px) 300px, (min-width: 541px) 50vw, 120px" autoplay={y.autoplay} class="fill">
+                    <svg class="cg-icon year-icon" viewBox="0 0 142 132" width="142" height="132" aria-hidden="true"><path d={YEAR_ICONS[i]} fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" /></svg>
+                  </CurGallery>
+                  <div class="frame-top"><span>REC ●</span><span>YEAR {pad(i + 1)}</span></div>
+                  <div class="frame-bottom">{y.en} <span>{pad(i + 1)}/04</span></div>
+                </div>
+                <div class="year-body">
+                  <div class="eyebrow">大{YEAR_NAMES[i]} / YEAR {pad(i + 1)}</div>
+                  {y.title && <h3>{y.title}</h3>}
+                  {y.body && <p>{y.body}</p>}
+                  {y.tags.length > 0 && <div class="tags">{y.tags.map((t: string) => <span class="tag">{t}</span>)}</div>}
+                </div>
+              </article>
+            ))}
+          </div>
+          <p class="notice">實際課程開設年級、必選修及學分依各入學年度標準課程表為準。</p>
+        </div>
+      </section>
+
+      <section id="tracks">
+        <div class="wrap">
+          <div class="heading">
+            <div><div class="eyebrow">02 / Choose your direction</div><h2>你想成為哪種創作者？</h2></div>
+            <p>從多元的影視專業領域開始探索。每個領域都可以與其他領域交會，不是固定分組，也不限制你的選課。</p>
+          </div>
+          <div class="tracks" id="cards">
+            {tracks.map((t: any, i: number) => (
+              <article class:list={['track', { 'is-on': i === 0 }]} data-track={t.id}>
+                <div class="art" style={`--t:${t.color}`}>
+                  <CurGallery photos={t.photos} ratio="2 / 1" mratio="3 / 2" label={`${t.name}照片`} sizes="(min-width: 851px) 300px, 50vw" autoplay={t.autoplay} class="fill">
+                    <svg class="cg-icon" viewBox="0 0 100 100" width="100" height="100" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d={t.icon} /></svg>
+                  </CurGallery>
+                  <b>FIELD / {pad(i + 1)}</b>
+                  {t.en && <span>{t.en}</span>}
+                </div>
+                <button class="body track-btn" type="button" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`panel-${t.id}`}>
+                  <h3>{t.name}</h3>
+                  {t.summary && <p>{t.summary}</p>}
+                  <span class="open">探索相關課程 ↗</span>
+                </button>
+              </article>
+            ))}
+          </div>
+
+          {tracks.map((t: any, i: number) => (
+            <div class="detail" id={`panel-${t.id}`} data-panel={t.id} role="region" aria-label={`${t.name}：領域介紹與代表性課程`} hidden={i !== 0}>
+              <div class="eyebrow">FIELD {pad(i + 1)}{t.en && ` / ${t.en}`}</div>
+              <h3 class="d-title">{t.name}</h3>
+              {t.intro && <p class="d-intro">{t.intro}</p>}
+              {t.courses.length > 0 && (
+                <>
+                  <div class="eyebrow d-sub">代表性課程 / COURSE EXAMPLES</div>
+                  <div class="courses" role="group" aria-label={`${t.name}代表性課程`}>
+                    {t.courses.map((c: any, j: number) => (
+                      <button type="button" class="course-card" data-course={c.id} aria-pressed={j === 0 ? 'true' : 'false'} aria-controls={`show-${c.id}`}>
+                        <span class="cc-no">COURSE {pad(j + 1)}</span>
+                        <span class="cc-name">{c.name}</span>
+                        <span class="cc-go" aria-hidden="true">看課程內容 →</span>
+                      </button>
+                    ))}
+                  </div>
+                  {t.courses.map((c: any, j: number) => (
+                    <div class="showcase" id={`show-${c.id}`} data-show={c.id} hidden={j !== 0}>
+                      <CurGallery photos={c.photos} ratio="16 / 9" mratio="4 / 3" label={`${c.name}課程照片`} sizes="(min-width: 1024px) 720px, 100vw" zoomable counter class="sc-media">
+                        <svg class="cg-icon" viewBox="0 0 100 100" width="100" height="100" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d={t.icon} /></svg>
+                      </CurGallery>
+                      <div class="sc-text">
+                        <div class="eyebrow">COURSE {pad(j + 1)} / {t.name}</div>
+                        <h4>{c.name}</h4>
+                        {c.desc && <p class="sc-desc">{c.desc}</p>}
+                        <p class="sc-cap" data-cap hidden={!c.photos[0]?.caption}>{c.photos[0]?.caption}</p>
+                      </div>
+                    </div>
+                  ))}
+                </>
+              )}
+              {t.careers && <div class="d-careers"><div class="eyebrow">可能的探索方向</div><p>{t.careers}</p></div>}
+            </div>
+          ))}
+          <p class="notice">課程舉例取自112至115級共同出現的專業課程；分類為招生導覽之建議，並非官方組別或職涯保證。</p>
+        </div>
+      </section>
+
+      <section style="padding-top:0">
+        <div class="wrap">
+          <div class="end">
+            <div><div class="eyebrow">Ready for the next frame?</div><h2>想知道實際有哪些課？</h2><p>前往各屆正式課程地圖，查看必選修、學分、通識及畢業門檻。</p></div>
+            <a class="cta" href="/curriculum/map/">查閱正式課程地圖 ↗</a>
+          </div>
+        </div>
+      </section>
+    </div>
     <p class="cur-note">資料基礎：112–115 級標準課程表。</p>
   </div>
-  <Fragment set:html={`<script>${js}</script>`} />
+  <dialog class="cg-lightbox" id="cg-lightbox" aria-label="照片放大檢視">
+    <figure><img alt="" /><figcaption></figcaption></figure>
+    <button type="button" class="lb-close" aria-label="關閉">✕</button>
+    <button type="button" class="lb-nav lb-prev" aria-label="上一張">‹</button>
+    <button type="button" class="lb-nav lb-next" aria-label="下一張">›</button>
+    <span class="lb-count" aria-live="polite"></span>
+  </dialog>
+  <script src="../scripts/curriculum-explore.ts"></script>
 </BaseLayout>
