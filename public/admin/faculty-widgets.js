@@ -366,6 +366,8 @@
   function coverFrame(url, c, width, handlers) {
     var bg = 'linear-gradient(to bottom right, rgba(201,168,76,.25), #0a0a0a)';
     var kids = [];
+    // 沒有圖片：與前台相同的預設底圖（黑金漸層＋金色場記板圖示）
+    if (!url) kids.push(h('img', { key: 'fb', src: '/images/defaults/work-cover-icon.svg', alt: '', draggable: false, style: { position: 'absolute', left: '50%', top: '42%', width: '40%', maxWidth: '104px', transform: 'translate(-50%,-50%)', opacity: 0.7, pointerEvents: 'none' } }));
     if (url && c.legacy) {
       kids.push(h('img', { key: 'l', src: url, alt: '', draggable: false, style: { position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', pointerEvents: 'none' } }));
     } else if (url) {
@@ -531,7 +533,7 @@
           h('label', { style: { display: 'block', fontSize: '13px', margin: '8px 0' } }, '背景填充：',
             h('select', { value: d.mode, onChange: function (e) { self.set({ mode: e.target.value }); }, style: { minHeight: '34px', marginLeft: '6px', fontSize: '14px' } },
               h('option', { value: 'blur' }, '同圖模糊背景'),
-              h('option', { value: 'base' }, '預設底圖（黑金漸層）'))),
+              h('option', { value: 'base' }, '黑金漸層底色'))),
           slider('縮放', 'zoom', 0.2, 5, 0.01, function (n) { return Math.round(n * 100) + '%'; }),
           slider('水平位置', 'x', -50, 150, 0.5, pct),
           slider('垂直位置', 'y', -50, 150, 0.5, pct),

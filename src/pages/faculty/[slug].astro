@@ -4,6 +4,7 @@ import CatChips from '../../components/faculty/CatChips.astro';
 import { getCollection } from 'astro:content';
 import { photoAttrs, cropStyle } from '../../lib/photo';
 import { catState, sectionPlan, coverOf, imageSrc } from '../../lib/faculty';
+import coverIcon from '../../../public/images/defaults/work-cover-icon.svg?raw';
 
 export async function getStaticPaths() {
   const all = await getCollection('faculty').catch(() => []);
@@ -102,6 +103,8 @@ const showFeedback = !feedbackSec.hidden && feedback.length > 0;
 const workName = (w: any) => (w.descriptive || /[《〈「]/.test(w.title ?? '') ? w.title : `《${w.title}》`);
 const period = (e: any) => [e.start, e.current ? '至今' : e.end].filter(Boolean).join(' – ');
 const education: string[] = t.education ?? [];
+const hasBio = paragraphs.length > 0;
+const hasSide = hasBio || showFeedback;
 
 const jump = [...mainSections.map((s) => [anchorOf(s.id), s.nav]), ...(showFeedback ? [['student-feedback', feedbackSec.nav]] : [])] as [string, string][];
 
@@ -110,7 +113,7 @@ const coverSizes = '(min-width: 1024px) 220px, 50vw';
 ---
 
 <BaseLayout title={`${t.name} | 師資陣容 | 影視傳播系`} description={description} ogImage={t.photo} ogType="profile">
-  <!-- 首屏：左側照片、右側個人簡介與基本資料 -->
+  <!-- 首屏：左側照片、右側個人簡介（取代原本的影片欄位）；專業領域與學歷在右側欄「教師資料」 -->
   <section class="t-hero pt-32 pb-8 px-6 bg-gradient-to-br from-film-gray to-film-black">
     <div class="max-w-6xl mx-auto">
       <a href="/faculty" class="inline-flex items-center gap-2 text-film-light/60 hover:text-film-gold text-sm min-h-[44px]">← 回師資陣容</a>
@@ -129,24 +132,28 @@ const coverSizes = '(min-width: 1024px) 220px, 50vw';
           </div>
         )}
 
-        <div class="t-intro bg-film-black/60 p-6 md:px-8 md:py-7 md:min-h-[350px] flex flex-col justify-center min-w-0" data-facts>
-          {paragraphs.length > 0 && (
+        {hasBio ? (
+          <div class="t-intro bg-film-black/60 p-6 md:px-8 md:py-7 flex flex-col justify-center min-w-0" data-intro>
             <section id="about" aria-label="個人簡介">
               <h2 class="t-title">個人簡介</h2>
               <div class="t-bio" data-bio id="t-bio">
                 {paragraphs.map((p: string) => <p class="text-film-light/80 leading-loose mb-4 last:mb-0 whitespace-pre-line">{p.trim()}</p>)}
               </div>
-              <button type="button" data-bio-toggle aria-controls="t-bio" aria-expanded="false" class="t-chip mt-4 hidden">閱讀完整簡介</button>
+              <button type="button" data-bio-toggle aria-controls="t-bio" aria-expanded="false" class="t-more" hidden>
+                <span data-bio-label>閱讀完整簡介</span>
+                <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </button>
             </section>
-          )}
-          {(t.specialty || education.length > 0 || t.links?.length > 0) && (
-            <dl class:list={['t-facts', { 't-facts-below': paragraphs.length > 0 }]}>
+          </div>
+        ) : (
+          <div class="bg-film-black/60 p-6 md:px-8 md:h-[350px] overflow-y-auto" data-facts>
+            <dl class="t-facts">
               {t.specialty && <div><dt>專業領域</dt><dd>{t.specialty}</dd></div>}
               {education.length > 0 && <div><dt>學歷</dt><dd>{education.map((e) => <span class="block">{e}</span>)}</dd></div>}
               {t.links?.map((l: any) => <div><dt>{l.label}</dt><dd><a href={l.url} target="_blank" rel="noopener noreferrer" class="text-film-gold hover:underline break-all">{l.url}</a></dd></div>)}
             </dl>
-          )}
-        </div>
+          </div>
+        )}
       </div>
 
       {jump.length > 1 && (
@@ -157,7 +164,7 @@ const coverSizes = '(min-width: 1024px) 220px, 50vw';
     </div>
   </section>
 
-  <div class:list={['t-layout max-w-6xl mx-auto px-6 pt-12 pb-24', { 't-has-side': showFeedback }]}>
+  <div class:list={['t-layout max-w-6xl mx-auto px-6 pt-12 pb-24', { 't-has-side': hasSide }]}>
     <div class="t-main min-w-0">
       {mainSections.map((sec) => {
         const id = sec.id;
@@ -170,20 +177,20 @@ const coverSizes = '(min-width: 1024px) 220px, 50vw';
                 const cv = coverOf(w.image);
                 return (
                   <article class="bg-film-gray overflow-hidden">
-                    {cv ? (
-                      <div class="tc-cover aspect-[3/4] bg-gradient-to-br from-film-gold/25 to-film-black" data-cover>
-                        {cv.custom ? (
-                          <>
-                            {cv.mode === 'blur' && <img {...photoAttrs(cv.src, coverSizes)} alt="" aria-hidden="true" loading="lazy" decoding="async" class="tc-bg" style={`--blur:${cv.blur};--dim:${cv.dim}`} />}
-                            <img {...photoAttrs(cv.src, coverSizes)} alt={w.title} loading="lazy" decoding="async" class="tc-fg" style={`--x:${cv.x}%;--y:${cv.y}%;--z:${cv.zoom}`} />
-                          </>
-                        ) : (
-                          <img {...photoAttrs(cv.src, coverSizes)} alt={w.title} loading="lazy" decoding="async" class="w-full h-full object-cover" />
-                        )}
+                    <div class="tc-cover aspect-[3/4] bg-gradient-to-br from-film-gold/25 to-film-black" data-cover={cv ? '' : undefined}>
+                      <div class="tc-fb" aria-hidden="true">
+                        <span class="tc-fb-icon" set:html={coverIcon} />
+                        {!cv && <b class="text-white leading-snug">{workName(w)}</b>}
                       </div>
-                    ) : (
-                      <div class="aspect-[3/4] flex items-end p-3 bg-gradient-to-br from-film-gold/25 to-film-black"><b class="text-white leading-snug">{workName(w)}</b></div>
-                    )}
+                      {cv && (cv.custom ? (
+                        <>
+                          {cv.mode === 'blur' && <img {...photoAttrs(cv.src, coverSizes)} alt="" aria-hidden="true" loading="lazy" decoding="async" class="tc-bg" style={`--blur:${cv.blur};--dim:${cv.dim}`} />}
+                          <img {...photoAttrs(cv.src, coverSizes)} alt={w.title} loading="lazy" decoding="async" class="tc-fg" style={`--x:${cv.x}%;--y:${cv.y}%;--z:${cv.zoom}`} />
+                        </>
+                      ) : (
+                        <img {...photoAttrs(cv.src, coverSizes)} alt={w.title} loading="lazy" decoding="async" class="tc-fg tc-plain" />
+                      ))}
+                    </div>
                     <div class="p-3">
                       {cv && <p class="text-white font-semibold text-sm mb-1">{workName(w)}</p>}
                       {w.type && <p class="text-film-light/50 text-xs mb-1">{w.type}</p>}
@@ -349,8 +356,20 @@ const coverSizes = '(min-width: 1024px) 220px, 50vw';
       })}
     </div>
 
-    {showFeedback && (
+    {hasSide && (
       <aside class="t-side">
+        {hasBio && (
+          <div class="t-side-facts">
+            <h2 class="text-white text-lg font-semibold border-b border-white/10 pb-3">教師資料</h2>
+            <dl class="t-facts">
+              <div><dt>職稱</dt><dd>{t.title}</dd></div>
+              {t.specialty && <div><dt>專業領域</dt><dd>{t.specialty}</dd></div>}
+              {education.length > 0 && <div><dt>學歷</dt><dd>{education.map((e) => <span class="block">{e}</span>)}</dd></div>}
+              {t.links?.map((l: any) => <div><dt>{l.label}</dt><dd><a href={l.url} target="_blank" rel="noopener noreferrer" class="text-film-gold hover:underline break-all">{l.url}</a></dd></div>)}
+            </dl>
+          </div>
+        )}
+        {showFeedback && (
         <section id="student-feedback" class="t-side-feedback">
           <h2 class="t-title !text-xl">{feedbackSec.title}</h2>
           {feedback.some((f: any) => f.demo) && <p class="text-film-light/50 text-xs mb-3">以下為示範內容</p>}
@@ -364,6 +383,7 @@ const coverSizes = '(min-width: 1024px) 220px, 50vw';
             </article>
           ))}
         </section>
+        )}
       </aside>
     )}
   </div>
@@ -377,10 +397,15 @@ const coverSizes = '(min-width: 1024px) 220px, 50vw';
   .t-facts > div { padding: .8rem 0; border-bottom: 1px solid rgb(255 255 255 / .08); font-size: .9rem; line-height: 1.7; }
   .t-facts dt { color: #fff; font-weight: 600; margin-bottom: .15rem; }
   .t-facts dd { color: rgb(240 237 232 / .65); }
-  .t-facts-below { margin-top: 1.5rem; border-top: 1px solid rgb(255 255 255 / .08); }
-  .t-facts-below > div:last-child { border-bottom: 0; padding-bottom: 0; }
-  /* 個人簡介過長時先收合，按鈕展開 */
-  .t-bio.is-clamped { max-height: 13rem; overflow: hidden; -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
+  /* 個人簡介：佔用原影片欄位（電腦版與照片同高 350px）；放不下才收合，展開後往下延伸 */
+  @media (min-width: 768px) { .t-intro { height: 350px; } .t-intro.is-open { height: auto; min-height: 350px; } }
+  .t-bio.is-clamped { overflow: hidden; -webkit-mask-image: linear-gradient(#000 calc(100% - 2.5em), transparent); mask-image: linear-gradient(#000 calc(100% - 2.5em), transparent); }
+  .t-more { display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; margin-top: .25rem; padding: 0 .1rem; font-size: .9rem; color: #c9a84c; background: none; border: 0; cursor: pointer; transition: color .2s; }
+  .t-more[hidden] { display: none; }
+  .t-more:hover { color: #e3c675; text-decoration: underline; text-underline-offset: 4px; }
+  .t-more:focus-visible { outline: 2px solid #c9a84c; outline-offset: 2px; }
+  .t-more svg { transition: transform .2s; }
+  .t-more[aria-expanded="true"] svg { transform: rotate(180deg); }
   .t-chip { display: inline-flex; align-items: center; min-height: 40px; padding: .35rem .9rem; font-size: .85rem; border: 1px solid rgb(255 255 255 / .2); color: rgb(240 237 232 / .8); transition: all .2s; }
   .t-chip:hover { border-color: #c9a84c; color: #c9a84c; }
   .t-chip-on { background: #c9a84c; border-color: #c9a84c; color: #0a0a0a; }
@@ -392,11 +417,18 @@ const coverSizes = '(min-width: 1024px) 220px, 50vw';
   .tc-bg { position: absolute; inset: -12%; width: 124%; height: 124%; object-fit: cover; filter: blur(calc(var(--blur) * 100cqw / 220)) brightness(var(--dim)); }
   .tc-fg { position: absolute; left: var(--x); top: var(--y); width: 100%; height: 100%; object-fit: contain; transform: translate(-50%, -50%) scale(var(--z)); }
   .tc-cover.is-broken img { display: none; }
+  .tc-plain { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  /* 預設底圖：黑金漸層＋金色場記板圖示；圖片載入成功才隱藏，失敗或刪除時自動回來 */
+  .tc-fb { position: absolute; inset: 0; display: flex; align-items: flex-end; padding: .75rem; }
+  .tc-fb-icon { position: absolute; left: 50%; top: 42%; width: 40%; max-width: 104px; min-width: 40px; aspect-ratio: 1; transform: translate(-50%, -50%); opacity: .7; pointer-events: none; }
+  .tc-fb-icon svg { display: block; width: 100%; height: 100%; }
+  .tc-cover.is-loaded:not(.is-broken) .tc-fb { visibility: hidden; }
   .t-layout.t-has-side { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 3.5rem; }
-  /* 手機：學生回饋在最後 */
+  /* 手機：教師資料排在長作品與經歷之前，學生回饋在最後 */
   @media (max-width: 800px) {
     .t-layout.t-has-side { display: flex; flex-direction: column; gap: 0; }
     .t-side { display: contents; }
+    .t-side-facts { order: 0; margin-bottom: 2.5rem; }
     .t-main { order: 1; }
     .t-side-feedback { order: 2; }
   }
@@ -436,32 +468,68 @@ const coverSizes = '(min-width: 1024px) 220px, 50vw';
     apply();
   });
 
-  // 個人簡介：超過高度才收合並顯示「閱讀完整簡介」
+  // 個人簡介：依實際渲染高度判斷。放得下就全文顯示；放不下才收合並顯示「閱讀完整簡介」
+  const intro = document.querySelector<HTMLElement>('[data-intro]');
   const bio = document.querySelector<HTMLElement>('[data-bio]');
   const bioBtn = document.querySelector<HTMLButtonElement>('[data-bio-toggle]');
-  if (bio && bioBtn) {
-    bio.classList.add('is-clamped');
-    if (bio.scrollHeight - bio.clientHeight > 24) {
-      bioBtn.classList.remove('hidden');
-      bioBtn.addEventListener('click', () => {
-        const opening = bio.classList.contains('is-clamped');
-        bio.classList.toggle('is-clamped', !opening);
-        bioBtn.textContent = opening ? '收合簡介' : '閱讀完整簡介';
-        bioBtn.setAttribute('aria-expanded', String(opening));
-        if (!opening) bio.closest('section')?.scrollIntoView({ block: 'nearest' });
-      });
-    } else {
+  const bioLabel = bioBtn?.querySelector<HTMLElement>('[data-bio-label]');
+  if (intro && bio && bioBtn && bioLabel) {
+    let open = false;
+    const desktop = matchMedia('(min-width: 768px)');
+    const check = () => {
+      intro.classList.remove('is-open');
       bio.classList.remove('is-clamped');
-    }
+      bio.style.maxHeight = '';
+      bioBtn.hidden = true;
+      const full = bio.scrollHeight;
+      const p = bio.querySelector('p');
+      const lh = p ? parseFloat(getComputedStyle(p).lineHeight) || 32 : 32;
+      let room: number;
+      if (desktop.matches) {
+        // 原影片欄位的可用高度：350px 減去內距與標題
+        const cs = getComputedStyle(intro);
+        const title = intro.querySelector<HTMLElement>('.t-title');
+        const tm = title ? title.offsetHeight + parseFloat(getComputedStyle(title).marginBottom) : 0;
+        room = intro.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - tm;
+      } else {
+        room = lh * 14; // 手機：約 14 行後才收合
+      }
+      if (full <= room + 2) return; // 完整放得下：不收合、不顯示按鈕
+      const btnH = 48;
+      const cut = Math.max(lh * 3, Math.floor(room - btnH)); // 用滿可用高度，最後一行以漸層淡出
+      bioBtn.hidden = false;
+      if (open) {
+        intro.classList.add('is-open');
+      } else {
+        bio.classList.add('is-clamped');
+        bio.style.maxHeight = `${cut}px`;
+      }
+      bioLabel.textContent = open ? '收合簡介' : '閱讀完整簡介';
+      bioBtn.setAttribute('aria-expanded', String(open));
+    };
+    bioBtn.addEventListener('click', () => {
+      open = !open;
+      check();
+      if (!open) intro.scrollIntoView({ block: 'nearest' });
+    });
+    let raf = 0;
+    const later = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(check); };
+    let lastW = 0;
+    new ResizeObserver(([e]) => { const w = Math.round(e.contentRect.width); if (w !== lastW) { lastW = w; later(); } }).observe(intro);
+    desktop.addEventListener('change', later);
+    addEventListener('orientationchange', later);
+    document.fonts?.ready.then(later);
+    check();
   }
 
-  // 代表作品封面：圖片讀不到時退回預設底圖，不顯示破圖
+  // 代表作品封面：載入成功才蓋住預設底圖；讀不到時退回預設底圖，不顯示破圖、不重試
   document.querySelectorAll<HTMLElement>('[data-cover]').forEach((box) => {
+    const fg = box.querySelector<HTMLImageElement>('.tc-fg');
+    if (!fg) return;
     const fail = () => box.classList.add('is-broken');
-    box.querySelectorAll('img').forEach((img) => {
-      if (img.complete && img.naturalWidth === 0) fail();
-      else img.addEventListener('error', fail, { once: true });
-    });
+    const ok = () => box.classList.add('is-loaded');
+    if (fg.complete) (fg.naturalWidth ? ok : fail)();
+    else { fg.addEventListener('load', ok, { once: true }); fg.addEventListener('error', fail, { once: true }); }
   });
   document.querySelectorAll<HTMLImageElement>('img[data-thumb]').forEach((img) => {
     const hide = () => img.remove();
