@@ -1,4 +1,5 @@
 ---
+import { pic } from '../lib/photo';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import { getCollection } from 'astro:content';
@@ -53,7 +54,7 @@ function toEmbed(url?: string) {
                     allowfullscreen
                   ></iframe>
                 ) : work.data.cover ? (
-                  <img src={work.data.cover} alt={work.data.title} class="w-full h-full object-cover" />
+                  <img {...pic(work.data.cover, '(min-width: 768px) 50vw, 100vw')} alt={work.data.title} loading="lazy" class="w-full h-full object-cover" />
                 ) : (
                   <div class="w-full h-full flex items-center justify-center">
                     <span class="text-film-gold/20 font-display text-6xl">影</span>

@@ -25,7 +25,7 @@ collections:
       - { label: 標題, name: title, widget: string }
       - { label: 發布日期, name: date, widget: datetime }
       - { label: 分類, name: category, widget: select, options: [得獎消息, 產學合作, 校園活動, 招生資訊, 其他] }
-      - { label: 封面圖片, name: cover, widget: image, required: false, hint: "建議尺寸 1200×630px，會顯示在消息卡片上" }
+      - { label: 封面圖片, name: cover, widget: image-editor, ratio: "16/9", required: false, empty_note: "前台顯示「影」字底圖。", hint: "會顯示在消息卡片（16:9）與消息內頁頂部" }
       - { label: 摘要, name: summary, widget: text }
       - { label: 內文, name: body, widget: markdown }
 
@@ -72,7 +72,7 @@ collections:
         widget: photo-crop
         required: false
         frames: [{ ratio: "3 / 4", label: "師資列表卡片" }, { ratio: "4 / 5", label: "個人頁" }]
-      - { label: 第二張照片（列表滑鼠移上去時顯示）, name: photo_hover, widget: image, required: false, hint: "沒上傳就不切換" }
+      - { label: 第二張照片（列表滑鼠移上去時顯示）, name: photo_hover, widget: image-editor, ratio: "3/4", required: false, empty_note: "沒上傳就不切換。" }
       # 首屏影片已停用：舊資料保留在檔案中，不再顯示，也不在後台編輯
       - { label: 精選影片（已停用）, name: video, widget: hidden, required: false }
 
@@ -320,7 +320,7 @@ collections:
       - { label: 作品名稱, name: title, widget: string }
       - { label: 年份, name: year, widget: string }
       - { label: YouTube 網址, name: youtube, widget: string, required: false, hint: "直接貼 YouTube 影片網址即可（例如 https://www.youtube.com/watch?v=xxxx 或 https://youtu.be/xxxx）" }
-      - { label: 封面圖片, name: cover, widget: image, required: false, hint: "沒有 YouTube 影片時顯示這張圖" }
+      - { label: 封面圖片, name: cover, widget: image-editor, ratio: "16/9", required: false, empty_note: "沒有 YouTube 影片時前台顯示「影」字底圖。", hint: "沒有 YouTube 影片時顯示這張圖" }
       - { label: 作品描述, name: description, widget: text }
       - { label: 得獎紀錄, name: award, widget: string, required: false }
       - { label: 類型, name: type, widget: select, options: [短片, 紀錄片, 廣告, 音樂錄影帶, 畢業製作, 實驗影像] }
@@ -522,7 +522,7 @@ collections:
         file: src/content/settings/home.json
         fields:
           - { label: 首頁背景影片, name: hero_video, widget: file, required: false, hint: "可直接貼 YouTube 網址，或上傳 MP4（建議 15MB 以下、20-30 秒）。影片會靜音循環播放，有影片時優先播放影片" }
-          - { label: 首頁背景圖片, name: hero_image, widget: image, required: false, hint: "沒有影片時顯示；有影片時當作影片載入前的預覽畫面。建議 1920×1080px" }
+          - { label: 首頁背景圖片, name: hero_image, widget: image-editor, ratio: "16/9", mratio: "9/19", required: false, empty_note: "前台維持深色漸層。", hint: "沒有影片時顯示；有影片時當作影片載入前的預覽畫面。手機是直式全螢幕，可另外設定手機取景" }
           - { label: 標語第一行, name: hero_line1, widget: string }
           - { label: 標語第二行, name: hero_line2, widget: string }
           - { label: 關於系所 標題, name: about_title, widget: string }
@@ -538,12 +538,13 @@ collections:
           - label: 學習優勢
             name: features
             widget: list
+            summary: "{{fields.title}}"
             fields:
-              - { label: 圖片, name: image, widget: image, required: false, hint: "有圖片時取代上方 Emoji 圖示" }
+              - { label: 圖片, name: image, widget: image-editor, ratio: "4/3", required: false, empty_note: "前台顯示上方 Emoji 圖示。", hint: "有圖片時取代上方 Emoji 圖示" }
               - { label: 圖示 Emoji, name: icon, widget: string, required: false }
               - { label: 標題, name: title, widget: string }
               - { label: 說明, name: desc, widget: text }
-          - { label: 底部招生區 背景圖, name: cta_image, widget: image, required: false }
+          - { label: 底部招生區 背景圖, name: cta_image, widget: image-editor, ratio: "20/9", mratio: "3/5", required: false, empty_note: "前台維持深色底。" }
           - { label: 底部招生區 標題, name: cta_title, widget: string }
           - { label: 底部招生區 說明, name: cta_desc, widget: text }
 
@@ -551,13 +552,13 @@ collections:
         name: about
         file: src/content/settings/about.json
         fields:
-          - { label: 頁面頂部背景圖, name: hero_image, widget: image, required: false, hint: "橫幅背景照片，建議 1920×800px；不上傳則維持深色漸層" }
+          - { label: 頁面頂部背景圖, name: hero_image, widget: image-editor, ratio: "1440/410", mratio: "1/1", required: false, empty_note: "前台維持深色漸層。", hint: "橫幅背景照片；手機版橫幅接近正方形，可另外設定手機取景" }
           - { label: 頁面英文副標題, name: hero_subtitle, widget: string }
           - { label: 頁面標題, name: hero_title, widget: string }
           - { label: 理念區塊英文標題, name: philosophy_subtitle, widget: string }
           - { label: 理念標題, name: philosophy_title, widget: string }
           - { label: 理念說明, name: philosophy_text, widget: text, hint: "空一行＝新段落；只按一次 Enter＝段落內換行。段落數量自由決定" }
-          - { label: 理念區塊圖片, name: philosophy_image, widget: image, required: false, hint: "顯示在理念文字右側，建議 4:3 比例" }
+          - { label: 理念區塊圖片, name: philosophy_image, widget: image-editor, ratio: "4/3", required: false, empty_note: "沒有影片也沒有圖片時顯示文字底圖。", hint: "顯示在理念文字右側（4:3）；有設定理念影片時當作影片封面" }
           - { label: 理念區塊影片, name: philosophy_video, widget: file, required: false, hint: "貼上 YouTube 網址，或上傳 MP4（建議 15MB 以下）。影片會靜音自動循環播放，不顯示播放器介面；有影片時優先顯示影片，上方的圖片會當作封面" }
           - { label: 教育目標英文副標題, name: goals_subtitle, widget: string }
           - { label: 教育目標標題, name: goals_title, widget: string }
@@ -582,7 +583,7 @@ collections:
         name: faculty_page
         file: src/content/settings/faculty.json
         fields:
-          - { label: 頁面頂部背景圖, name: hero_image, widget: image, required: false, hint: "橫幅背景照片，建議 1920×800px；不上傳則維持深色漸層" }
+          - { label: 頁面頂部背景圖, name: hero_image, widget: image-editor, ratio: "1440/410", mratio: "1/1", required: false, empty_note: "前台維持深色漸層。", hint: "橫幅背景照片；手機版橫幅接近正方形，可另外設定手機取景" }
           - { label: 頁面英文副標題, name: hero_subtitle, widget: string }
           - { label: 頁面標題, name: hero_title, widget: string }
           - { label: 師資介紹文字, name: intro, widget: text }
@@ -599,15 +600,16 @@ collections:
         name: facilities
         file: src/content/settings/facilities.json
         fields:
-          - { label: 頁面頂部背景圖, name: hero_image, widget: image, required: false, hint: "橫幅背景照片，建議 1920×800px；不上傳則維持深色漸層" }
+          - { label: 頁面頂部背景圖, name: hero_image, widget: image-editor, ratio: "1440/410", mratio: "1/1", required: false, empty_note: "前台維持深色漸層。", hint: "橫幅背景照片；手機版橫幅接近正方形，可另外設定手機取景" }
           - { label: 頁面英文副標題, name: hero_subtitle, widget: string }
           - { label: 頁面標題, name: hero_title, widget: string }
           - { label: 頁面說明, name: intro, widget: text }
           - label: 設備項目
             name: facilities
             widget: list
+            summary: "{{fields.name}}"
             fields:
-              - { label: 設備照片, name: image, widget: image, required: false, hint: "建議 16:9 比例" }
+              - { label: 設備照片, name: image, widget: image-editor, ratio: "16/9", required: false, empty_note: "前台只顯示文字。" }
               - { label: 設備名稱, name: name, widget: string }
               - { label: 說明, name: desc, widget: text }
               - label: 標籤
@@ -621,7 +623,7 @@ collections:
         name: admission
         file: src/content/settings/admission.json
         fields:
-          - { label: 頁面頂部背景圖, name: hero_image, widget: image, required: false, hint: "橫幅背景照片，建議 1920×800px；不上傳則維持深色漸層" }
+          - { label: 頁面頂部背景圖, name: hero_image, widget: image-editor, ratio: "1440/410", mratio: "1/1", required: false, empty_note: "前台維持深色漸層。", hint: "橫幅背景照片；手機版橫幅接近正方形，可另外設定手機取景" }
           - { label: 頁面英文副標題, name: hero_subtitle, widget: string }
           - { label: 頁面標題, name: hero_title, widget: string }
           - { label: 招生說明, name: intro, widget: text }

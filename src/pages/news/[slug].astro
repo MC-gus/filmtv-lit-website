@@ -1,4 +1,5 @@
 ---
+import { pic, picSrc } from '../../lib/photo';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 
@@ -15,13 +16,13 @@ const date = new Date(item.data.date).toLocaleDateString('zh-TW', { year: 'numer
 <BaseLayout
   title={`${item.data.title} | 影視傳播系`}
   description={item.data.summary}
-  ogImage={item.data.cover}
+  ogImage={picSrc(item.data.cover)}
   ogType="article"
 >
   <!-- 封面圖 -->
   {item.data.cover && (
     <div class="h-[50vh] overflow-hidden relative">
-      <img src={item.data.cover} alt={item.data.title} class="w-full h-full object-cover opacity-60" />
+      <img {...pic(item.data.cover, '100vw')} alt={item.data.title} class="w-full h-full object-cover opacity-60" />
       <div class="absolute inset-0 bg-gradient-to-t from-film-black to-transparent"></div>
     </div>
   )}

@@ -1,4 +1,5 @@
 ---
+import { pic } from '../lib/photo';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import data from '../content/settings/facilities.json';
@@ -25,7 +26,7 @@ import data from '../content/settings/facilities.json';
              style={`transition-delay: ${i * 80}ms`}>
           {item.image && (
             <div class="aspect-video overflow-hidden">
-              <img src={item.image} alt={item.name} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <img {...pic(item.image, '(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw')} alt={item.name} loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
             </div>
           )}
           <div class="p-8">

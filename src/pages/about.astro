@@ -3,12 +3,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import YouTubeBackground from '../components/YouTubeBackground.astro';
 import data from '../content/settings/about.json';
+import { pic, picSrc } from '../lib/photo';
 
 // 理念區塊影片：YouTube 網址或上傳的 MP4（影片網址誤貼在圖片欄也照樣播放）
 const ytOf = (u?: string) => u?.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/)?.[1];
 const philoVideo = data.philosophy_video || (ytOf(data.philosophy_image) ? data.philosophy_image : '');
 const philoYt = ytOf(philoVideo);
-const philoImage = ytOf(data.philosophy_image) ? '' : data.philosophy_image;
+const philoImage = ytOf(data.philosophy_image) ? '' : picSrc(data.philosophy_image) ?? '';
 ---
 
 <BaseLayout
@@ -43,7 +44,7 @@ const philoImage = ytOf(data.philosophy_image) ? '' : data.philosophy_image;
           </div>
         ) : philoImage ? (
           <div class="aspect-[4/3] overflow-hidden border border-white/10">
-            <img src={philoImage} alt={data.philosophy_title} class="w-full h-full object-cover" />
+            <img {...pic(data.philosophy_image, '(min-width: 1024px) 50vw, 100vw')} alt={data.philosophy_title} loading="lazy" class="w-full h-full object-cover" />
           </div>
         ) : (
           <div class="aspect-[4/3] bg-film-gray border border-white/10 flex items-center justify-center">

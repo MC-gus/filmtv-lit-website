@@ -1,4 +1,5 @@
 ---
+import { pic, picSrc } from '../lib/photo';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 import home from '../content/settings/home.json';
@@ -26,7 +27,7 @@ const ytSrc = ytId
     <!-- 背景：後台有上傳影片就播影片，否則用圖片，都沒有就是深色漸層 -->
     <div class="absolute inset-0 bg-gradient-to-br from-film-black via-film-gray to-film-black">
       {home.hero_image && !home.hero_video && (
-        <img src={home.hero_image} alt="" class="absolute inset-0 w-full h-full object-cover opacity-50" />
+        <img {...pic(home.hero_image, '100vw')} alt="" fetchpriority="high" class="absolute inset-0 w-full h-full object-cover opacity-50" />
       )}
       {ytSrc ? (
         <!-- YouTube 當背景：放大到蓋滿畫面、不可點擊。影片本身要保持可見瀏覽器才肯自動播放，
@@ -40,12 +41,12 @@ const ytSrc = ytId
             tabindex="-1"
             class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 scale-125 pointer-events-none w-[177.78vh] h-[56.25vw] min-w-full min-h-full"
           ></iframe>
-          <img id="hero-yt-cover" src={home.hero_image || `https://i.ytimg.com/vi/${ytId}/maxresdefault.jpg`} alt="" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000" />
+          <img id="hero-yt-cover" {...(home.hero_image ? pic(home.hero_image, '100vw') : { src: `https://i.ytimg.com/vi/${ytId}/maxresdefault.jpg` })} alt="" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000" />
         </div>
       ) : home.hero_video && (
         <video
           autoplay muted loop playsinline
-          poster={home.hero_image || undefined}
+          poster={picSrc(home.hero_image)}
           class="absolute inset-0 w-full h-full object-cover opacity-50"
           src={home.hero_video}
         ></video>
@@ -131,7 +132,7 @@ const ytSrc = ytId
                style={`transition-delay: ${i * 150}ms`}>
             {item.image && (
               <div class="aspect-[4/3] overflow-hidden">
-                <img src={item.image} alt={item.title} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                <img {...pic(item.image, '(min-width: 768px) 33vw, 100vw')} alt={item.title} loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
               </div>
             )}
             <div class="p-10">
@@ -172,8 +173,9 @@ const ytSrc = ytId
                   {news.data.cover ? (
                     <div class="aspect-video overflow-hidden">
                       <img
-                        src={news.data.cover}
+                        {...pic(news.data.cover, '(min-width: 768px) 33vw, 100vw')}
                         alt={news.data.title}
+                        loading="lazy"
                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       />
                     </div>
@@ -209,7 +211,7 @@ const ytSrc = ytId
   <section data-section="加入我們" class="py-40 px-6 bg-film-gray relative overflow-hidden">
     {home.cta_image && (
       <>
-        <img src={home.cta_image} alt="" class="absolute inset-0 w-full h-full object-cover opacity-30" />
+        <img {...pic(home.cta_image, '100vw')} alt="" loading="lazy" class="absolute inset-0 w-full h-full object-cover opacity-30" />
         <div class="absolute inset-0 bg-gradient-to-b from-film-gray/60 to-film-black/80"></div>
       </>
     )}

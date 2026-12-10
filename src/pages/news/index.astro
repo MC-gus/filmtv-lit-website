@@ -1,4 +1,5 @@
 ---
+import { pic } from '../../lib/photo';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 
@@ -32,7 +33,7 @@ const news = allNews.sort((a, b) => new Date(b.data.date).getTime() - new Date(a
                 <a href={`/news/${item.slug}`} class="block border border-white/10 group-hover:border-film-gold transition-colors duration-300 h-full flex flex-col">
                   {item.data.cover ? (
                     <div class="aspect-video overflow-hidden">
-                      <img src={item.data.cover} alt={item.data.title} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                      <img {...pic(item.data.cover, '(min-width: 768px) 33vw, 100vw')} alt={item.data.title} loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                     </div>
                   ) : (
                     <div class="aspect-video bg-film-gray flex items-center justify-center border-b border-white/10">

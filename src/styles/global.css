@@ -54,3 +54,17 @@ body {
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+/* 全站單張圖片取景（後台 image-editor）：與後台預覽同一套算法；手機版可另外設定 */
+img[data-crop] {
+  object-position: var(--px) var(--py);
+  scale: var(--pz);
+  transform-origin: var(--px) var(--py);
+}
+@media (max-width: 540px) {
+  img[data-crop] {
+    object-position: var(--pmx) var(--pmy);
+    scale: var(--pmz);
+    transform-origin: var(--pmx) var(--pmy);
+  }
+}

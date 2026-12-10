@@ -32,6 +32,26 @@
     return r;
   }
 
+  // 單張圖片（image-editor）存成文字：「路徑」或「路徑#crop=左右,上下,縮放[;手機左右,手機上下,手機縮放]」
+  // 舊資料（純路徑）不用轉換；前台讀法見 src/lib/photo.ts 的 pic()
+  function fromStr(v) {
+    v = js(v);
+    if (!v || typeof v !== 'string') return [];
+    var i = v.indexOf('#crop='), o = { src: i >= 0 ? v.slice(0, i) : v };
+    if (i >= 0) {
+      var parts = v.slice(i + 6).split(';'), a = parts[0].split(',').map(parseFloat), b = (parts[1] || '').split(',').map(parseFloat);
+      o.x = a[0]; o.y = a[1]; o.zoom = a[2];
+      if (b.length === 3 && b.every(isFinite)) { o.mx = b[0]; o.my = b[1]; o.mzoom = b[2]; }
+    }
+    return [norm(o)];
+  }
+  function toStr(arr) {
+    var o = arr[0] && round(arr[0]);
+    if (!o || !o.src) return '';
+    var plain = o.x === 50 && o.y === 50 && o.zoom === 1 && o.mx === undefined;
+    return plain ? o.src : o.src + '#crop=' + [o.x, o.y, o.zoom].join(',') + (o.mx !== undefined ? ';' + [o.mx, o.my, o.mzoom].join(',') : '');
+  }
+
   // 取景預覽：與前台 .cg-img 完全相同的 CSS
   function frame(url, x, y, z, width, ratio, handlers, label) {
     var kids = [];
@@ -49,8 +69,9 @@
       this.sizes = {};
       return { edit: -1, draft: null, tab: 'd', msg: '', err: '', busy: '', replace: -1, dragFrom: -1 };
     },
-    list: function () { var v = js(this.props.value); return Array.isArray(v) ? v.map(norm) : []; },
-    commit: function (arr) { this.props.onChange(arr.map(round)); },
+    single: function () { return this.props.field.get('widget') === 'image-editor'; },
+    list: function () { if (this.single()) return fromStr(this.props.value); var v = js(this.props.value); return Array.isArray(v) ? v.map(norm) : []; },
+    commit: function (arr) { this.props.onChange(this.single() ? toStr(arr) : arr.map(round)); },
     ratio: function () { return ratioNum(opt(this.props.field, 'ratio', '16/9')); },
     mratio: function () { return ratioNum(opt(this.props.field, 'mratio', opt(this.props.field, 'ratio', '16/9'))); },
     url: function (path) {
@@ -80,6 +101,12 @@
       var good = paths.filter(function (p) { return OK_EXT.test(p); });
       if (!good.length) { this.say('只接受 JPG、PNG、WebP 圖片。', true); return; }
       var arr = this.list(), r = this.state.replace;
+      if (this.single()) {
+        this.commit([norm({ src: good[0] })]);
+        this.setState({ replace: -1 });
+        this.say((arr.length ? '已更換圖片，取景已重設。' : '已加入圖片。') + '記得按上方「發布」才會寫入網站。');
+        return;
+      }
       if (r >= 0 && arr[r]) {
         arr[r] = norm({ src: good[0], alt: arr[r].alt, caption: arr[r].caption });
         this.commit(arr);
@@ -94,7 +121,7 @@
     library: function (replaceIndex) {
       var f = this.props.field;
       this.setState({ replace: replaceIndex == null ? -1 : replaceIndex, err: '' });
-      this.props.onOpenMediaLibrary({ controlID: this.controlID, forImage: true, privateUpload: f.get('private'), value: '', allowMultiple: replaceIndex == null, config: f.getIn(['media_library', 'config']), field: f });
+      this.props.onOpenMediaLibrary({ controlID: this.controlID, forImage: true, privateUpload: f.get('private'), value: '', allowMultiple: replaceIndex == null && !this.single(), config: f.getIn(['media_library', 'config']), field: f });
     },
     upload: function (files, replaceIndex) {
       var self = this, list = Array.prototype.slice.call(files || []);
@@ -127,7 +154,7 @@
     },
     pickFiles: function (replaceIndex) {
       var self = this, inp = document.createElement('input');
-      inp.type = 'file'; inp.accept = '.jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp'; inp.multiple = replaceIndex == null;
+      inp.type = 'file'; inp.accept = '.jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp'; inp.multiple = replaceIndex == null && !this.single();
       inp.onchange = function () { self.upload(inp.files, replaceIndex); };
       inp.click();
     },
@@ -142,11 +169,11 @@
     },
     remove: function (i) {
       var arr = this.list();
-      if (!window.confirm('刪除第 ' + (i + 1) + ' 張照片？\n（原始圖片檔仍保留在媒體庫；刪光照片時前台會自動顯示預設圖示）')) return;
+      if (this.single() ? !window.confirm('移除這張圖片？\n（原始圖片檔仍保留在媒體庫，之後可以從媒體庫再選回來）') : !window.confirm('刪除第 ' + (i + 1) + ' 張照片？\n（原始圖片檔仍保留在媒體庫；刪光照片時前台會自動顯示預設圖示）')) return;
       arr.splice(i, 1);
       this.commit(arr);
       if (this.state.edit >= 0) this.stopEdit();
-      this.say(arr.length ? '已刪除。' : '已刪除全部照片，前台會顯示預設圖示。');
+      this.say(this.single() ? '已移除圖片。' + opt(this.props.field, 'empty_note', '') : arr.length ? '已刪除。' : '已刪除全部照片，前台會顯示預設圖示。');
     },
     setField: function (i, key, val) { var arr = this.list(); arr[i][key] = val; this.commit(arr); },
 
@@ -260,7 +287,35 @@
           btn('重設取景', function () { var o = {}; o[k[0]] = 50; o[k[1]] = 50; o[k[2]] = 1; self.set(o); })));
     },
 
+    renderSingle: function () {
+      var self = this, arr = this.list(), p = arr[0], R = this.ratio(), editing = this.state.edit === 0;
+      var wrap = { className: this.props.classNameWrapper, id: this.props.forID, style: { padding: '12px' } };
+      var msg = this.state.err ? note(this.state.err, C.bad) : this.state.msg ? note(this.state.msg, C.ok) : null;
+      var empty = opt(this.props.field, 'empty_note', '');
+      return h('div', wrap,
+        p ? h('div', null,
+          h('div', { style: { display: 'flex', gap: '12px', alignItems: 'flex-start', flexWrap: 'wrap' } },
+            frame(self.url(p.src), p.x, p.y, p.zoom, R >= 1 ? 200 : Math.round(150 * R), R),
+            h('div', { style: { flex: '1 1 200px', display: 'grid', gap: '6px', alignContent: 'start' } },
+              note(p.src.split('/').pop() + (p.mx !== undefined ? '（手機版另外設定取景）' : '')),
+              h('div', { style: { display: 'flex', flexWrap: 'wrap', gap: '6px' } },
+                btn('調整取景', function () { editing ? self.stopEdit() : self.startEdit(0); }, { style: editing ? { borderColor: C.gold } : {} }),
+                btn('更換（上傳）', function () { self.pickFiles(0); }, { disabled: !!self.state.busy }),
+                btn('從媒體庫選擇', function () { self.library(0); }),
+                btn('移除', function () { self.remove(0); }, { style: { color: C.bad } })))),
+          editing && self.renderEditor(p))
+        : h('div', null,
+          note('目前沒有圖片。' + empty),
+          h('div', { style: { display: 'flex', flexWrap: 'wrap', gap: '8px' } },
+            btn('＋ 上傳圖片', function () { self.pickFiles(); }, { style: { borderColor: C.gold }, disabled: !!this.state.busy }),
+            btn('從媒體庫選擇', function () { self.library(); }))),
+        this.state.busy && note(this.state.busy, C.gold),
+        note('接受 JPG、PNG、WebP，' + MAX_MB + 'MB 以內，網站會自動壓縮。原圖完整保留，取景只記錄位置與縮放，隨時可重新調整；預覽框比例與前台相同。'),
+        msg);
+    },
+
     render: function () {
+      if (this.single()) return this.renderSingle();
       var self = this, arr = this.list(), R = this.ratio();
       var fallback = opt(this.props.field, 'fallback', '預設圖示');
       var wrap = { className: this.props.classNameWrapper, id: this.props.forID, style: { padding: '12px' } };
@@ -308,6 +363,7 @@
     },
   });
   CMS.registerWidget('gallery-editor', Gallery);
+  CMS.registerWidget('image-editor', Gallery); // 全站共用的單張圖片編輯（上傳、更換、移除、取景）
 
   // ── 全後台：清單項目的 × 刪除鈕先確認 ──
   document.addEventListener('click', function (e) {

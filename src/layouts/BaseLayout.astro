@@ -1,4 +1,5 @@
 ---
+import { picSrc } from '../lib/photo';
 import '../styles/global.css';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
@@ -53,7 +54,8 @@ const jsonLd = {
   },
   sameAs: [site.facebook, site.instagram, site.youtube_channel].filter(Boolean),
 };
-const ogImageUrl = ogImage ? new URL(ogImage, siteUrl).href : '';
+const ogSrc = picSrc(ogImage);
+const ogImageUrl = ogSrc ? new URL(ogSrc, siteUrl).href : '';
 ---
 
 <!DOCTYPE html>
@@ -90,6 +92,8 @@ const ogImageUrl = ogImage ? new URL(ogImage, siteUrl).href : '';
 
     <!-- 結構化資料 JSON-LD -->
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+      <!-- 全站圖片讀不到時隱藏破圖（只處理後台上傳的一般圖片），保留原本的底色或預設畫面 -->
+    <script is:inline>document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG'&&t.hasAttribute('data-pic'))t.style.visibility='hidden'},true)</script>
   </head>
   <body class="bg-film-black text-film-light font-sans" data-no-smooth={smooth ? undefined : ""}>
     <Navbar />
