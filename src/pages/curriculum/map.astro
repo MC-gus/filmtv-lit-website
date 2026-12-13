@@ -32,6 +32,22 @@ for (const raw of Object.values(files) as any[]) {
     }),
   };
 }
+// 文字版課程清單：給搜尋引擎與螢幕閱讀器讀的，畫面上不顯示（課程地圖本身是程式畫出來的）
+const CATS = ['共同科目必修', '院訂專業必修', '專業必修', '專業選修', '通識科目選修'];
+const GRADE = ['', '大一', '大二', '大三', '大四'];
+const textList = Object.entries(cohorts)
+  .sort(([a], [b]) => Number(b) - Number(a))
+  .map(([year, d]: [string, any]) => ({
+    year,
+    total: d.required.reduce((a: number, b: number) => a + b, 0),
+    terms: [1, 2, 3, 4].flatMap((g) => [1, 2].map((sem) => ({
+      label: `${GRADE[g]}${sem === 1 ? '上' : '下'}學期`,
+      courses: d.courses.filter((c: any) => c.year === g && c.sem === sem && c.cat < 4)
+        .map((c: any) => `${c.name}（${CATS[c.cat]}，${c.credits} 學分）`),
+    }))).filter((t) => t.courses.length),
+    ge: [...new Set(d.courses.filter((c: any) => c.cat === 4).map((c: any) => c.name))],
+    requirements: d.requirements,
+  }));
 const js = jsRaw.replace('__CURRICULUM_DATA__', JSON.stringify(cohorts).replace(/</g, '\\u003c'));
 ---
 
@@ -45,6 +61,17 @@ const js = jsRaw.replace('__CURRICULUM_DATA__', JSON.stringify(cohorts).replace(
   <div class="cur-page cur-map">
     <Fragment set:html={body} />
     <p class="cur-note">能力分類為設計建議，須由系方確認；課程與修習規定以校方正式文件為準。</p>
+    <section class="sr-only" aria-label="課程清單（文字版）">
+      <h2>黎明技術學院 影視傳播系 課程清單（文字版）</h2>
+      {textList.map((c) => (
+        <section>
+          <h3>{c.year} 學年度入學 課程地圖（畢業學分 {c.total} 學分）</h3>
+          {c.terms.map((t) => <p>{t.label}：{t.courses.join('、')}</p>)}
+          {c.ge.length > 0 && <p>通識課程領域：{c.ge.join('、')}</p>}
+          {c.requirements.length > 0 && <ul>{c.requirements.map((r: string) => <li>{r}</li>)}</ul>}
+        </section>
+      ))}
+    </section>
   </div>
   <Fragment set:html={`<script>${js}</script>`} />
 </BaseLayout>

@@ -33,15 +33,16 @@ const ytSrc = ytId
         <!-- YouTube 當背景：放大到蓋滿畫面、不可點擊。影片本身要保持可見瀏覽器才肯自動播放，
              所以用封面圖蓋在上面，真的開始播放才讓封面淡出 -->
         <div class="absolute inset-0 opacity-50">
+          <!-- 影片延後到頁面載入完才開始讀（data-src），先顯示封面圖，讓首屏更快 -->
           <iframe
-            src={ytSrc}
+            data-src={ytSrc}
             id="hero-yt"
             title="背景影片"
             allow="autoplay; encrypted-media"
             tabindex="-1"
             class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 scale-125 pointer-events-none w-[177.78vh] h-[56.25vw] min-w-full min-h-full"
           ></iframe>
-          <img id="hero-yt-cover" {...(home.hero_image ? pic(home.hero_image, '100vw') : { src: `https://i.ytimg.com/vi/${ytId}/maxresdefault.jpg` })} alt="" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000" />
+          <img id="hero-yt-cover" {...(home.hero_image ? pic(home.hero_image, '100vw') : { src: `https://i.ytimg.com/vi/${ytId}/maxresdefault.jpg` })} alt="" fetchpriority="high" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000" />
         </div>
       ) : home.hero_video && (
         <video
@@ -250,8 +251,10 @@ const ytSrc = ytId
   gsap.set('#hero-cta', { y: 30 });
 
   // YouTube 背景：真的開始播放才讓封面淡出，被瀏覽器擋下自動播放時就維持封面
-  const ytFrame = document.getElementById('hero-yt');
-  if (ytFrame) {
+  const ytFrame = document.getElementById('hero-yt') as HTMLIFrameElement | null;
+  // 省流量模式不載入影片，只顯示封面
+  const saveData = (navigator as any).connection?.saveData === true;
+  const startHeroVideo = () => {
     (window as any).onYouTubeIframeAPIReady = () => {
       const player = new (window as any).YT.Player('hero-yt', {
         events: {
@@ -270,8 +273,15 @@ const ytSrc = ytId
         else if (++tries > 30) clearInterval(timer);
       }, 500);
     };
+    ytFrame!.src = ytFrame!.dataset.src!;
     const api = document.createElement('script');
     api.src = 'https://www.youtube.com/iframe_api';
     document.head.appendChild(api);
+  };
+  if (ytFrame?.dataset.src && !saveData) {
+    // 等整頁載入完、瀏覽器有空時才開始讀影片
+    const idle = () => ((window as any).requestIdleCallback ? (window as any).requestIdleCallback(startHeroVideo, { timeout: 2000 }) : setTimeout(startHeroVideo, 300));
+    if (document.readyState === 'complete') idle();
+    else window.addEventListener('load', idle, { once: true });
   }
 </script>
