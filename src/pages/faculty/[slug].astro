@@ -109,10 +109,23 @@ const hasSide = hasBio || showFeedback;
 const jump = [...mainSections.map((s) => [anchorOf(s.id), s.nav]), ...(showFeedback ? [['student-feedback', feedbackSec.nav]] : [])] as [string, string][];
 
 const description = t.bio?.slice(0, 120) || `${t.name}，${t.title}。專業領域：${t.specialty ?? ''}。黎明技術學院影視傳播系師資介紹。`;
+// 人物結構化資料：讓搜尋引擎把這頁和老師本人連在一起
+const siteBase = (Astro.site?.href ?? '').replace(/\/$/, '');
+const personLd = {
+  '@type': 'Person',
+  name: t.name,
+  ...(t.name_en ? { alternateName: t.name_en } : {}),
+  jobTitle: t.title,
+  url: `${siteBase}${Astro.url.pathname}`,
+  ...(typeof t.photo === 'string' && t.photo ? { image: new URL(t.photo, siteBase).href } : {}),
+  ...(t.specialty?.trim() ? { knowsAbout: t.specialty.split(/[、,，]/).map((x: string) => x.trim()).filter(Boolean) } : {}),
+  worksFor: { '@type': 'EducationalOrganization', name: '黎明技術學院 影視傳播系', url: `${siteBase}/` },
+  ...((t.links ?? []).length ? { sameAs: t.links.map((l: any) => l.url).filter((u: string) => /^https?:/.test(u ?? '')) } : {}),
+};
 const coverSizes = '(min-width: 1024px) 220px, 50vw';
 ---
 
-<BaseLayout title={`${t.name} | 師資陣容 | 影視傳播系`} description={description} ogImage={t.photo} ogType="profile">
+<BaseLayout title={`${t.name} | 師資陣容 | 影視傳播系`} description={description} ogImage={t.photo} ogType="profile" schema={personLd}>
   <!-- 首屏：左側照片、右側個人簡介（取代原本的影片欄位）；專業領域與學歷在右側欄「教師資料」 -->
   <section class="t-hero pt-32 pb-8 px-6 bg-gradient-to-br from-film-gray to-film-black">
     <div class="max-w-6xl mx-auto">
