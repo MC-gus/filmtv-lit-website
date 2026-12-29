@@ -20,8 +20,7 @@ export function homeView(app) {
   const box = h('div', null);
   Entry.drafts().then((l) => { if (l.length) box.append(h('section', { class: 'panel' }, h('h2', null, '尚未發布的編輯'), note('這些內容只暫存在這台電腦，還沒寫入網站。'), h('ul', { class: 'plain' }, l.map((p) => { const c = collections().find((x) => (x.folder ? p.startsWith(x.folder + '/') : x.files.some((f) => f.file === p))); const f = c?.files?.find((x) => x.file === p); const isNew = !gh.files().has(p); return c && h('li', { class: 'line' }, h('span', { class: 'grow' }, `${c.label}：${f?.label || (isNew ? '新增中的內容' : fileSlug(p))}`), h('a', { class: 'btn', href: isNew ? `#/collections/${c.name}/new` : entryHash(c.name, f ? f.name : fileSlug(p)) }, '繼續編輯')); })))); });
   return h('div', { class: 'page' }, h('h1', null, '後台首頁'), box,
-    collections().map((c) => h('section', null, c.files ? [h('h2', null, c.label), h('div', { class: 'tiles' }, c.files.map((f) => card(entryHash(c.name, f.name), collIcon(c.name), f.label, '')))] : null)),
-    h('section', null, h('h2', null, '資料管理'), h('div', { class: 'tiles' }, collections().filter((c) => !c.files).map((c) => card('#/collections/' + c.name, collIcon(c.name), c.label, cnt(c) + ' 筆')), card('#/media', 'image', '媒體庫', mediaList().length + ' 個檔案'))),
+    h('section', null, h('h2', null, '選擇要管理的內容'), h('div', { class: 'tiles' }, collections().map((c) => card('#/collections/' + c.name, collIcon(c.name), c.label, c.files ? c.files.length + ' 個項目' : cnt(c) + ' 筆')), card('#/media', 'image', '媒體庫', mediaList().length + ' 個檔案'))),
     h('section', { class: 'panel' }, h('h2', null, '發布方式'), note('按「發布」會直接更新正式網站，沒有另外的草稿審核；網站約 1～2 分鐘後更新。發布前可以先按「預覽」確認。'), h('a', { href: '/admin/', class: 'btn' }, '改用舊版後台')));
 }
 
