@@ -3,7 +3,7 @@ import { h, btn, iconBtn, note, icon, dialog, confirm, toast, menu, sortable, de
 import * as gh from './gh.js';
 import { parse, same } from './doc.js';
 import { Entry, idOf, media, mediaUrl, MEDIA_DIR, clone, getBody, setBody, adopt } from './entry.js';
-import { collections, collection, collIcon, ext, sectionsOf, fieldOf, REC, strip } from './schema.js';
+import { collections, collection, collIcon, sitePages, itemOf, itemName, ext, sectionsOf, fieldOf, REC, strip } from './schema.js';
 import { fieldGroup, fieldView, categoryManager, sectionManager } from './fields.js';
 import { records, fullTitle } from './records.js';
 import { sectionRows } from './cats.js';
@@ -15,13 +15,19 @@ const when = (t) => new Date(t).toLocaleString('zh-TW', { month: 'numeric', day:
 
 // ── 首頁 ──
 export function homeView(app) {
-  const card = (href, ic, label, sub) => h('a', { class: 'tile', href }, icon(ic, 24), h('span', null, h('strong', null, label), h('small', null, sub)));
-  const cnt = (c) => [...gh.files().keys()].filter((p) => p.startsWith(c.folder + '/') && p.endsWith('.' + ext(c))).length;
   const box = h('div', null);
-  Entry.drafts().then((l) => { if (l.length) box.append(h('section', { class: 'panel' }, h('h2', null, '尚未發布的編輯'), note('這些內容只暫存在這台電腦，還沒寫入網站。'), h('ul', { class: 'plain' }, l.map((p) => { const c = collections().find((x) => (x.folder ? p.startsWith(x.folder + '/') : x.files.some((f) => f.file === p))); const f = c?.files?.find((x) => x.file === p); const isNew = !gh.files().has(p); return c && h('li', { class: 'line' }, h('span', { class: 'grow' }, `${c.label}：${f?.label || (isNew ? '新增中的內容' : fileSlug(p))}`), h('a', { class: 'btn', href: isNew ? `#/collections/${c.name}/new` : entryHash(c.name, f ? f.name : fileSlug(p)) }, '繼續編輯')); })))); });
+  Entry.drafts().then((l) => { if (l.length) box.append(h('section', { class: 'panel' }, h('h2', null, '尚未發布的編輯'), note('這些內容只暫存在這台電腦，還沒寫入網站。'), h('ul', { class: 'plain' }, l.map((p) => { const c = collections().find((x) => (x.folder ? p.startsWith(x.folder + '/') : x.files.some((f) => f.file === p))); const f = c?.files?.find((x) => x.file === p); const isNew = !gh.files().has(p); return c && h('li', { class: 'line' }, h('span', { class: 'grow' }, f ? itemName(itemOf(c.name, f.name)) : `${c.label}：${isNew ? '新增中的內容' : fileSlug(p)}`), h('a', { class: 'btn', href: isNew ? `#/collections/${c.name}/new` : entryHash(c.name, f ? f.name : fileSlug(p)) }, '繼續編輯')); })))); });
   return h('div', { class: 'page' }, h('h1', null, '後台首頁'), box,
-    h('section', null, h('h2', null, '選擇要管理的內容'), h('div', { class: 'tiles' }, collections().map((c) => card('#/collections/' + c.name, collIcon(c.name), c.label, c.files ? c.files.length + ' 個項目' : cnt(c) + ' 筆')), card('#/media', 'image', '媒體庫', mediaList().length + ' 個檔案'))),
+    h('section', null, h('h2', null, '選擇要管理的頁面'), note('名稱和順序與網站上方的選單相同。'), h('div', { class: 'tiles' }, sitePages().filter((p) => !p.shared).map((p) => h('a', { class: 'tile', href: p.href }, icon(p.icon, 24), h('span', null, h('strong', null, p.label), h('small', null, p.items.length > 1 ? p.items.map((i) => i.label).join('、') : p.items.length ? itemCount(p.items[0]) : '目前沒有可編輯的內容')))))),
+    h('section', null, h('h2', null, '全站共用'), h('div', { class: 'tiles' }, sitePages().filter((p) => p.shared).flatMap((p) => p.items).map((i) => h('a', { class: 'tile', href: i.href }, icon('page', 24), h('span', null, h('strong', null, i.label)))), h('a', { class: 'tile', href: '#/media' }, icon('image', 24), h('span', null, h('strong', null, '媒體庫'), h('small', null, mediaList().length + ' 個檔案'))))),
     h('section', { class: 'panel' }, h('h2', null, '發布方式'), note('按「發布」會直接更新正式網站，沒有另外的草稿審核；網站約 1～2 分鐘後更新。發布前可以先按「預覽」確認。'), h('a', { href: '/admin/', class: 'btn' }, '改用舊版後台')));
+}
+
+const itemCount = (i) => (i.file ? '' : [...gh.files().keys()].filter((p) => p.startsWith(i.coll.folder + '/') && p.endsWith('.' + ext(i.coll))).length + ' 筆');
+// 前台某一頁底下可以編輯的內容
+export function pageView(p) {
+  return h('div', { class: 'page' }, h('div', { class: 'row wrap head' }, h('h1', null, p.label), h('span', { class: 'grow' }), p.url && h('a', { class: 'btn', href: p.url, target: '_blank', rel: 'noopener' }, icon('eye', 18), h('span', null, '看前台這一頁'))),
+    p.items.length ? h('div', { class: 'tiles' }, p.items.map((i) => h('a', { class: 'tile', href: i.href }, icon(i.file ? p.icon : collIcon(i.coll.name), 24), h('span', null, h('strong', null, i.label), itemCount(i) && h('small', null, itemCount(i)))))) : note(p.empty || '目前沒有可編輯的內容。'));
 }
 
 // ── 集合列表 ──
@@ -66,7 +72,7 @@ async function usage() {
   const paths = [...gh.files().keys()].filter((p) => /^src\/(content|data)\/.+\.(md|json)$/.test(p)), m = await gh.readMany(paths);
   return (src) => [...m].filter(([, t]) => t.text.includes(src)).map(([p]) => p);
 }
-const placeOf = (p) => { const c = collections().find((x) => (x.folder ? p.startsWith(x.folder + '/') : x.files.some((f) => f.file === p))); const f = c?.files?.find((x) => x.file === p); return c ? { label: `${c.label}：${f?.label || fileSlug(p)}`, href: entryHash(c.name, f ? f.name : fileSlug(p)) } : { label: p }; };
+const placeOf = (p) => { const c = collections().find((x) => (x.folder ? p.startsWith(x.folder + '/') : x.files.some((f) => f.file === p))); const f = c?.files?.find((x) => x.file === p); return c ? { label: f ? itemName(itemOf(c.name, f.name)) : `${c.label}：${fileSlug(p)}`, href: entryHash(c.name, f ? f.name : fileSlug(p)) } : { label: p }; };
 export function mediaView(app) {
   const st = app.listState('media'), grid = h('div', { class: 'media-grid big' }), info = h('span', { class: 'note' });
   const draw = () => { const l = mediaList().filter((m) => m.name.toLowerCase().includes(st.q.toLowerCase())); info.textContent = `${l.length} 個檔案`; grid.replaceChildren(...l.map((m) => h('button', { type: 'button', class: 'media-item', 'data-k': 'm' + m.name, onclick: () => detail(m) }, /\.(jpe?g|png|webp|gif|svg|avif)$/i.test(m.name) ? thumb(m.src) : h('span', { class: 'thumb empty' }, icon('page', 26)), h('span', { class: 'media-name' }, m.name), h('small', null, mb(m.size) + (m.pending ? '・尚未發布' : ''))))); if (!l.length) grid.append(note('沒有符合的檔案。')); };

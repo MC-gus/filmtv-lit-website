@@ -2,12 +2,12 @@
 import './style.css';
 import { h, btn, iconBtn, icon, note, dialog, toast, menu, trap } from './ui.js';
 import * as gh from './gh.js';
-import { loadConfig, getConfig, collections, collection, collIcon, ext, fieldOf, wname } from './schema.js';
+import { loadConfig, getConfig, collection, sitePages, itemOf, itemName, ext, fieldOf, wname } from './schema.js';
 import { Entry, idOf, media, defaults, clone } from './entry.js';
 import { same } from './doc.js';
 import { fieldGroup } from './fields.js';
 import { fullTitle } from './records.js';
-import { homeView, collectionView, mediaView, sectionView, sections, publishFlow, historyFlow, deleteFlow, entryHash, when } from './views.js';
+import { homeView, pageView, collectionView, mediaView, sectionView, sections, publishFlow, historyFlow, deleteFlow, entryHash, when } from './views.js';
 import { openPreview, pagesFor } from './preview.js';
 
 const root = document.getElementById('app');
@@ -55,6 +55,7 @@ function route() {
   const [p, q] = location.hash.replace(/^#\/?/, '').split('?'), a = p.split('/').filter(Boolean).map((x) => { try { return decodeURIComponent(x); } catch { return x; } }), s = new URLSearchParams(q || '');
   const r = { path: p, sec: s.get('s') || '', tab: s.get('t') || '' };
   if (a[0] === 'media') return { ...r, view: 'media' };
+  if (a[0] === 'page' && sitePages().some((x) => x.id === a[1])) return { ...r, view: 'page', page: a[1] };
   if (a[0] === 'collections' && collection(a[1])) { if (a[2] === 'new') return { ...r, view: 'new', coll: a[1], from: s.get('from') }; if (a[2] === 'entries' && a[3]) return { ...r, view: 'entry', coll: a[1], slug: a.slice(3).join('/') }; return { ...r, view: 'coll', coll: a[1] }; }
   return { ...r, view: 'home' };
 }
@@ -62,7 +63,7 @@ const hashFor = (sec, tab) => { const r = route(), s = new URLSearchParams(); if
 const go = ({ sec, tab }) => { const x = hashFor(sec, tab); if (x !== location.hash) location.hash = x; else render(); };
 
 let bypass = false, last = '', lastKey = '';
-const keyOf = (r) => [r.view, r.coll, r.slug].join('|');
+const keyOf = (r) => [r.view, r.coll || r.page, r.slug].join('|');
 async function onHash() {
   const r = route(), k = keyOf(r), E = app.entry;
   if (!bypass && E?.dirty && k !== lastKey) { // 離開有修改的資料
@@ -183,7 +184,7 @@ const side = h('nav', { class: 'side', 'aria-label': '後台導覽' }), top = h(
 const status = h('span', { class: 'status', role: 'status', 'aria-live': 'polite' });
 const pubBtn = btn('發布', () => app.entry && publishFlow(app, app.entry), { kind: 'gold', k: 'publish' });
 const undoBtn = iconBtn('undo', '復原', () => app.entry?.undo(), { k: 'undo' }), redoBtn = iconBtn('redo', '重做', () => app.entry?.redo(), { k: 'redo' });
-function titleOfEntry(E) { const d = E.data; return E.file ? E.file.label : E.coll.name === 'curriculum_map' ? (d.year ? d.year + ' 學年度入學' : '新的屆別') : d[E.coll.identifier_field || 'title'] || d.title || '（尚未命名）'; }
+function titleOfEntry(E) { const d = E.data; return E.file ? itemOf(E.coll.name, E.file.name).label : E.coll.name === 'curriculum_map' ? (d.year ? d.year + ' 學年度入學' : '新的屆別') : d[E.coll.identifier_field || 'title'] || d.title || '（尚未命名）'; }
 
 function paintStatus() {
   const E = app.entry, D = app.deploy;
@@ -208,20 +209,26 @@ function paintSide(r, E) {
   let body;
   if (E) {
     const secs = sections(E), cur = secs.find((s) => s.id === r.sec) || secs[0], bad = app.ctx.showErrors ? E.problems().filter((p) => p.block) : []; let group = '';
-    body = [link('#/collections/' + E.coll.name, 'back', '返回' + (E.file ? E.coll.label : E.coll.label + '列表'), false), h('p', { class: 'side-title' }, titleOfEntry(E)),
+    const up = E.file && itemOf(E.coll.name, E.file.name).page;
+    body = [up ? (up.single ? link('#/', 'back', '返回後台首頁', false) : link(up.href, 'back', '返回' + up.label, false)) : link('#/collections/' + E.coll.name, 'back', '返回' + E.coll.label + '列表', false), h('p', { class: 'side-title' }, titleOfEntry(E)),
       secs.map((s) => { const n = s.kind === 'records' ? (E.data[s.list] || []).length : null, err = bad.some((p) => s.list === p.at[0].field || s.fields?.includes(p.at[0].field)); const g = (s.group || '') !== group ? ((group = s.group || ''), h('p', { class: 'side-group' }, group)) : null; return [g, link(hashFor(s.id), null, s.label, s.id === cur.id, err ? h('span', { class: 'badge red' }, '需修正') : n !== null && h('small', null, n || '—'))]; })];
-  } else body = [link('#/', 'home', '首頁', r.view === 'home'), collections().map((c) => [link('#/collections/' + c.name, collIcon(c.name), c.label, r.coll === c.name, null)]), link('#/media', 'image', '媒體庫', r.view === 'media')];
+  } else {
+    const on = (i) => r.coll === i.coll.name && !i.file, sub = (i) => { const a = link(i.href, null, i.label, on(i)); a.classList.add('sub'); return a; };
+    body = [link('#/', 'menu', '後台首頁', r.view === 'home'), h('p', { class: 'side-group' }, '網站頁面'),
+      sitePages().filter((p) => !p.shared).map((p) => [link(p.href, p.icon, p.label, r.page === p.id || (p.single && on(p.items[0]))), !p.single && p.items.map(sub)]),
+      h('p', { class: 'side-group' }, '全站共用'), sitePages().filter((p) => p.shared).flatMap((p) => p.items).map((i) => link(i.href, 'page', i.label, on(i))), link('#/media', 'image', '媒體庫', r.view === 'media')];
+  }
   const u = gh.currentUser();
-  side.replaceChildren(h('a', { class: 'brand', href: '#/' }, h('strong', null, '影視傳播系'), h('small', null, '網站後台')), h('div', { class: 'side-body' }, body),
-    h('div', { class: 'side-foot' }, E && h('label', { class: 'pref' }, '切換集合', h('select', { 'aria-label': '切換集合', value: '', onchange: (e) => { if (e.target.value) location.hash = e.target.value; e.target.value = ''; } }, h('option', { value: '' }, '選擇…'), h('option', { value: '#/' }, '後台首頁'), collections().map((c) => h('option', { value: '#/collections/' + c.name }, c.label)), h('option', { value: '#/media' }, '媒體庫'))),
+  side.replaceChildren(h('a', { class: 'brand', href: '#/' }, h('strong', null, '影視傳播系'), h('small', null, '網站後台')), h('div', { class: 'side-body' + (E ? '' : ' site') }, body),
+    h('div', { class: 'side-foot' }, E && h('label', { class: 'pref' }, '切換頁面', h('select', { 'aria-label': '切換頁面', value: '', onchange: (e) => { if (e.target.value) location.hash = e.target.value; e.target.value = ''; } }, h('option', { value: '' }, '選擇…'), h('option', { value: '#/' }, '後台首頁'), sitePages().flatMap((p) => p.items).map((i) => h('option', { value: i.href }, itemName(i))), h('option', { value: '#/media' }, '媒體庫'))),
       h('label', { class: 'pref' }, '檢視', h('select', { 'data-k': 'pmode', value: prefs.mode, onchange: (e) => { prefs.mode = e.target.value; savePrefs(); render(); } }, h('option', { value: 'simple' }, '簡易'), h('option', { value: 'advanced' }, '進階（展開全部）'))),
       h('label', { class: 'pref' }, '外觀', h('select', { 'data-k': 'ptheme', value: prefs.theme, onchange: (e) => { prefs.theme = e.target.value; savePrefs(); applyTheme(); } }, h('option', { value: 'system' }, '跟隨系統'), h('option', { value: 'light' }, '淺色'), h('option', { value: 'dark' }, '深色'))),
       h('div', { class: 'row user' }, u?.avatar_url && h('img', { src: u.avatar_url, alt: '', width: 28, height: 28 }), h('span', { class: 'grow' }, u?.login), h('a', { href: '/', target: '_blank', rel: 'noopener', title: '開啟網站', 'aria-label': '開啟網站' }, icon('eye', 18)), iconBtn('out', '登出', logout))));
 }
 async function logout() { const E = app.entry; if (E?.dirty) { const a = await leaveDialog(E); if (!a) return; if (a === 'drop') await E.dropDraft(); else await E.writeDraft(); app.entry = null; } gh.logout(); location.reload(); }
 function paintTop(r, E) {
-  const c = r.coll && collection(r.coll), secs = E && sections(E), cur = E && (secs.find((s) => s.id === r.sec) || secs[0]);
-  top.replaceChildren(iconBtn('menu', '開啟選單', () => openNav(), { class: 'burger', k: 'burger' }), h('nav', { class: 'crumbs', 'aria-label': '目前位置' }, c ? [h('a', { href: '#/collections/' + c.name }, c.label), E && [h('span', { class: 'sep' }, '／'), h('strong', null, E.isNew ? '新增' + (c.label_singular || '') : titleOfEntry(E)), h('span', { class: 'sep' }, '／'), h('span', null, cur.label)]] : h('strong', null, r.view === 'media' ? '媒體庫' : '後台首頁')), h('span', { class: 'grow' }),
+  const c = r.coll && collection(r.coll), it = c && itemOf(c.name, E ? E.file?.name : c.files && r.slug), pg = it?.page, multi = pg && !pg.single && !pg.shared, sep = () => h('span', { class: 'sep' }, '／'), secs = E && sections(E), cur = E && (secs.find((s) => s.id === r.sec) || secs[0]);
+  top.replaceChildren(iconBtn('menu', '開啟選單', () => openNav(), { class: 'burger', k: 'burger' }), h('nav', { class: 'crumbs', 'aria-label': '目前位置' }, c ? [multi && [h('a', { href: pg.href }, pg.label), sep()], E?.file || !E ? h('strong', null, it?.label || c.label) : [h('a', { href: '#/collections/' + c.name }, c.label), sep(), h('strong', null, E.isNew ? '新增' + (c.label_singular || '') : titleOfEntry(E))], E && [sep(), h('span', null, cur.label)]] : h('strong', null, r.view === 'media' ? '媒體庫' : r.view === 'page' ? sitePages().find((p) => p.id === r.page).label : '後台首頁')), h('span', { class: 'grow' }),
     ...(E ? [status, undoBtn, redoBtn, pagesFor(E).length ? btn('預覽', () => openPreview(E), { icon: 'eye', k: 'preview', class: 'pvbtn' }) : '', pubBtn, menu([
       !E.isNew && { label: '歷史版本', icon: 'clock', run: () => historyFlow(app, E) }, !E.isNew && E.coll.create && { label: '複製成新的一筆', icon: 'copy', run: () => { location.hash = `#/collections/${E.coll.name}/new?from=${encodeURIComponent(E.path.split('/').pop().replace(/\.[^.]+$/, ''))}`; } },
       { label: '在舊版後台開啟', icon: 'out', run: () => window.open(`/admin/#/collections/${E.coll.name}/${E.isNew ? 'new' : 'entries/' + encodeURIComponent(E.file ? E.file.name : E.path.split('/').pop().replace(/\.[^.]+$/, ''))}`, '_blank') },
@@ -233,7 +240,7 @@ let mainKey = '';
 function paintMain(r, E) {
   let v;
   if (app.missing && (r.view === 'entry' || r.view === 'new') && !E) v = h('div', { class: 'page' }, h('h1', null, '無法開啟'), note(app.missing), h('a', { class: 'btn', href: '#/collections/' + r.coll }, '返回列表'));
-  else if (E) { const secs = sections(E), sec = secs.find((s) => s.id === r.sec) || secs[0]; v = h('div', { class: 'page' + (sec.kind === 'records' ? ' wide' : '') }, !app.canWrite && h('p', { class: 'banner' }, '這個帳號只有檢視權限，無法修改。'), sectionView(app.ctx, sec)); } else if (r.view === 'coll') v = collectionView(app, collection(r.coll)); else if (r.view === 'media') v = mediaView(app); else v = homeView(app);
+  else if (E) { const secs = sections(E), sec = secs.find((s) => s.id === r.sec) || secs[0]; v = h('div', { class: 'page' + (sec.kind === 'records' ? ' wide' : '') }, !app.canWrite && h('p', { class: 'banner' }, '這個帳號只有檢視權限，無法修改。'), sectionView(app.ctx, sec)); } else if (r.view === 'page') v = pageView(sitePages().find((p) => p.id === r.page)); else if (r.view === 'coll') v = collectionView(app, collection(r.coll)); else if (r.view === 'media') v = mediaView(app); else v = homeView(app);
   mainKey = keyOf(r); main.replaceChildren(v); void mainKey;
 }
 

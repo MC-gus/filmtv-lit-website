@@ -14,6 +14,11 @@
 | `integrations/admin-studio.mjs` | 建置到 `dist/admin/studio/`。失敗時只記錄錯誤，不會擋住公開網站更新 |
 | `tests/admin/` | 測試。模擬 GitHub 使用複製出來的儲存庫，不連正式站 |
 
+## 左側選單
+
+與前台導覽列（`src/components/Navbar.astro`）同名、同順序，定義在 `src/admin/studio/schema.js` 的 `SITE`。
+前台導覽列改名或調整順序時，兩邊要一起改；`node tests/admin/mapping.mjs` 會檢查是否一致，以及有沒有內容還沒歸到任何頁面。
+
 ## 測試方法
 
 1. `npm run build`

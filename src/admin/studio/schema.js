@@ -19,6 +19,31 @@ export const ext = (c) => c.extension || 'md';
 const ICONS = { news: 'news', faculty: 'people', mentors: 'mic', works: 'film', explore: 'compass', curriculum_map: 'map', pages: 'page' };
 export const collIcon = (n) => ICONS[n] || 'page';
 
+// 後台選單：與前台導覽列（src/components/Navbar.astro）同名、同順序。前台導覽列改了，這裡要跟著改（tests/admin/mapping.mjs 會檢查）
+// items 為「集合」或「集合/檔案」；只決定選單位置，不影響資料與網址
+const SITE = [
+  { id: 'home', label: '首頁', url: '/', icon: 'home', items: [['pages/home', '首頁內容'], ['news']] },
+  { id: 'about', label: '學系簡介', url: '/about/', icon: 'page', items: [['pages/about']] },
+  { id: 'faculty', label: '師資陣容', url: '/faculty/', icon: 'people', items: [['faculty'], ['mentors'], ['pages/faculty_page', '頁面標題與介紹文字']] },
+  { id: 'curriculum', label: '課程規劃', url: '/curriculum/', icon: 'compass', items: [['explore/explore_hero', '頁面主視覺'], ['explore/explore_years'], ['explore/explore_tracks'], ['curriculum_map', '正式課程地圖']] },
+  { id: 'works', label: '作品預告', url: '/works/', icon: 'film', items: [['works']] },
+  { id: 'facilities', label: '設備環境', url: '/facilities/', icon: 'image', items: [['pages/facilities']] },
+  { id: 'resources', label: '教學資源', url: '/resources/', icon: 'page', items: [], empty: '「教學資源」的內容目前是固定寫在網站裡的，後台還不能編輯。需要修改請通知網站管理者。' },
+  { id: 'admission', label: '招生資訊', url: '/admission/', icon: 'news', items: [['pages/admission']] },
+  { id: 'shared', label: '全站共用', icon: 'eye', shared: true, items: [['pages/site']] },
+];
+let pages;
+export function sitePages() {
+  if (pages) return pages;
+  const all = new Map(config.collections.flatMap((c) => (c.files || [null]).map((f) => [f ? `${c.name}/${f.name}` : c.name, { key: f ? `${c.name}/${f.name}` : c.name, coll: c, file: f, label: (f || c).label, href: `#/collections/${c.name}${f ? '/entries/' + encodeURIComponent(f.name) : ''}` }])));
+  pages = SITE.map((p) => ({ ...p, items: p.items.map(([k, label]) => { const it = all.get(k); all.delete(k); return it && { ...it, label: label || it.label }; }).filter(Boolean) }));
+  if (all.size) pages.push({ id: 'other', label: '其他', icon: 'page', shared: true, items: [...all.values()] }); // 設定檔新增、尚未歸類的內容不會消失
+  for (const p of pages) { p.single = p.items.length === 1; if (p.single && !p.shared) p.items[0].label = p.label; p.href = p.single ? p.items[0].href : '#/page/' + p.id; p.items.forEach((i) => { i.page = p; }); }
+  return pages;
+}
+export const itemOf = (coll, file) => sitePages().flatMap((p) => p.items).find((i) => i.coll.name === coll && (i.file?.name || '') === (file || ''));
+export const itemName = (i) => (i.page.single || i.page.shared ? i.label : `${i.page.label}：${i.label}`);
+
 // 每個集合的編輯分區。kind：fields（一般欄位）、records（整區是一份清單）
 const L = {
   faculty: [
