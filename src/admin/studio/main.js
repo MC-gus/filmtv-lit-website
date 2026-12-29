@@ -213,13 +213,13 @@ function paintSide(r, E) {
     body = [up ? (up.single ? link('#/', 'back', '返回後台首頁', false) : link(up.href, 'back', '返回' + up.label, false)) : link('#/collections/' + E.coll.name, 'back', '返回' + E.coll.label + '列表', false), h('p', { class: 'side-title' }, titleOfEntry(E)),
       secs.map((s) => { const n = s.kind === 'records' ? (E.data[s.list] || []).length : null, err = bad.some((p) => s.list === p.at[0].field || s.fields?.includes(p.at[0].field)); const g = (s.group || '') !== group ? ((group = s.group || ''), h('p', { class: 'side-group' }, group)) : null; return [g, link(hashFor(s.id), null, s.label, s.id === cur.id, err ? h('span', { class: 'badge red' }, '需修正') : n !== null && h('small', null, n || '—'))]; })];
   } else {
-    const on = (i) => r.coll === i.coll.name && !i.file, sub = (i) => { const a = link(i.href, null, i.label, on(i)); a.classList.add('sub'); return a; };
+    const on = (i) => r.coll === i.coll.name && !i.file;
     body = [link('#/', 'menu', '後台首頁', r.view === 'home'), h('p', { class: 'side-group' }, '網站頁面'),
-      sitePages().filter((p) => !p.shared).map((p) => [link(p.href, p.icon, p.label, r.page === p.id || (p.single && on(p.items[0]))), !p.single && p.items.map(sub)]),
+      sitePages().filter((p) => !p.shared).map((p) => link(p.href, p.icon, p.label, r.page === p.id || p.items.some(on))),
       h('p', { class: 'side-group' }, '全站共用'), sitePages().filter((p) => p.shared).flatMap((p) => p.items).map((i) => link(i.href, 'page', i.label, on(i))), link('#/media', 'image', '媒體庫', r.view === 'media')];
   }
   const u = gh.currentUser();
-  side.replaceChildren(h('a', { class: 'brand', href: '#/' }, h('strong', null, '影視傳播系'), h('small', null, '網站後台')), h('div', { class: 'side-body' + (E ? '' : ' site') }, body),
+  side.replaceChildren(h('a', { class: 'brand', href: '#/' }, h('strong', null, '影視傳播系'), h('small', null, '網站後台')), h('div', { class: 'side-body' }, body),
     h('div', { class: 'side-foot' }, E && h('label', { class: 'pref' }, '切換頁面', h('select', { 'aria-label': '切換頁面', value: '', onchange: (e) => { if (e.target.value) location.hash = e.target.value; e.target.value = ''; } }, h('option', { value: '' }, '選擇…'), h('option', { value: '#/' }, '後台首頁'), sitePages().flatMap((p) => p.items).map((i) => h('option', { value: i.href }, itemName(i))), h('option', { value: '#/media' }, '媒體庫'))),
       h('label', { class: 'pref' }, '檢視', h('select', { 'data-k': 'pmode', value: prefs.mode, onchange: (e) => { prefs.mode = e.target.value; savePrefs(); render(); } }, h('option', { value: 'simple' }, '簡易'), h('option', { value: 'advanced' }, '進階（展開全部）'))),
       h('label', { class: 'pref' }, '外觀', h('select', { 'data-k': 'ptheme', value: prefs.theme, onchange: (e) => { prefs.theme = e.target.value; savePrefs(); applyTheme(); } }, h('option', { value: 'system' }, '跟隨系統'), h('option', { value: 'light' }, '淺色'), h('option', { value: 'dark' }, '深色'))),
