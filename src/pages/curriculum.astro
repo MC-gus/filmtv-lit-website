@@ -56,7 +56,7 @@ const tracks = ((tracksData as any).tracks ?? [])
       autoplay: !!t.autoplay,
       courses: (Array.isArray(t.courses) ? t.courses : [])
         .filter((c: any) => c && str(c.name) && !c.hidden)
-        .map((c: any, j: number) => ({ id: slug(c.id, `${id}-c${j + 1}`), name: str(c.name), desc: str(c.desc), photos: photos(c.photos) })),
+        .map((c: any, j: number) => ({ id: slug(c.id, `${id}-c${j + 1}`), name: str(c.name), desc: str(c.desc), points: str(c.points).split(/\r?\n/).map((x) => x.trim()).filter(Boolean), photos: photos(c.photos) })),
     };
   });
 ---
@@ -179,6 +179,12 @@ const tracks = ((tracksData as any).tracks ?? [])
                         <div class="eyebrow">COURSE {pad(j + 1)} / {t.name}</div>
                         <h4>{c.name}</h4>
                         {c.desc && <p class="sc-desc">{c.desc}</p>}
+                        {c.points.length > 0 && (
+                          <div class="sc-points">
+                            <div class="sc-label">學習重點</div>
+                            <ul>{c.points.map((x: string) => <li>{x}</li>)}</ul>
+                          </div>
+                        )}
                         <p class="sc-cap" data-cap hidden={!c.photos[0]?.caption}>{c.photos[0]?.caption}</p>
                       </div>
                     </div>

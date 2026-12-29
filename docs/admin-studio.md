@@ -120,7 +120,7 @@
 | 招生課程探索管理／主視覺 | 主視覺照片 | `photos` gallery-editor | 主視覺照片 |
 | 招生課程探索管理／主視覺 | 多張照片時自動輪播 | `autoplay` boolean | 主視覺照片 |
 | 招生課程探索管理／四年學習歷程 | 四個年級（固定四張卡片，依序為大一到大四） | `years` list<br>內含：title(string)、en(string)、body(text)、tags(list)、photos(gallery-editor)、autoplay(boolean) | 四個年級 |
-| 招生課程探索管理／專業領域與代表性課程 | 專業領域 | `tracks` list<br>內含：id(auto-id)、name(string)、en(string)、summary(string)、intro(text)、careers(string)、icon(select)、color(select)、photos(gallery-editor)、autoplay(boolean)、courses(list)、id(auto-id)、name(string)、desc(text)、photos(gallery-editor)、hidden(boolean)、hidden(boolean) | 專業領域與課程 |
+| 招生課程探索管理／專業領域與代表性課程 | 專業領域 | `tracks` list<br>內含：id(auto-id)、name(string)、en(string)、summary(string)、intro(text)、careers(string)、icon(select)、color(select)、photos(gallery-editor)、autoplay(boolean)、courses(list)、id(auto-id)、name(string)、desc(text)、points(text)、photos(gallery-editor)、hidden(boolean)、hidden(boolean) | 專業領域與課程 |
 | 正式課程地圖（各屆課綱） | 入學年度（民國） | `year` string | 屆別與公開 |
 | 正式課程地圖（各屆課綱） | 在前台公開顯示 | `published` boolean | 屆別與公開 |
 | 正式課程地圖（各屆課綱） | 專業養成能力分類（順序對應課程的「能力分類」） | `abilities` list | 專業養成能力 |

@@ -426,7 +426,8 @@ collections:
                 fields:
                   - { label: 識別碼, name: id, widget: auto-id, prefix: c }
                   - { label: 課程名稱, name: name, widget: string }
-                  - { label: 課程介紹, name: desc, widget: text, required: false, hint: "可留空，留空時前台不顯示" }
+                  - { label: 課程介紹, name: desc, widget: text, required: false, hint: "顯示在課程照片右側。建議 60～150 字，按 Enter 可換行；留空時前台不顯示" }
+                  - { label: 學習重點, name: points, widget: text, required: false, hint: "顯示在課程介紹下方的條列。一行一個重點，建議 3～5 行、每行 20 字以內；留空時前台不顯示" }
                   - { label: 課程照片, name: photos, widget: gallery-editor, ratio: "16/9", mratio: "4/3", fallback: 所屬領域的金色圖示, required: false }
                   - { label: 暫時不在前台顯示, name: hidden, widget: boolean, default: false, required: false }
               - { label: 暫時不在前台顯示, name: hidden, widget: boolean, default: false, required: false }
