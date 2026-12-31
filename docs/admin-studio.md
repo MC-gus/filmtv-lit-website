@@ -184,7 +184,8 @@
 | 頁面內容／招生資訊 | 頁面英文副標題 | `hero_subtitle` string | 頁面頂部 |
 | 頁面內容／招生資訊 | 頁面標題 | `hero_title` string | 頁面頂部 |
 | 頁面內容／招生資訊 | 招生說明 | `intro` text | 頁面頂部 |
-| 頁面內容／招生資訊 | 入學管道 | `channels` list<br>內含：title(string)、period(string)、desc(text)、steps(list) | 入學管道 |
+| 頁面內容／招生資訊 | 入學管道 | `channels` list<br>內含：title(string)、period(string)、audience(string)、quota(string)、desc(text)、scoring(text)、dates(text)、steps(list)、link(string) | 入學管道 |
+| 頁面內容／招生資訊 | 入學管道備註 | `channels_note` text | 入學管道 |
 | 頁面內容／招生資訊 | FAQ 英文副標題 | `faq_subtitle` string | 常見問題 |
 | 頁面內容／招生資訊 | FAQ 標題 | `faq_title` string | 常見問題 |
 | 頁面內容／招生資訊 | 常見問題 | `faqs` list<br>內含：q(string)、a(text) | 常見問題 |

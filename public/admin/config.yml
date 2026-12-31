@@ -634,11 +634,18 @@ collections:
             fields:
               - { label: 管道名稱, name: title, widget: string }
               - { label: 時間, name: period, widget: string }
+              - { label: 適合對象, name: audience, widget: string, required: false, hint: "留空時前台不顯示" }
+              - { label: 招生名額, name: quota, widget: string, required: false, hint: "例：22 名（影視類 15、設計群 4）。留空時前台不顯示" }
               - { label: 說明, name: desc, widget: text }
+              - { label: 採計與評分, name: scoring, widget: text, required: false, hint: "一行一項；留空時前台不顯示" }
+              - { label: 重要日程, name: dates, widget: text, required: false, hint: "一行一個日期，日期與事項用「｜」隔開，例：6/18｜本系面試。有填日程的管道會以整列大卡片顯示" }
               - label: 流程步驟
                 name: steps
                 widget: list
+                required: false
                 field: { label: 步驟, name: step, widget: string }
+              - { label: 官方簡章或公告網址, name: link, widget: string, required: false, hint: "https:// 開頭；留空時不顯示按鈕" }
+          - { label: 入學管道備註, name: channels_note, widget: text, required: false, hint: "顯示在入學管道下方。每年更新名額與日程時，請一併更新學年度與整理日期" }
           - { label: FAQ 英文副標題, name: faq_subtitle, widget: string }
           - { label: FAQ 標題, name: faq_title, widget: string }
           - label: 常見問題

@@ -2,12 +2,21 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import data from '../content/settings/admission.json';
+
+const lines = (v: any) => String(v ?? '').split(/\r?\n/).map((x) => x.trim()).filter(Boolean);
+const channels = ((data.channels ?? []) as any[]).map((c) => ({
+  ...c,
+  scoring: lines(c.scoring),
+  dates: lines(c.dates).map((x) => { const [d, ...r] = x.split(/[｜|]/); return r.length ? { d: d.trim(), t: r.join('｜').trim() } : { d: '', t: x }; }),
+  steps: (c.steps ?? []).filter(Boolean),
+  link: /^https?:\/\//.test(c.link ?? '') ? c.link : '',
+}));
 ---
 
 <BaseLayout
   title={`${data.hero_title} | 影視傳播系`}
-  description="黎明技術學院影視傳播系招生資訊，包含個人申請、繁星推薦、考試分發、四技二專統測等入學管道，歡迎對影視創作有熱情的你加入我們。"
-  keywords="影視傳播系招生,電影系入學,影視系申請,黎明技術學院招生,影視系考試,統測影視傳播"
+  description="黎明技術學院影視傳播系招生資訊：四技二專甄選入學、聯合登記分發、四技申請入學、單獨招生的名額、採計科目與重要日程，歡迎對影視創作有熱情的你加入我們。"
+  keywords="影視傳播系招生,四技二專甄選入學,聯合登記分發,統測影視類,藝術群影視類,四技申請入學,黎明技術學院招生"
 >
 
   <PageHero subtitle={data.hero_subtitle} title={data.hero_title} image={data.hero_image} />
@@ -19,26 +28,59 @@ import data from '../content/settings/admission.json';
         <h2 class="font-display text-4xl text-white mb-6">入學管道</h2>
         <p class="text-film-light/60 max-w-2xl leading-relaxed">{data.intro}</p>
       </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {(data.channels ?? []).map((channel, i) => (
-          <div class="reveal border border-white/10 hover:border-film-gold group transition-colors duration-300 p-8"
-               style={`transition-delay: ${i * 100}ms`}>
-            <div class="flex items-start justify-between mb-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {channels.map((channel, i) => (
+          <div class:list={['reveal border border-white/10 hover:border-film-gold group transition-colors duration-300 p-6 md:p-8 flex flex-col', channel.dates.length > 0 && 'md:col-span-2 lg:col-span-3']}
+               style={`transition-delay: ${Math.min(i, 3) * 100}ms`}>
+            <div class="flex flex-wrap items-start justify-between gap-3 mb-6">
               <h3 class="font-display text-xl text-white group-hover:text-film-gold transition-colors">{channel.title}</h3>
-              <span class="text-xs border border-film-gold/40 text-film-gold px-3 py-1 shrink-0 ml-4">{channel.period}</span>
+              {channel.period && <span class="text-xs border border-film-gold/40 text-film-gold px-3 py-1 shrink-0">{channel.period}</span>}
             </div>
-            <p class="text-film-light/60 text-sm leading-relaxed mb-6">{channel.desc}</p>
-            <div class="flex items-center gap-2 flex-wrap">
-              {(channel.steps ?? []).map((step, si) => (
-                <>
-                  <span class="text-xs text-film-light/60 bg-white/5 px-3 py-1">{step}</span>
-                  {si < channel.steps.length - 1 && <span class="text-film-gold/40 text-xs">→</span>}
-                </>
-              ))}
+            <div class:list={['grid gap-8 flex-1', channel.dates.length > 0 && 'lg:grid-cols-[1fr_1.15fr] lg:gap-10']}>
+              <div>
+                <p class="text-film-light/60 text-sm leading-relaxed mb-6">{channel.desc}</p>
+                <dl class="space-y-4 text-sm leading-relaxed">
+                  {channel.quota && <div><dt class="text-film-gold text-xs tracking-widest mb-1">招生名額</dt><dd class="text-white">{channel.quota}</dd></div>}
+                  {channel.audience && <div><dt class="text-film-gold text-xs tracking-widest mb-1">適合對象</dt><dd class="text-film-light/80">{channel.audience}</dd></div>}
+                  {channel.scoring.length > 0 && (
+                    <div>
+                      <dt class="text-film-gold text-xs tracking-widest mb-1">採計與評分</dt>
+                      <dd class="text-film-light/80"><ul class="space-y-1">{channel.scoring.map((x: string) => <li>{x}</li>)}</ul></dd>
+                    </div>
+                  )}
+                </dl>
+              </div>
+              {channel.dates.length > 0 && (
+                <div class="lg:border-l lg:border-white/10 lg:pl-10 lg:pr-36">
+                  <p class="text-film-gold text-xs tracking-widest mb-3">重要日程</p>
+                  <ul class="text-sm leading-relaxed">
+                    {channel.dates.map((x: any) => (
+                      <li class="flex flex-col sm:flex-row sm:gap-6 py-2.5 border-b border-white/10 last:border-b-0">
+                        {x.d && <span class="text-white sm:w-32 shrink-0">{x.d}</span>}
+                        <span class="text-film-light/70">{x.t}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </div>
+            {(channel.steps.length > 0 || channel.link) && (
+              <div class="flex flex-wrap items-center gap-x-8 gap-y-5 mt-8">
+                {channel.steps.length > 0 && <div class="flex items-center gap-2 flex-wrap">
+                  {channel.steps.map((step: string, si: number) => (
+                    <>
+                      <span class="text-xs text-film-light/60 bg-white/5 px-3 py-1">{step}</span>
+                      {si < channel.steps.length - 1 && <span class="text-film-gold/40 text-xs">→</span>}
+                    </>
+                  ))}
+                </div>}
+                {channel.link && <a href={channel.link} target="_blank" rel="noopener noreferrer" aria-label={`${channel.title}：查看官方公告（另開視窗）`} class="text-sm text-film-gold border-b border-film-gold/40 hover:text-white hover:border-white transition-colors py-1">查看官方公告 ↗</a>}
+              </div>
+            )}
           </div>
         ))}
       </div>
+      {data.channels_note && <p class="text-film-light/60 text-sm leading-relaxed mt-8 max-w-3xl whitespace-pre-line">{data.channels_note}</p>}
     </div>
   </section>
 

@@ -77,7 +77,7 @@ const L = {
   'pages/faculty_page': [{ id: 'hero', label: '頁面頂部', fields: ['hero_title', 'hero_subtitle', 'hero_image', 'intro'] }, { id: 'mentors', label: '業師區塊', fields: ['mentors_title', 'mentors_subtitle', 'mentors_p1', 'mentors_p2', 'mentor_roles'] }],
   'pages/facilities': [{ id: 'items', label: '空間與設備', kind: 'records', list: 'facilities' }, { id: 'hero', label: '頁面頂部', fields: ['hero_title', 'hero_subtitle', 'hero_image', 'intro'] }, { id: 'cta', label: '底部區塊', fields: ['cta_title', 'cta_desc'] }],
   'pages/admission': [
-    { id: 'channels', label: '入學管道', fields: ['channels'] }, { id: 'faq', label: '常見問題', fields: ['faq_title', 'faq_subtitle', 'faqs'] },
+    { id: 'channels', label: '入學管道', fields: ['channels', 'channels_note'] }, { id: 'faq', label: '常見問題', fields: ['faq_title', 'faq_subtitle', 'faqs'] },
     { id: 'contact', label: '聯絡資訊', fields: ['contact_title', 'contact_subtitle', 'address', 'phone', 'email'] }, { id: 'hero', label: '頁面頂部', fields: ['hero_title', 'hero_subtitle', 'hero_image', 'intro'] },
   ],
   'pages/site': [{ id: 'share', label: '分享與社群', fields: ['og_image', 'facebook', 'instagram', 'youtube_channel', 'line'] }],
